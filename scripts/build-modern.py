@@ -131,8 +131,10 @@ def open_conference_groups(research):
         body = body.replace('One paper accepted for presentation', '1 paper accepted for presentation')
         existing_id = re.search(r'\bid="([^"]+)"', match.group())
         group_id = existing_id[1] if existing_id else f'conference-history-{number}'
+        edition = {"sea-houston-2026": "96th", "sea-tampa-2025": "95th"}.get(group_id)
+        heading = f'{edition} {inner(summary)}' if edition else inner(summary)
         expanded = (f'<section class="conference" id="{group_id}" aria-labelledby="{group_id}-heading">'
-                    f'<h3 id="{group_id}-heading">{inner(summary)}</h3>'
+                    f'<h3 id="{group_id}-heading">{heading}</h3>'
                     f'<div class="conference-body">{body}</div></section>')
         research = research.replace(block, expanded, 1)
     return research
