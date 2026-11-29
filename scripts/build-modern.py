@@ -215,10 +215,6 @@ def add_paper_resources(research, root):
         if code_url:
             row.append(resource_link(code_url, "Code", "paper-resource-link resource-code", "Code for " + title))
 
-        results_url = entry.get("results_url", "")
-        if results_url:
-            row.append(resource_link(results_url, "Explore results", "paper-resource-link resource-results", "Explore results for " + title))
-
         audio = entry.get("audio") or {}
         if audio.get("src"):
             audio_src = escape(resource_url(audio["src"]), quote=True)
@@ -241,9 +237,9 @@ def add_paper_resources(research, root):
             role_body = f'<p class="role-text">{escape(role)}</p>'
             row.append(resource_disclosure(paper_id, "role", "My role", title, role_body))
 
-        # The modern resource row replaces the classic code and results links.
+        # The modern resource row replaces the classic code include/link.
         updated = re.sub(r'{%\s*include paper-code\.html\s+paper="[^"]+"\s*%}', '', updated)
-        updated = re.sub(r'<a\b[^>]*class="[^"]*project-(?:code|results)[^\"]*"[^>]*>.*?</a>', '', updated, flags=re.S)
+        updated = re.sub(r'<a\b[^>]*class="[^"]*project-code[^\"]*"[^>]*>.*?</a>', '', updated, flags=re.S)
         row_html = (f'<div class="paper-resources" role="group" aria-label="Resources for {escape(title, quote=True)}">'
                     + ''.join(row) + '</div>') if row else ""
         updated = updated.replace('</article>', row_html + '</article>')
