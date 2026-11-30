@@ -142,6 +142,8 @@ def open_conference_groups(research):
 
 def organize_teaching(teaching):
     """Keep instruction and mentoring visible under their actual role headings."""
+    teaching = teaching.replace('id="teach-instruction">Course instruction</h2>',
+                                'id="teach-instruction">Teaching Experience</h2>', 1)
     earlier = element(teaching, "details", 'class="disclosure earlier-teaching"')
     courses = re.findall(r'<article class="course">.*?</article>', earlier, re.S)
     python_course = next(course for course in courses if '<h3>Python Programming</h3>' in course)
