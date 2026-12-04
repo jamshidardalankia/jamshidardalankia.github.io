@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How does the link between price fluctuations and trading volume change when we measure it over weeks or months?">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Scaling features of price–volume cross correlation | Jamshid Ardalankia</title>
+  <link rel="icon" type="image/svg+xml" href="/modern/favicon.svg">
+  <link rel="stylesheet" href="../overview.css?v=4076308913dd">
+  <script src="../report.js?v=1e1c11ec2a3d" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="report-mast">
+    <div class="report-width mast-inner">
+      <a class="report-author-site" href="/modern/">Jamshid Ardalankia</a>
+      <nav aria-label="Site navigation"><a href="/modern/#ardalankia2020scaling">Research</a><a href="/modern/research-applications/">Research Applications</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="publication-cover">
+  <div class="report-width cover-grid">
+    <div>
+      <p class="publication-line">Physica A <span>·</span> Published online 3 January 2020</p>
+      <h1>Scaling features of price–volume cross correlation</h1>
+      <p class="report-question">How does the link between price fluctuations and trading volume change when we measure it over weeks or months?</p>
+      <p class="authors"><a href="/modern/about/">Jamshid Ardalankia</a>, Mohammad Osoolian, Emmanuel Haven, and G. Reza Jafari</p>
+    </div>
+    <figure class="cover-plate">
+      <a href="#time-horizon"><img src="./figures/scale-coefficient-detail.webp" width="1396" height="687" fetchpriority="high" alt="The original coefficient curves generally decline with window length. The Tehran and Shanghai curves reach lower values at long horizons."></a>
+      <figcaption><a href="#time-horizon">How the price–volume relationship changes as the observation window grows. Detail from Figure 5.</a></figcaption>
+    </figure>
+  </div>
+</header>
+<nav class="access-band" aria-label="Paper and accompanying materials"><div class="report-width">
+  <a class="paper-access" href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Read the published paper <span>Physica A</span></a>
+  <a href="#citation">Cite this paper</a>
+</div></nav>
+    <div class="report-width reading-layout">
+      <aside class="contents"><nav aria-label="In this report">
+        <h2>In this report</h2>
+        <a href="#executive-summary">Executive summary</a>
+<a href="#key-findings">Key findings</a>
+<a href="#sample">Markets and observations</a>
+<a href="#measurement">Measuring fluctuations</a>
+<a href="#scaling-evidence">Comparing the five indexes</a>
+<a href="#coupling-evidence">Strength of price–volume coupling</a>
+<a href="#interpretation">Interpretation and limits</a>
+<a href="#citation">Citation and related work</a>
+        <button type="button" class="expand-tool" hidden aria-controls="report-text">Expand all sections</button>
+      </nav></aside>
+      <article class="report-text" id="report-text" aria-label="Research report">
+        <section id="executive-summary" data-nav="Executive summary">
+  <h2>Executive summary</h2>
+  <p class="lead">A burst of trading can accompany a sharp move in a market index. Does that association carry over to slower fluctuations that develop over several months? We examine how the size of price and volume fluctuations varies with the length of the window in which they are measured, and whether the answer changes when we give more weight to unusually large movements.</p>
+  <p>We study daily index prices and trading volumes for five equity market indexes from March 2013 to March 2018. We first measure fluctuations in each series separately. We then ask how large their deviations from local trends are together. This gives us a way to compare a quiet change in trading activity with an unusually turbulent spell, and to repeat that comparison at different horizons.</p>
+  <p>The normalized price–volume coefficient generally falls as the window lengthens. The decline is especially pronounced for the Tehran and Shanghai indexes. A second result concerns fluctuation size. In all five indexes the price series shows greater variation in its scaling exponent across small and large fluctuations than the volume series. The dependence on both horizon and fluctuation size matters when using trading activity to interpret market movements.</p>
+</section>
+<section id="key-findings" data-nav="Key findings">
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><a href="#time-horizon">Volume and price fluctuations are more closely coupled at short horizons.</a> At longer scales the paper describes coefficients of roughly 0.20–0.35 for the two emerging-market indexes. The three developed-market indexes generally remain around 0.40–0.60 across their fitted ranges.</li>
+    <li><a href="#magnitude-spectra">The scaling exponent changes more with fluctuation size for prices than for volume.</a> Across the five indexes, the spread in price exponents ranges from 0.07 to 0.24. The spreads for volume are only 0.03 or 0.04.</li>
+    <li><a href="#index-comparison">The level of a scaling exponent and its sensitivity to fluctuation size answer different questions.</a> Tehran has the highest second-order exponent for joint fluctuations (0.48), yet the narrowest spread across orders (0.02). The S&amp;P 500 has a much lower second-order exponent (0.18) and a wider spread (0.16).</li>
+    <li><a href="#dependence-test">The observed lagged association passes the paper’s statistical comparison.</a> The test curves exceed their reference thresholds over the displayed ranges. The separate scale-specific coefficient shows how large the association is within each window length.</li>
+  </ul>
+</section>
+<section id="sample" data-nav="Markets and observations">
+  <h2>Markets and observations</h2>
+  <details class="topic" id="daily-inputs" open><summary>What exactly do we observe about prices and trading?</summary>
+    <div class="topic-body">
+      <p>The sample runs from 21 March 2013 through 20 March 2018 and comprises approximately 1,300 trading days. The paper compares the Dow Jones Industrial Average (DJIA) and S&amp;P 500 in the United States, TOPIX in Japan, TSE in Tehran and SSEC in Shanghai. The U.S. indexes provide two views of one national market. Each observation pairs an index price with its corresponding volume for that day.</p>
+      <p>For each series we take today’s logarithm minus yesterday’s, then standardize the daily changes. A sharp increase in trading activity can occur during a price rise or a price fall. By retaining both series, the analysis can ask whether the size of that activity change tends to accompany a large price fluctuation.</p>
+      <figure><a href="./figures/figure-1.webp"><img src="./figures/figure-1.webp" width="1844" height="2450" loading="lazy" alt="Time plots and histograms for Tehran index prices and volume, and a table of descriptive statistics for the price and volume changes of all five indexes."></a>
+        <figcaption><strong>Figure 1. From index levels to daily changes.</strong> For Tehran, read the levels at the top, daily log changes in the middle, and the distribution of each change below. The table at the foot of the plate extends the comparison to all five indexes. <a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Published figure, p. 5</a>.</figcaption>
+      </figure>
+      <p class="method-note"><strong>Starting distributions.</strong> In Tehran the standard deviation of daily log changes is 0.007 for price and 0.320 for volume. Standardization puts the inputs on a comparable scale. The reported normality-test p-values round to 0.000 in all ten series. The evidence about scaling comes from examining multiple window lengths and fluctuation orders.</p>
+    </div>
+  </details>
+</section>
+<section id="measurement" data-nav="Measuring fluctuations">
+  <h2>Measuring fluctuations</h2>
+  <details class="topic" id="window-design"><summary>How do calendar horizon and fluctuation size enter the calculation?</summary>
+    <div class="topic-body">
+      <p>First accumulate the deviations of the daily changes from their sample means. This produces a running profile for each series. Choose a window of <i>s</i> trading days, divide each profile into consecutive segments, and fit a straight line inside each segment. Repeat the segmentation from the other end so that observations at the end of an incomplete division also enter. Price and volume are compared over the same dates.</p>
+      <p>Within each segment, the price-only and volume-only calculations measure the size of the residuals around each local trend. The joint calculation uses the average product of the absolute price and absolute volume residuals. A date contributes strongly when both departures are large. Reversing the sign of one departure leaves its contribution unchanged. The financial quantity being measured here is the joint magnitude of locally detrended fluctuations.</p>
+      <p>Window length and moment order play different roles. The window length <i>s</i> determines what counts as local. The order <i>q</i> changes the emphasis assigned to segments of different sizes. Positive orders give more weight to large fluctuations and negative orders to small ones. At zero the method uses a logarithmic average. Repeating the calculation yields a fluctuation function <i>F</i><sub>q</sub>(<i>s</i>) for each order.</p>
+      <p class="method-note"><strong>Construction.</strong> The article uses a linear local trend. On a sample of length <i>N</i>, each direction supplies ⌊<i>N</i>/<i>s</i>⌋ complete segments. At the widest horizons only a few distinct segments fit into the sample, even though the detrending procedure operates from both ends. <a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Profile construction and fluctuation functions, pp. 2–4</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="scaling-lines"><summary>How does a family of lines become a scaling exponent?</summary>
+    <div class="topic-body">
+      <p>At a fixed order, plot the log of the fluctuation function against the log of the horizon. An approximately straight stretch corresponds to a power law over that range, with the slope giving the generalized Hurst exponent <i>h</i>(<i>q</i>). A comparison across orders asks whether small and large fluctuations grow at the same rate as the horizon expands. The paper plots orders from −2.5 to 2.5 in steps of 0.5.</p>
+      <figure><a href="./figures/figure-2.webp"><img src="./figures/figure-2.webp" width="1844" height="2456" loading="lazy" alt="Five rows of log fluctuation versus log window length, with separate columns for price, volume and joint fluctuations. Colors denote moment orders from minus 2.5 to 2.5."></a>
+        <figcaption><strong>Figure 2. Compare slopes across fluctuation sizes.</strong> Read across a row for price, volume and their coupling. From top to bottom the indexes are TSE, SSEC, TOPIX, S&amp;P 500 and DJIA. Each colored line holds the moment order fixed as window length changes. <a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Published figure, p. 7</a>.</figcaption>
+      </figure>
+      <p>The lines for volume sit close together in all five markets. For price the orders separate more visibly. The vertical position of a curve tells us its fluctuation level at a given horizon. To compare scaling behavior we need its slope across the fitted range. The ranges themselves vary by index and are reported in Figure 4.</p>
+    </div>
+  </details>
+</section>
+<section id="scaling-evidence" data-nav="Comparing the five indexes">
+  <h2>Comparing the five indexes</h2>
+  <details class="topic" id="magnitude-spectra"><summary>What changes when we put more weight on large fluctuations?</summary>
+    <div class="topic-body">
+      <p>A single second-order estimate summarizes one weighting of local fluctuations. The spread across all fitted orders, Δ<i>h</i> = max <i>h</i>(<i>q</i>) − min <i>h</i>(<i>q</i>), measures how much that estimate changes as small and large segments receive different emphasis. For the DJIA this spread is 0.24 for price, 0.04 for volume and 0.15 for their coupling. For Tehran the corresponding values are 0.07, 0.03 and 0.02. Price has the wider spread than volume in both examples and in the three other indexes.</p>
+      <figure><a href="./figures/figure-3.webp"><img src="./figures/figure-3.webp" width="1697" height="2470" loading="lazy" alt="Rows for five indexes compare the generalized Hurst exponents, singularity spectra and scaling-exponent functions for price, volume and their coupling."></a>
+        <figcaption><strong>Figure 3. Three views of the fitted scaling behavior.</strong> The plotting columns show the generalized Hurst exponent on the left, singularity spectrum in the middle and scaling-exponent function on the right. Within each panel, the legend identifies the series. In the left panels, red marks the mean of the price and volume exponents. <a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Published figure, p. 8</a>.</figcaption>
+      </figure>
+      <p>The first column gives the most direct way to compare sensitivity to <i>q</i>. The other two transform the fitted exponents to summarize how scaling varies across fluctuation strengths. For example, a flat <i>h</i>(<i>q</i>) would give a straight line for the scaling function τ(<i>q</i>) = <i>q h</i>(<i>q</i>) − 1. The spectra also show why the choice of summary matters when indexes are ranked.</p>
+    </div>
+  </details>
+  <details class="topic" id="index-comparison"><summary>Which differences separate the five markets at the same moment order?</summary>
+    <div class="topic-body">
+      <p>At order two, the price exponent is 0.70 in Tehran and 0.51 in Shanghai. It ranges from 0.22 to 0.25 across the three developed-market indexes. The joint exponents are lower in each case. In the paper’s interpretation, a value below 0.50 indicates anti-persistent scaling. This benchmark compares the growth of fluctuations across horizons. A value of 0.18 does not say that a volume increase accompanies an 18% price change or a decline in price.</p>
+      <div class="table-scroll" role="region" aria-label="Scaling measures by index" tabindex="0"><table class="numeric">
+        <caption>Fitted ranges and selected estimates from Figure 4</caption>
+        <thead><tr><th scope="col">Index</th><th scope="col">Window lengths (trading days)</th><th scope="col">Price <i>h</i>(2)</th><th scope="col">Volume <i>h</i>(2)</th><th scope="col">Joint <i>h</i>(2)</th><th scope="col">Joint Δ<i>h</i></th></tr></thead>
+        <tbody><tr><th scope="row">TSE</th><td>12–301</td><td>0.70</td><td>0.23</td><td>0.48</td><td>0.02</td></tr><tr><th scope="row">SSEC</th><td>12–324</td><td>0.51</td><td>0.20</td><td>0.36</td><td>0.03</td></tr><tr><th scope="row">TOPIX</th><td>48–324</td><td>0.25</td><td>0.09</td><td>0.17</td><td>0.10</td></tr><tr><th scope="row">S&amp;P 500</th><td>48–324</td><td>0.22</td><td>0.16</td><td>0.18</td><td>0.16</td></tr><tr><th scope="row">DJIA</th><td>48–324</td><td>0.24</td><td>0.13</td><td>0.18</td><td>0.15</td></tr></tbody>
+      </table></div>
+      <figure><a href="./figures/figure-4.webp"><img src="./figures/figure-4.webp" width="1844" height="832" loading="lazy" alt="Three comparisons of the coupled price and volume exponents and spectra across markets, above the published table of price, volume and joint estimates and their fitted time ranges."></a>
+        <figcaption><strong>Figure 4. Comparing joint fluctuations across markets.</strong> Trace each index across orders in the upper-left panel. Tehran has the highest, flattest curve. Its value at order two and its spread across orders appear as separate entries in the table below the plots. <a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Published figure, p. 9</a>.</figcaption>
+      </figure>
+      <p class="method-note"><strong>Two measures of width.</strong> The article also reports the width Δα of the singularity spectrum. For the joint series that width is 6.12 in Tehran and 6.07 for the DJIA, although the DJIA has a much larger Δ<i>h</i>. An index ranking therefore needs to specify which dimension of scaling it compares.</p>
+    </div>
+  </details>
+</section>
+<section id="coupling-evidence" data-nav="Strength of price–volume coupling">
+  <h2>Strength of price–volume coupling</h2>
+  <details class="topic" id="dependence-test"><summary>How is lagged dependence tested?</summary>
+    <div class="topic-body">
+      <p>Price and volume changes can show a nonzero sample correlation even when the underlying series are unrelated. As a check, the paper combines squared sample cross-correlations through lag <i>m</i> into a statistic, <i>Q</i><sub>cc</sub>(<i>m</i>). It compares that statistic with an approximate chi-square reference with <i>m</i> degrees of freedom. In the upper panel of Figure 5 each market’s colored curve lies above the black critical-value line over its displayed range.</p>
+      <p>Squaring the lagged correlations makes the test sensitive to dependence of either sign. It also means the comparison summarizes evidence over lags up to <i>m</i>. It does not reveal which particular lag accounts for the result or establish that volume causes the subsequent price change. <a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Test statistic and normalization, equations 6–8</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="time-horizon"><summary>How quickly does price–volume coupling weaken as the horizon grows?</summary>
+    <div class="topic-body">
+      <p>For each window length, the paper normalizes the joint fluctuation measure by the separate price and volume fluctuation functions at order two. The resulting coefficient, ρ<sub>DXA</sub>(<i>s</i>), describes the strength of their joint fluctuations on a common scale. The inset captures a sharp initial decline in the Tehran and Shanghai series. The other three indexes enter the comparison at 48 trading days, the start of their reported scaling ranges.</p>
+      <figure><a href="./figures/figure-5.webp"><img src="./figures/figure-5.webp" width="1396" height="1419" loading="lazy" alt="The upper plot compares lag-based statistics with a chi-square threshold. The lower plot and inset show positive price–volume coefficients that generally fall as window length increases, with lower long-window values in Tehran and Shanghai."></a>
+        <figcaption><strong>Figure 5. Detecting dependence and measuring its size.</strong> The upper and lower plots have different vertical axes. Above, compare each test statistic with its critical value. Below, compare indexes at the same window length. The inset enlarges the shortest windows. <a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Published figure, p. 9</a>.</figcaption>
+      </figure>
+      <p>At longer horizons, Tehran and Shanghai settle into a lower range, roughly 0.20–0.35 in the authors’ description. The DJIA, S&amp;P 500 and TOPIX stay nearer 0.40–0.60 over their fitted scales. For a reader interpreting a burst in market activity, a strong association at short horizons can coexist with weaker coupling in fluctuations measured over several months.</p>
+      <p class="method-note"><strong>Meaning of the coefficient.</strong> The paper’s joint fluctuation calculation uses absolute residual products. The lower curves are positive, including where the second-order Hurst exponent is below 0.50. Their level cannot indicate whether prices rose or fell when volume changed. <a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">Long-horizon results and discussion</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="interpretation" data-nav="Interpretation and limits">
+  <h2>Interpretation and limits</h2>
+  <p>The same index can show detectable price–volume dependence, a falling coefficient at long horizons and different scaling for small and large fluctuations. These findings describe different features of the data. An analyst interpreting volume as evidence about price fluctuations can ask which horizon and which fluctuation sizes the evidence covers.</p>
+  <p>The comparison uses five index series over one common historical period. Two of the five represent the United States. Differences between the groups cannot isolate a market-development effect. In particular, the paper does not observe investor identities, order direction or interventions that would identify a mechanism such as manipulation. It also does not evaluate a trading rule on future returns. Its empirical contribution is to measure how fluctuations in price and trading activity fit together over the horizons observed.</p>
+</section>
+<section id="citation" data-nav="Citation and related work">
+  <h2>Citation and related work</h2>
+  <p class="citation">Ardalankia, J., Osoolian, M., Haven, E., and Jafari, G. R. (2020). <cite>Scaling features of price–volume cross correlation.</cite> Physica A: Statistical Mechanics and its Applications, 549, 124111.</p>
+  <p class="source-links"><a href="https://doi.org/10.1016/j.physa.2019.124111" target="_blank" rel="noopener">DOI 10.1016/j.physa.2019.124111</a></p>
+  <p class="figure-license">Figures 1–5 are from the published article. The cover enlarges the lower panel of Figure 5. © 2020 Elsevier B.V.</p>
+  <p><strong>My contribution.</strong> I helped design the study and its method, curated and analyzed the data, wrote the software, created the visualizations, and helped draft and revise the paper.</p>
+  <div class="related"><h3>What can a network reveal about two coupled series?</h3><p>A related paper turns simultaneous movements in two series into a network. It offers a different way to examine patterns in their joint behavior.</p><a href="/modern/research/coupled-time-series/">Read Mapping coupled time-series onto a complex network</a></div>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="report-width report-footer"><a href="/modern/#ardalankia2020scaling">Back to Research</a><span>Report updated <time datetime="2026-11-29">29 November 2026</time></span><a href="#top">Back to top</a></footer>
+</body>
+</html>

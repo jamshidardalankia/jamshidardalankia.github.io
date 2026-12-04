@@ -8,7 +8,19 @@ provides Research, Teaching, Research Applications, Code and About pages.
 Its sidebar includes a link back to the original version. Internal links stay
 in the same tab; external research and profile links open a new tab.
 
-## Updating shared content
+## Current deployment source
+
+The complete `/modern/` site is exported from the maintained full-site source,
+including its research reports, teaching pages and assets. The public classic
+homepage remains independent. Do not run the legacy generator below over the
+current full version: it reconstructs an older, shorter version from the classic
+pages. Publish the rendered `dist/modern/` tree and its referenced assets instead.
+The standalone research dashboard is exported to `/research-applications/sca/`.
+
+The teaching page is named **Teaching pedagogy** at `/modern/teaching/pedagogy/`.
+The previous `/modern/teaching/agenda/` URL redirects to that page.
+
+## Legacy generator (archived instructions)
 
 Edit the original source pages, then run:
 

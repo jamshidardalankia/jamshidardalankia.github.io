@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="612" viewBox="0 0 360 612" role="img" aria-labelledby="ai-workflow-mobile-title ai-workflow-mobile-desc">
+  <title id="ai-workflow-mobile-title">The student directs and verifies an AI-assisted figure</title>
+  <desc id="ai-workflow-mobile-desc">The student defines the question, audience, data, and assumptions, and AI proposes a diagram or plotting code. The student reviews meaning, relationships, assumptions, data, units, and scales. Work needing revision loops back to the student's task brief. After checking, the student reproduces the figure and explains the reasoning.</desc>
+  <defs>
+    <marker id="ai-mobile-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L8 4.5 L1 8" fill="none" stroke="#00008b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <style>
+    text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #1c1c1e; font-size: 16px; }
+    .title { font-size: 18px; font-weight: 500; fill: #00008b; }
+    .muted { fill: #5f5f66; }
+    .flow { fill: none; stroke: #00008b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#ai-mobile-arrow); }
+  </style>
+  <rect width="360" height="612" fill="#ffffff"/>
+
+  <rect x="32" y="20" width="296" height="96" rx="5" fill="#ffffff" stroke="#d2d2de"/>
+  <text class="title" x="50" y="49">Student defines the task</text>
+  <text x="50" y="78">Question · audience</text>
+  <text class="muted" x="50" y="102">Data · assumptions</text>
+  <path class="flow" d="M180 124 V146"/>
+  <text class="muted" x="199" y="141">Prompt</text>
+
+  <rect x="32" y="156" width="296" height="96" rx="5" fill="#ffffff" stroke="#d2d2de"/>
+  <text class="title" x="50" y="185">AI proposes a draft</text>
+  <text x="50" y="214">Diagram or plotting code</text>
+  <text class="muted" x="50" y="238">A starting point for review</text>
+  <path class="flow" d="M180 260 V282"/>
+  <text class="muted" x="199" y="277">Inspect</text>
+
+  <rect x="32" y="292" width="296" height="120" rx="5" fill="#f8f8fc" stroke="#00008b" stroke-width="1.2"/>
+  <text class="title" x="50" y="321">Student verifies</text>
+  <text x="50" y="349">Meaning &amp; relationships</text>
+  <text x="50" y="373">Assumptions &amp; calculations</text>
+  <text x="50" y="397">Data, units &amp; scales</text>
+
+  <path d="M99 420 V426 M263 420 V426" fill="none" stroke="#00008b" stroke-width="1.6"/>
+  <text class="muted" x="99" y="444" text-anchor="middle">Needs revision</text>
+  <text class="muted" x="263" y="444" text-anchor="middle">After checking</text>
+  <path class="flow" d="M99 451 V464"/>
+  <path class="flow" d="M263 451 V464"/>
+
+  <rect x="32" y="474" width="134" height="118" rx="5" fill="#ffffff" stroke="#d2d2de"/>
+  <text class="title" x="47" y="503">Revise</text>
+  <text x="47" y="533">Instructions</text>
+  <text x="47" y="557">or code</text>
+  <text class="muted" x="47" y="581">Check again</text>
+  <path class="flow" d="M24 533 H12 V68 H24"/>
+
+  <rect x="196" y="474" width="132" height="118" rx="5" fill="#f8f8fc" stroke="#d2d2de"/>
+  <text class="title" x="211" y="502">Reproduce</text>
+  <text class="title" x="211" y="525">and explain</text>
+  <text x="211" y="553">Figure + code</text>
+  <text x="211" y="579">Reasoning</text>
+</svg>
