@@ -313,3 +313,14 @@ address { font-style: normal; margin-top: .45rem; }
 }
 .not-found { padding-block: clamp(3.5rem, 8vw, 6rem); }
 .not-found h1 { font: 400 2.5rem/1.2 var(--serif); margin-bottom: .8rem; }
+
+/* Discreet link to the full academic profile. */
+.extended-profile-link { margin: -1rem 0 1.5rem; text-align: right; }
+.extended-profile-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
