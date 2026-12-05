@@ -1,3 +1,35 @@
+# Two separate versions and future promotion — 5 December 2026
+
+The user confirmed two separate site versions:
+- `/`: the concise current public website, retained until explicit promotion.
+- `/main/`: the complete academic website. All its pages, dashboard, images,
+  styles and scripts must resolve beneath `/main/`. Navigation within the full
+  version must not return visitors to the concise version.
+
+The full dashboard lives at `/main/research-applications/sca/`. The former
+`/research-applications/sca/` URL redirects there, preserving query strings and
+fragments. The profile photo and publication figures have independent copies
+under `/main/assets/` and `/main/figures/`. The old `/modern/` page redirects
+remain for previously shared links. Do not overwrite them with old source.
+
+Promotion is a future action, not part of this change. When the user requests it:
+1. Archive the concise source before replacing it.
+2. Publish the complete `main/` tree at the root, remapping `/main/` internal
+   URLs to the corresponding root URLs.
+3. Retain every previously shared `/main/.../` URL as a redirect to its promoted
+   root page, preserving query strings and fragments. Update older compatibility
+   redirects directly to those destinations, preventing redirect chains/loops.
+4. Check every page, asset and internal link before publishing.
+
+Do not ask the user to manually delete the `main/` addresses. They are stable
+links for CVs, even after their content is promoted to the root. Keep existing
+noindex settings until the user authorizes changing indexing. Do not run the
+legacy generator below over the maintained full site.
+
+The following notes describe earlier states; this section takes precedence.
+
+---
+
 # Stable full-profile URL — 5 December 2026
 
 The maintained full academic profile is now at `/main/`. Edit or publish the
