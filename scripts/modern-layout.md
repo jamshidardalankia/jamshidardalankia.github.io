@@ -1,3 +1,26 @@
+# Stable full-profile URL — 5 December 2026
+
+The maintained full academic profile is now at `/main/`. Edit or publish the
+complete `main/` tree, preserving its research reports, teaching pages and assets.
+The classic homepage remains at `/`; the results dashboard remains at
+`/research-applications/sca/`.
+
+Every former `/modern/.../` HTML page is a compatibility redirect to its
+corresponding `/main/.../` page. Do not delete these redirects: previously sent
+CVs and emails may contain them. Redirect scripts preserve query strings and
+section fragments, with a meta-refresh and ordinary-link fallback. Old asset
+paths remain available. The previous teaching agenda URL goes directly to
+`/main/teaching/pedagogy/`.
+
+Keep `/main/` available when the site is redesigned or promoted to the root.
+The full profile's existing noindex settings are unchanged. This is an unlisted
+public site, not an authenticated private site; do not treat noindex as security.
+
+Do not run the legacy generator below over either current tree. The remainder
+of this document records the earlier /modern/ layout and archived workflow.
+
+---
+
 # Two website layouts
 
 The original site remains at `/`, with its existing `styles.css`, content,

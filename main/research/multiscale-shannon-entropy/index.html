@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Does co-movement among Tehran stocks help predict the market index after accounting for the index’s own history?">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Scaling analysis of price by multi-scale Shannon entropy | Jamshid Ardalankia</title>
+  <link rel="icon" type="image/svg+xml" href="/main/favicon.svg">
+  <link rel="stylesheet" href="../overview.css?v=4076308913dd">
+  <script src="../report.js?v=1e1c11ec2a3d" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="report-mast">
+    <div class="report-width mast-inner">
+      <a class="report-author-site" href="/main/">Jamshid Ardalankia</a>
+      <nav aria-label="Site navigation"><a href="/main/#osoolian2023scaling">Research</a><a href="/main/research-applications/">Research Applications</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="publication-cover">
+  <div class="report-width cover-grid">
+    <div>
+      <p class="publication-line">International Journal of Modern Physics C <span>·</span> 2023 issue</p>
+      <h1>Scaling analysis of price by multi-scale Shannon entropy</h1>
+      <p class="report-question">Does co-movement among Tehran stocks help predict the market index after accounting for the index’s own history?</p>
+      <p class="authors">Mohammad Osoolian, Mohammad Esmaeeil Fadaeinejad, Mobina Bagheri, and <a href="/main/about/">Jamshid Ardalankia</a><span>Published online 29 September 2022</span></p>
+    </div>
+    <figure class="cover-plate">
+      <a href="#nonlinear-results"><img src="./figures/nonlinear-lag-evidence.webp" width="1657" height="833" fetchpriority="high" alt="Counts of nonlinear tests below 5 percent. The smaller spectral components give four of four for monthly, quarterly and half-yearly windows."></a>
+      <figcaption><a href="#nonlinear-results">How many lag settings passed the nonlinear test? Plotted from Table 6 for this report.</a></figcaption>
+    </figure>
+  </div>
+</header>
+<nav class="access-band" aria-label="Paper and accompanying materials"><div class="report-width">
+  <a class="paper-access" href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Read the published paper</a>
+  <a href="#citation">Cite this paper</a>
+</div></nav>
+    <div class="report-width reading-layout">
+      <aside class="contents"><nav aria-label="In this report">
+        <h2>In this report</h2>
+        <a href="#executive-summary">Executive summary</a>
+<a href="#key-findings">Key findings</a>
+<a href="#construction">Data and entropy construction</a>
+<a href="#data-evidence">Distributions and persistence</a>
+<a href="#linear-tests">Linear predictive evidence</a>
+<a href="#nonlinear-tests">Nonlinear predictive evidence</a>
+<a href="#interpretation">Interpretation and limits</a>
+<a href="#citation">Citation and related work</a>
+        <button type="button" class="expand-tool" hidden aria-controls="report-text">Expand all sections</button>
+      </nav></aside>
+      <article class="report-text" id="report-text" aria-label="Research report">
+        <section id="executive-summary" data-nav="Executive summary">
+  <h2>Executive summary</h2>
+  <p class="lead">An index compresses many stock prices into a single number. Two markets can show similar index movements even if, underneath, most stocks are moving together in one market and many separate groups are moving in the other. Could yesterday’s pattern of co-movement help explain what comes next for the Tehran Stock Exchange index, TEDPIX?</p>
+  <p>We study daily closing prices from 1 July 2008 to 1 March 2018. We measure how returns on the index’s constituent stocks correlate over rolling monthly, quarterly, half-yearly and yearly windows. Singular value decomposition separates the correlation matrix into components of different sizes. An entropy measure lets us give more emphasis either to the components carrying large shares of the spectrum or to those carrying small shares. This produces eight time series to compare with TEDPIX.</p>
+  <p>The answer depends on what part of the spectrum we look at and what kind of predictive relationship we test. The smaller components have linear predictive content at monthly and quarterly windows and show nonlinear dependence at all four tested lag lengths for monthly, quarterly and half-yearly windows. Emphasizing the larger components gives a different pattern, with a linear result at the yearly window and a nonlinear result at the two shortest lag lengths of the quarterly window.</p>
+</section>
+<section id="key-findings" data-nav="Key findings">
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><a href="#linear-evidence">Three of the eight entropy series pass the linear test at 5%.</a> Monthly and quarterly windows at scale +50 give p-values of 0.0101 and 0.0017. The yearly window at scale −50 gives 0.0158.</li>
+    <li><a href="#nonlinear-results">The most consistent nonlinear result comes from the smaller spectral components.</a> At scale +50, all four lag specifications pass the 5% test in the monthly, quarterly and half-yearly windows. Neither scale reaches that threshold at any yearly lag.</li>
+    <li><a href="#quarterly-result">The quarterly result for the larger components weakens as more lags enter.</a> At scale −50, the printed p-values move from 0.0146 to 0.0426, 0.0584 and 0.0751. The first two are below 0.05.</li>
+    <li><a href="#descriptive-results">Low variation in an entropy measure can still carry information about timing.</a> The monthly +50 series has a reported standard deviation of 0.0008, compared with 0.0698 for its −50 counterpart. The less variable series passes both families of predictive tests at that window.</li>
+  </ul>
+</section>
+<section id="construction" data-nav="Data and entropy construction">
+  <h2>From stock returns to an entropy measure</h2>
+  <details class="topic" id="correlation-spectra" open><summary>What can constituent prices tell us that an index level leaves out?</summary><div class="topic-body">
+    <p>We take logarithmic price changes for the constituent stocks and use their pairwise Pearson correlations to describe co-movement in each window. Each stock has one row in the resulting matrix. Singular value decomposition then represents the whole matrix through a set of directions and their sizes. The sizes tell us how much of the matrix is concentrated in a few common patterns and how much is spread over other directions.</p>
+    <p>Dividing each singular value by the sum of the singular values gives a set of shares that sum to one. If one direction dominates, the distribution of shares is concentrated. If several directions have similar importance, the distribution is more even. We can therefore compare the organization of the market at different dates by following the distribution of those shares, without having to name the economic factor behind each direction.</p>
+    <p class="method-note"><strong>Input and outcome.</strong> The price application uses the TEDPIX index and its constituents. The focal tests put TEDPIX on the left-hand side and ask whether lagged entropy adds information. <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Correlation matrix, singular values and data</a>.</p>
+  </div></details>
+  <details class="topic" id="entropy-scales"><summary>Why use both positive and negative entropy scales?</summary><div class="topic-body">
+    <p>In ordinary Shannon entropy, a component with share <i>p</i> contributes its probability weight times its information content, log(1/<i>p</i>). A large share has small information content by this definition. A very small share has high information content. The paper introduces a power parameter that changes the influence of these terms when they are combined.</p>
+    <p>The familiar Shannon choice is scale 1. Here the contrasting settings are +50 and −50. The positive setting emphasizes large values of log(1/<i>p</i>), associated with small spectral shares. The negative setting emphasizes the other end of the distribution, associated with large shares. The paper calls these settings “noise” and “main information.” They are two weightings of the same estimated spectrum. Attributing a component to investor noise or fundamental news would require independent evidence on its source.</p>
+    <p class="method-note"><strong>Two independent choices.</strong> A quarterly window determines which history of co-movements goes into the matrix. The sign of the scale determines which part of that matrix’s spectrum receives emphasis. A lag setting, introduced later, determines how much past history enters the predictive test. <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Generalized entropy</a> · <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Rolling windows and scale choices</a>.</p>
+  </div></details>
+</section>
+<section id="data-evidence" data-nav="Distributions and persistence">
+  <h2>What the eight series look like</h2>
+  <details class="topic" id="descriptive-results"><summary>How different do the two scale settings look before testing predictability?</summary><div class="topic-body">
+    <p>In Figure 1, start with the standard-deviation panel. Within each window the +50 entropy series varies much less than its −50 counterpart. For the yearly window the reported standard deviations are 0.0011 and 0.0771, respectively. Compare the skewness panel, too. At +50 the yearly series is slightly right-skewed (0.2559), while the monthly series is strongly left-skewed (−1.9579). Changing the observation window alters the distribution even when the entropy scale stays fixed.</p>
+    <figure><a href="./figures/figure-1.webp"><img src="./figures/figure-1.webp" width="1380" height="1230" loading="lazy" alt="Five published bar charts compare kurtosis, mean, skewness, standard deviation and the Jarque–Bera statistic for TEDPIX and each of the eight entropy series."></a><figcaption><strong>Figure 1. Distribution of TEDPIX and the eight entropy series.</strong> Each panel shows a different statistic. Use its own vertical axis and compare the two entropy settings within the same window. The monthly +50 series has the largest Jarque–Bera statistic in the figure. <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Original figure</a> · <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Table 1 with exact values</a>.</figcaption></figure>
+    <p>The Jarque–Bera results reject a Gaussian distribution for all nine series in the paper. Skewness and kurtosis describe the shape of the observations. Neither tells us whether one series contains advance information about another. That requires tests on their time ordering.</p>
+  </div></details>
+  <details class="topic" id="persistence"><summary>How does the analysis handle persistence in the index and the entropy series?</summary><div class="topic-body">
+    <p>The augmented Dickey–Fuller test for the TEDPIX level gives p = 0.8745. Its first difference rejects the unit-root null. The monthly −50 entropy series is the one series that rejects the null in levels at 1%. For the other seven entropy series, the tests give evidence of stationarity after one difference. That matters because persistence in levels can make a conventional regression look more informative than it is.</p>
+    <p>The authors next pair each of the seven persistent entropy series with the index. Johansen maximum-eigenvalue tests reject zero cointegrating relationships for each pair at 5%, while the subsequent test permits one relationship. For example, the quarterly −50 pair gives p = 0.048 for zero relationships and p = 0.659 for at most one. This evidence about long-run association motivates a test formulated to handle integrated series. Determining which series leads requires a separate test.</p>
+    <p class="method-note"><strong>Sources.</strong> <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Table 2, unit-root tests</a> · <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Table 3, cointegration tests</a>.</p>
+  </div></details>
+</section>
+<section id="linear-tests" data-nav="Linear predictive evidence">
+  <h2>Which measures help in a linear model?</h2>
+  <details class="topic" id="linear-evidence"><summary>Does adding past entropy improve the explanation of TEDPIX in the linear system?</summary><div class="topic-body">
+    <p>The Toda–Yamamoto test asks whether lagged entropy enters the index equation once its own history is included. The authors select the lag order with the Schwarz criterion and estimate a vector autoregression in levels augmented for the maximum order of integration. The table gives p-values for the restriction on lagged entropy in the model with an intercept.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Linear test of predictive content at each window and scale"><table class="numeric"><caption>Linear Toda–Yamamoto p-values by construction window</caption>
+      <thead><tr><th scope="col">Window</th><th scope="col">Scale −50</th><th scope="col">Scale +50</th></tr></thead>
+      <tbody><tr><th scope="row">Monthly</th><td>0.1081</td><td><strong>0.0101</strong></td></tr><tr><th scope="row">Quarterly</th><td>0.1816</td><td><strong>0.0017</strong></td></tr><tr><th scope="row">Half-yearly</th><td>0.1054</td><td>0.4420</td></tr><tr><th scope="row">Yearly</th><td><strong>0.0158</strong></td><td>≈ 0.42</td></tr></tbody>
+    </table></div>
+    <p>At the yearly window it is the −50 series that adds linear information. At the monthly and quarterly windows it is the +50 series. For the half-yearly window, neither printed linear p-value falls below 0.05. The abstract includes half-yearly +50 among the linear findings. Its reported linear p-value is 0.442, while the separate nonlinear test is significant at all four lag settings. The distinction changes which model supports the result.</p>
+    <p class="method-note"><strong>Reading the table.</strong> Bold entries are below 0.05. Each p-value refers to its own test against the null that lagged entropy adds no linear predictive information. Measuring the size, sign or profitability of a forecast would require additional estimates. <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Table 4</a> · <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Lag selection and interpretation</a>.</p>
+  </div></details>
+</section>
+<section id="nonlinear-tests" data-nav="Nonlinear predictive evidence">
+  <h2>What changes when the relationship can be nonlinear?</h2>
+  <details class="topic" id="residuals"><summary>Why test for dependence after fitting the linear models?</summary><div class="topic-body">
+    <p>If linear dynamics accounted for the time dependence in the fitted system, little systematic structure should remain in its residuals. The paper applies the Brock–Dechert–Scheinkman (BDS) test to the TEDPIX residuals from each pairing. It examines embedding dimensions from two through six at neighborhood sizes of 0.5 and 1.5 residual standard deviations. The reported tests reject independent and identically distributed residuals throughout.</p>
+    <p>A residual test establishes that there is remaining structure to investigate. The dependence could come from several features of the system. The subsequent Diks–Panchenko test addresses the directional question directly. It asks whether the conditional distribution of the next index observation depends on past entropy after accounting for past values of the index. <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Table 5, residual diagnostics</a> · <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Null hypothesis for the directional test</a>.</p>
+  </div></details>
+  <details class="topic" id="nonlinear-results"><summary>Which scale and window combinations pass the nonlinear test?</summary><div class="topic-body">
+    <p>The authors use a one-sided Diks–Panchenko test, a bandwidth of 0.9 and matching entropy and index lag lengths from one to four. Each row below fixes the window and scale used to construct entropy. Moving across a row changes the lag history supplied to the test. At +50 the smallest p-values are associated with the monthly window, all below 0.002. The half-yearly +50 p-values are higher but each remains below 0.05.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Nonlinear Diks–Panchenko p-values for each lag"><table class="numeric"><caption>Nonlinear test of entropy predicting TEDPIX, by lag length</caption>
+      <thead><tr><th scope="col">Window and scale</th><th scope="col">1 lag</th><th scope="col">2 lags</th><th scope="col">3 lags</th><th scope="col">4 lags</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Monthly −50</th><td>0.2638</td><td>0.1860</td><td>0.1448</td><td>0.1811</td></tr>
+        <tr><th scope="row">Monthly +50</th><td><strong>0.0011</strong></td><td><strong>0.0014</strong></td><td><strong>0.0012</strong></td><td><strong>0.0012</strong></td></tr>
+        <tr><th scope="row">Quarterly −50</th><td><strong>0.0146</strong></td><td><strong>0.0426</strong></td><td>0.0584</td><td>0.0751</td></tr>
+        <tr><th scope="row">Quarterly +50</th><td><strong>0.0069</strong></td><td><strong>0.0065</strong></td><td><strong>0.0102</strong></td><td><strong>0.0175</strong></td></tr>
+        <tr><th scope="row">Half-yearly −50</th><td>0.0653</td><td>0.1239</td><td>0.1642</td><td>0.2118</td></tr>
+        <tr><th scope="row">Half-yearly +50</th><td><strong>0.0250</strong></td><td><strong>0.0341</strong></td><td><strong>0.0304</strong></td><td><strong>0.0291</strong></td></tr>
+        <tr><th scope="row">Yearly −50</th><td>0.3628</td><td>0.5238</td><td>0.6568</td><td>0.7128</td></tr>
+        <tr><th scope="row">Yearly +50</th><td>0.2515</td><td>0.1585</td><td>0.1319</td><td>0.1071</td></tr>
+      </tbody>
+    </table></div>
+    <p class="method-note"><strong>Reading the cover graphic.</strong> It counts the bold entries in each row of this table. The four lag lengths reuse the same data. A count of four describes consistency across lag choices within this sample. <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Original Table 6 and test settings</a>.</p>
+  </div></details>
+  <details class="topic" id="quarterly-result"><summary>How much evidence is there for the larger quarterly components?</summary><div class="topic-body">
+    <p>The quarterly −50 row is the only negative-scale series with a nonlinear p-value below 0.05. One lag gives 0.0146 and two give 0.0426. At three lags the table gives 0.0584, although the accompanying text groups that lag among the 5% rejections. Four lags gives 0.0751. Using the same 5% rule throughout leaves two qualifying lag lengths. Both remaining p-values are below 0.10, which explains why the choice of threshold matters here.</p>
+    <p>Compare this row with the yearly −50 result. The yearly series passes the linear test but none of its nonlinear lag settings crosses 5%. The quarterly series shows the reverse configuration. Asking which entropy scale “works” therefore leaves out two pieces of the answer, the horizon over which co-movement is measured and the statistical relationship being tested. <a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">Quarterly and yearly rows in Table 6</a>.</p>
+  </div></details>
+</section>
+<section id="interpretation" data-nav="Interpretation and limits">
+  <h2>Interpretation and limits</h2>
+  <p>For this market and period, treating the entire correlation spectrum as a single pool can conceal which components carry a temporal signal. The small-share end is especially informative across several shorter windows. The different yearly result at the large-share end gives a reason to keep both ends of the spectrum when assessing predictability.</p>
+  <p>Here predictive content means that past entropy helps describe subsequent index behavior under the specified statistical test. The comparison uses one market, estimated rolling windows and multiple related specifications. The reported outcomes are in-sample test statistics. Establishing forecast accuracy or investment value would require held-out predictions, a decision rule and a trading-cost model. Identifying a causal channel from entropy to prices would require separate evidence.</p>
+</section>
+<section id="citation" data-nav="Citation and related work">
+  <h2>Citation and related work</h2>
+  <p class="citation">Osoolian, M., Fadaeinejad, M. E., Bagheri, M., and Ardalankia, J. (2023). <cite>Scaling analysis of price by multi-scale Shannon entropy.</cite> International Journal of Modern Physics C, 34(3), 2350038. First published online 29 September 2022.</p>
+  <p class="source-links"><a href="https://doi.org/10.1142/S0129183123500389" target="_blank" rel="noopener">DOI 10.1142/S0129183123500389</a></p>
+  <p class="figure-license">Figure 1 reproduces the authors’ published figure. The cover graphic summarizes the published Table 6. The article credits World Scientific Publishing Company.</p>
+  <div class="related"><h3>How do price and trading volume move together across scales?</h3><p>A related study asks whether price–volume dependence varies across investment horizons and fluctuation sizes in five stock index series. Its scale-specific cross-correlations address a different question from the entropy test here.</p><a href="/main/research/price-volume-cross-correlation/">Read the price–volume cross-correlation report</a></div>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="report-width report-footer"><a href="/main/#osoolian2023scaling">Back to Research</a><span>Report updated <time datetime="2026-11-29">29 November 2026</time></span><a href="#top">Back to top</a></footer>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When friends behave alike, how can a study distinguish choosing similar friends from being influenced by them?">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Methods for social network analysis | Jamshid Ardalankia</title>
+  <link rel="icon" type="image/svg+xml" href="/main/favicon.svg">
+  <link rel="stylesheet" href="../overview.css?v=4076308913dd">
+  <script src="../report.js?v=1e1c11ec2a3d" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="report-mast">
+    <div class="report-width mast-inner">
+      <a class="report-author-site" href="/main/">Jamshid Ardalankia</a>
+      <nav aria-label="Site navigation"><a href="/main/#social-network-analysis">Research</a><a href="/main/research-applications/">Research Applications</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="publication-cover">
+  <div class="report-width cover-grid">
+    <div>
+      <p class="publication-line">Invited reference chapter <span>·</span> Online module 2025 <span>·</span> Encyclopedia edition 2027</p>
+      <h1>Methods for social network analysis</h1>
+      <p class="report-question">When friends behave alike, how can a study distinguish choosing similar friends from being influenced by them?</p>
+      <p class="authors">Tracy M. Sweet and <a href="/main/about/">Jamshid Ardalankia</a></p>
+    </div>
+    <figure class="cover-plate">
+      <a href="#network-design"><img src="./figures/figure-2.webp" width="1904" height="410" fetchpriority="high" alt="Three networks with different rules about which nodes can connect within and between layers."></a>
+      <figcaption><a href="#network-design">Which ties are possible? Compare the three network designs in Figure 2.</a></figcaption>
+    </figure>
+  </div>
+</header>
+<nav class="access-band" aria-label="Chapter and accompanying materials"><div class="report-width">
+  <a class="paper-access" href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Read the published chapter</a>
+  <a href="#citation">Cite this chapter</a>
+</div></nav>
+    <div class="report-width reading-layout">
+      <aside class="contents"><nav aria-label="In this report">
+        <h2>In this report</h2>
+        <a href="#executive-summary">Chapter overview</a>
+<a href="#key-findings">Key ideas</a>
+<a href="#network-representation">Defining the network</a>
+<a href="#description">Measuring network structure</a>
+<a href="#network-models">Selection, influence and interference</a>
+<a href="#measurement">Measurement and psychometrics</a>
+<a href="#interpretation">Scope and interpretation</a>
+<a href="#citation">Citation and related work</a>
+        <button type="button" class="expand-tool" hidden aria-controls="report-text">Expand all sections</button>
+      </nav></aside>
+      <article class="report-text" id="report-text" aria-label="Research report">
+        <section id="executive-summary" data-nav="Chapter overview">
+  <h2>Chapter overview</h2>
+  <p class="lead">Suppose two teachers who exchange advice adopt the same classroom practice. They might have sought each other out because they already taught alike. One might have learned from the other. Both might work in a school that introduced the practice. The observed tie is the same in all three accounts. The study needed to distinguish them is different.</p>
+  <p>This chapter follows a network study from the definition of a tie to the claim a researcher can make. We use a six-node graph to show how to read a directed relationship. We then examine how a pair of nominations, a person’s position and the organization of a whole group each call for different summaries. Once the question turns to explanation, researchers must decide whether they are trying to explain a tie or an outcome for a person.</p>
+  <p>The final sections turn to problems that arise even with well-chosen models. An intervention can reach someone through a treated neighbor. Two survey respondents can attach different meanings to “support.” In a psychological network, an edge can be an estimated association between questionnaire items. Each changes how a reader should interpret the graph.</p>
+</section>
+<section id="key-findings" data-nav="Key ideas">
+  <h2>Key ideas</h2>
+  <ul class="findings">
+    <li><a href="#reading-a-directed-network">A node can receive many nominations while sending few.</a> In the chapter’s example, four arrows enter node 2 and two leave it. A study of advice seeking must specify which end of that arrow represents the source of advice.</li>
+    <li><a href="#network-design">The allowed relationships determine what can be observed.</a> A student–instructor office-hour network records attendance across two groups. Following the same faculty members across friendship and collaboration records two relations among one set of people.</li>
+    <li><a href="#selection">Who forms a tie and who changes their behavior are separate research questions.</a> Selection models treat a relationship as the outcome. Influence models use relationships to explain a later individual outcome.</li>
+    <li><a href="#interference">A person’s treatment assignment can affect someone else’s outcome.</a> Interaction among participants can alter the comparison in an experiment, including when people who interact receive different assignments.</li>
+    <li><a href="#psychometrics">The meaning of centrality depends on what an edge measures.</a> A record of whom someone contacts and a partial correlation between two symptoms answer different questions about the nodes they connect.</li>
+  </ul>
+</section>
+<section id="network-representation" data-nav="Defining the network">
+  <h2>Defining the network</h2>
+  <details class="topic" id="reading-a-directed-network" open><summary>What can we read directly from an arrow or a row of the matrix?</summary>
+    <div class="topic-body">
+      <p>Consider email within a workplace during a particular week. An arrow from one employee to another could mean at least one message was sent. Its weight could instead count how many were sent. A different observation window, a different threshold or reversing sender and recipient would change the network under study.</p>
+      <figure><a href="./figures/figure-1.webp"><img src="./figures/figure-1.webp" width="1001" height="1001" loading="lazy" alt="Six labeled nodes with directed arrows. Node 2 receives arrows from 1, 3, 4 and 6 and sends arrows to 1 and 4."></a>
+        <figcaption><strong>Figure 1. An example with six nodes.</strong> Follow the arrowheads around node 2. The two arrows connecting 1 and 2 point in opposite directions. The tie from 6 to 2 runs in one direction. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, p. 2</a>.</figcaption>
+      </figure>
+      <p>In the adjacency matrix, row <i>i</i> records the ties that leave node <i>i</i>, and column <i>j</i> records the ties that end at node <i>j</i>. For node 1, there is a direct route to 2 and also a route through 4. Starting at 2, one can reach 1 and 4, but following the arrows never takes one to 6. Drawing two nodes near each other on the page does not supply a missing route.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Counts calculated from the chapter's six-node matrix"><table class="numeric">
+        <caption>A worked reading of the chapter’s matrix</caption>
+        <thead><tr><th scope="col">Node</th><th scope="col">Incoming ties</th><th scope="col">Outgoing ties</th></tr></thead>
+        <tbody><tr><th scope="row">1</th><td>1</td><td>2</td></tr><tr><th scope="row">2</th><td>4</td><td>2</td></tr><tr><th scope="row">3</th><td>1</td><td>3</td></tr><tr><th scope="row">4</th><td>3</td><td>1</td></tr><tr><th scope="row">5</th><td>1</td><td>1</td></tr><tr><th scope="row">6</th><td>0</td><td>1</td></tr></tbody>
+      </table></div>
+      <p class="method-note"><strong>Worked quantities.</strong> The counts in this guide were calculated from the published example. Each column sums to ten directed ties. The six diagonal entries exclude self-ties. The chapter uses numbered nodes as an illustration and assigns them no individual identities.</p>
+    </div>
+  </details>
+  <details class="topic" id="network-design"><summary>Which network design fits the relationships being measured?</summary>
+    <div class="topic-body">
+      <p>A bipartite design is appropriate when the two endpoints have different roles. For office hours, a tie joins a student to an instructor. A few students visiting every instructor and a few instructors seeing most students could generate similar totals. Retaining both sets of nodes lets the analyst tell those patterns apart.</p>
+      <figure><a href="./figures/figure-2.webp"><img src="./figures/figure-2.webp" width="1904" height="410" loading="lazy" alt="Three side-by-side diagrams compare connections within and across two layers. The rightmost has links only between the two sets."></a>
+        <figcaption><strong>Figure 2. Different rules for making connections.</strong> Compare the solid within-layer links and dashed cross-layer links. At far right, every link joins the orange set to the green set. At left, relationships also exist within each layer. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, p. 3</a>.</figcaption>
+      </figure>
+      <p>A multiplex design follows the same actors through several relationships, such as faculty friendship, coauthorship and committee service. An interdependent network can connect distinct groups whose functioning depends on links between them. Multilevel data can also arise from a sampling design, such as separate classroom networks, or repeated observations of one classroom across a year. In those cases the level indexes a classroom or a time point.</p>
+      <p>A hyperedge can record an entire author team on one paper. Converting that team to pairs loses the record that those authors participated together on the same occasion. An ego-network survey starts from a sampled person, records their contacts and can ask which of those contacts know each other. A roster-based survey instead starts from the specified group and records ties within its boundary. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, pp. 3–4</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="description" data-nav="Measuring network structure">
+  <h2>Measuring network structure</h2>
+  <details class="topic" id="centrality"><summary>Which kind of centrality would matter for the question at hand?</summary>
+    <div class="topic-body">
+      <p>For a study of whom people consult, incoming nominations are a direct measure of how many colleagues name each person. For a study of communication across teams, a broker might receive few nominations and still lie on many of the shortest routes joining one team to another. Those are different kinds of prominence.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Research questions and centrality measures"><table>
+        <caption>Four meanings of a central position</caption>
+        <thead><tr><th scope="col">What matters in the study?</th><th scope="col">Measure</th><th scope="col">What it uses</th></tr></thead>
+        <tbody><tr><th scope="row">Direct contacts or nominations</th><td>Degree</td><td>Adjacent ties, counted separately by direction when appropriate</td></tr><tr><th scope="row">Brokerage between other actors</th><td>Betweenness</td><td>The share of shortest routes between others passing through the actor</td></tr><tr><th scope="row">Short routes to other members</th><td>Closeness</td><td>Distances from an actor to others, with reachability and direction specified</td></tr><tr><th scope="row">Connections to other prominent members</th><td>Eigenvector centrality</td><td>Neighbors’ centrality as well as the existence of a tie</td></tr></tbody>
+      </table></div>
+      <p class="method-note"><strong>Distance.</strong> The length of a shortest route is its geodesic distance. For Figure 1, some ordered pairs have no directed route. A distance-based analysis must state how it handles them. A route in the graph represents an opportunity for transmission. Observing that information actually traveled requires additional data. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, pp. 4–5</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="global-and-community"><summary>How can two groups have similar density and very different communities?</summary>
+    <div class="topic-body">
+      <p>Density records what fraction of possible ties exist. The six-node example allows 6 × 5 = 30 directed ties between distinct nodes. Ten are present, giving density 1/3. Three pairs exchange ties in both directions, so six of the ten observed ties are reciprocated. Knowing the density alone would reveal neither those mutual pairs nor how they connect the rest of the group.</p>
+      <p>Transitivity asks how often two linked steps are closed by a third tie. Assortativity by degree asks whether high-degree actors tend to connect to others with high degree. At the subgroup level, a <i>k</i>-core imposes a minimum number of within-group links for every member. A researcher looking for cohesive groups can therefore ask about a specific structural feature before choosing a method for assigning all members to communities.</p>
+      <p>Algorithms encode different definitions of a group. Walktrap uses the tendency of short random walks to stay in the same region. Infomap evaluates how compactly a walk through the network can be encoded. An edge-betweenness algorithm repeatedly removes edges traversed by many shortest paths, whereas a greedy modularity algorithm builds larger groups by merging smaller ones. The resulting partition depends on which organizing principle the researcher chooses. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, pp. 5–6</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="network-models" data-nav="Selection, influence and interference">
+  <h2>Selection, influence and interference</h2>
+  <details class="topic" id="selection"><summary>If the outcome is a tie, how do we model who connects?</summary>
+    <div class="topic-body">
+      <p>Children who share interests may choose one another as friends. An outgoing child may nominate many classmates across interests. A selection model can ask how a similarity between two people, or an attribute of either person, is associated with their tie. A further difficulty is dependence. My choice of a friend can be related to my existing friends’ choices.</p>
+      <p>Exponential random graph models specify such dependence through features of the graph, including patterns of ties the researcher expects to recur. In latent-variable models, unobserved group memberships or positions can make some ties more likely. Conditional on the latent structure and model parameters, ties can be modeled as independent. Stochastic block models and latent-space models give two versions of this approach. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, pp. 6–7</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="influence"><summary>If the outcome is a person's behavior, what would support an influence claim?</summary>
+    <div class="topic-body">
+      <p>A longitudinal influence model might relate a teacher’s practice this term to their own earlier practice and the earlier practices of colleagues from whom they sought advice. The researcher must specify whose earlier behavior counts as exposure. Advice can flow back from the nominated colleague to the person who nominated them, even though the nomination arrow points toward the colleague.</p>
+      <p>Earlier measurements establish timing. Similar pre-existing interests can still drive both friendship and later behavior, and colleagues can be exposed to common changes. The chapter discusses longitudinal coevolution models for examining how ties and individual attributes change together. Causal interpretation depends on the design and assumptions about confounding. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, p. 7</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="interference"><summary>How can a classroom intervention reach the comparison group?</summary>
+    <div class="topic-body">
+      <p>Suppose treated and untreated students discuss material introduced to only one group. A student’s later outcome can then depend on both their own assignment and assignments among their contacts. A conventional comparison blends the effect of receiving the intervention with the exposure that classmates transmit. If classmates pass on an effective intervention to controls, the contrast may shrink.</p>
+      <p class="method-note"><strong>Design implication.</strong> The usual no-interference assumption says that another person’s assignment leaves my potential outcome unchanged. Recording who interacts and when makes that assumption explicit. It also distinguishes an intervention’s direct effect from questions about spillovers through the classroom. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, p. 7</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="measurement" data-nav="Measurement and psychometrics">
+  <h2>Measurement and psychometrics</h2>
+  <details class="topic" id="measurement-error"><summary>Where can error enter a network survey?</summary>
+    <div class="topic-body">
+      <p>Someone can forget a collaborator, give the wrong time period or record a nickname that could refer to several people. Coding an ambiguous nomination as zero turns an unknown tie into a definite absence. Roster matching and explicit missing values address this part of data collection. The chapter reviews evidence that the consequences of missing or spurious ties depend on the statistic and the error process.</p>
+      <p>Even a perfectly transcribed answer can measure the wrong construct. For one respondent “support” might mean practical help from any acquaintance. For another it could mean turning to a trusted friend in a crisis. Resolving every name in the survey would leave that difference intact. It has to be addressed through the question, its interpretation and the link between the observed nomination and the relationship of interest. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, pp. 7–8</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="psychometrics"><summary>What changes when the nodes are symptoms or questionnaire items?</summary>
+    <div class="topic-body">
+      <p>In a symptom questionnaire, the original data have people in rows and items in columns. A network is inferred among the columns. For instance, a Gaussian graphical model can connect two items that retain a conditional association given the others. In a factor model, related responses can instead be understood through their loadings on an underlying construct. The two representations give the psychometrician different accounts of why responses vary together.</p>
+      <p>Strength centrality adds the absolute weights of a symptom’s partial correlations. A signed measure, expected influence, allows positive and negative weights to offset one another. An item with several strong associations of opposite signs can thus appear prominent under one criterion and much less so under the other. A population-level graph can also conceal differences in how symptoms covary within particular individuals.</p>
+      <p class="method-note"><strong>Interpretation.</strong> An item’s central position describes an association pattern for the measures, people and time points studied. Establishing that changing the item would change other symptoms requires evidence about intervention and timing. The chapter discusses debates about estimated centrality and the move toward person-specific temporal networks. <a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">Chapter, pp. 8–9</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="interpretation" data-nav="Scope and interpretation">
+  <h2>Scope and interpretation</h2>
+  <p>This is a methods chapter. The directed graph illustrates definitions, and the studies cited in the chapter supply examples of applications. A reader evaluating a network study can begin with three questions. Which pairs could have a tie? What observation records that tie? Which outcome does the model explain? Those choices set the meaning of a nomination count, a community assignment or an influence estimate.</p>
+</section>
+<section id="citation" data-nav="Citation and related work">
+  <h2>Citation and related work</h2>
+  <p class="citation">Sweet, T. M., and Ardalankia, J. (2027). <cite>Methods for social network analysis.</cite> In S. Sinharay (ed.), <cite>Encyclopedia of Measurement in Social Sciences</cite>, second edition, pp. 457–466. Elsevier.</p>
+  <p>The 2025 <cite>Reference Module in Social Sciences</cite> version has ten pages numbered 1–10. Page links in this guide use that pagination. Figures 1 and 2 are from Sweet and Ardalankia’s chapter, © 2025 Elsevier Inc.</p>
+  <p class="source-links"><a href="https://doi.org/10.1016/B978-0-443-26629-4.00118-0" target="_blank" rel="noopener">DOI 10.1016/B978-0-443-26629-4.00118-0</a> · <a href="https://shop.elsevier.com/books/encyclopedia-of-measurement-in-social-sciences/sinharay/978-0-443-26629-4" target="_blank" rel="noopener">Publisher’s encyclopedia listing</a></p>
+  <p><strong>My contribution to the chapter.</strong> I drafted the chapter text, developed the visualizations, reviewed the literature and wrote explanations of the network methods.</p>
+  <div class="related"><h3>Identifying communities across two financial networks</h3><p>The chapter cites a financial application of multilayer clustering. It asks whether grouping the same companies through their trading activity reveals relationships that are harder to see from returns alone.</p><a href="/main/research/multilayer-spillovers/">Read the PLOS ONE report</a></div>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="report-width report-footer"><a href="/main/#social-network-analysis">Back to Research</a><span>Report updated <time datetime="2026-11-29">29 November 2026</time></span><a href="#top">Back to top</a></footer>
+</body>
+</html>

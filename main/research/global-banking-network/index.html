@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="As more countries lend to one another, do the same few countries still dominate the global banking network?">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Analysis of the Global Banking Network by Random Matrix Theory | Jamshid Ardalankia</title>
+  <link rel="icon" type="image/svg+xml" href="/main/favicon.svg">
+  <link rel="stylesheet" href="../overview.css?v=4076308913dd">
+  <script src="../report.js?v=1e1c11ec2a3d" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="report-mast">
+    <div class="report-width mast-inner">
+      <a class="report-author-site" href="/main/">Jamshid Ardalankia</a>
+      <nav aria-label="Site navigation"><a href="/main/#namaki2021banking">Research</a><a href="/main/research-applications/">Research Applications</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="publication-cover">
+  <div class="report-width cover-grid">
+    <div>
+      <p class="publication-line">Frontiers in Physics <span>·</span> 18 January 2021</p>
+      <h1>Analysis of the Global Banking Network by Random Matrix Theory</h1>
+      <p class="report-question">As more countries lend to one another, do the same few countries still dominate the global banking network?</p>
+      <p class="authors">Ali Namaki, Reza Raei, <a href="/main/about/">Jamshid Ardalankia</a>, Leila Hedayatifar, Ali Hosseiny, Emmanuel Haven, and G. Reza Jafari</p>
+    </div>
+    <figure class="cover-plate">
+      <a href="#five-snapshots"><img src="./figures/japan-uk-1988.webp" width="651" height="622" fetchpriority="high" alt="In 1988 Q3 the UK is farthest right by transaction volume. Japan sits highest by participation in the leading eigenvector."></a>
+      <figcaption><a href="#five-snapshots">Japan and the United Kingdom trade places when the ranking moves from volume to network position. Detail of Figure 5.</a></figcaption>
+    </figure>
+  </div>
+</header>
+<nav class="access-band" aria-label="Paper and accompanying materials"><div class="report-width">
+  <a class="paper-access" href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Read the published paper <span>Frontiers in Physics</span></a>
+  <a href="#citation">Cite this paper</a>
+</div></nav>
+    <div class="report-width reading-layout">
+      <aside class="contents"><nav aria-label="In this report">
+        <h2>In this report</h2>
+        <a href="#executive-summary">Executive summary</a>
+<a href="#key-findings">Key findings</a>
+<a href="#data">Data and network construction</a>
+<a href="#connectivity">Connectivity and lending volume</a>
+<a href="#dominant-mode">The dominant lending pattern</a>
+<a href="#participation">Who participates in each mode?</a>
+<a href="#country-rankings">Country rankings</a>
+<a href="#interpretation">Interpretation and limits</a>
+<a href="#citation">Citation and related work</a>
+        <button type="button" class="expand-tool" hidden aria-controls="report-text">Expand all sections</button>
+      </nav></aside>
+      <article class="report-text" id="report-text" aria-label="Research report">
+        <section id="executive-summary" data-nav="Executive summary">
+  <h2>Executive summary</h2>
+  <p class="lead">In the third quarter of 1988, the United Kingdom accounted for the largest share of lending volume in the network. Japan occupied the strongest position in its dominant lending pattern. How could the rankings disagree? Adding up a country’s transactions tells us their size. Reading the entire network also tells us how that country’s partners connect to the rest of the system.</p>
+  <p>We study quarterly cross-border lending relationships among economies reporting to the Bank for International Settlements (BIS). The analysis runs from 1978 through 2018. We first count connections and measure volumes. We then use the largest eigenvalue of the weighted lending matrix to track the strength of its dominant pattern. Its associated eigenvector identifies the countries that contribute most to that pattern.</p>
+  <p>More economies acquired many counterparties over these four decades, while a small group continued to account for much of the volume. The leading eigenvalue rose steeply before 2008, above a comparison network in which the same lending weights were shuffled. Across the eigenvectors as a whole, participation broadened in the early 2000s. Participation in the leading eigenvector remained concentrated. These features describe different aspects of the same network.</p>
+</section>
+<section id="key-findings" data-nav="Key findings">
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><a href="#degree-and-volume">Lending relationships spread more widely than lending volume.</a> By the end of the sample many countries had similarly high numbers of counterparties. The United Kingdom and a few other economies still carried a disproportionate share of the amount transacted.</li>
+    <li><a href="#pre-and-post-2008">Bilateral placement contributed to the steep pre-crisis rise in the leading eigenvalue.</a> The shuffled network also rose as transaction sizes grew. The observed network lay above it and the two series lost their earlier upward momentum after 2008.</li>
+    <li><a href="#all-modes">More countries participated in smaller modes as the network expanded.</a> The mean concentration of the eigenvectors fell sharply in the early 2000s. The dominant mode continued to give considerable weight to a small set of countries.</li>
+    <li><a href="#five-snapshots">A country’s position could exceed its transaction share.</a> In 1978 Q3 the United Kingdom had 21.5% of volume and 31.73% of participation in the leading eigenvector. Ten years later, Japan led the latter ranking while the United Kingdom led the former.</li>
+  </ul>
+</section>
+<section id="data" data-nav="Data and network construction">
+  <h2>Data and network construction</h2>
+  <details class="topic" id="quarterly-network" open><summary>What does a lending link represent in a given quarter?</summary>
+    <div class="topic-body">
+      <p>Each quarter gives us a matrix derived from BIS bilateral locational banking statistics. A node represents a country or reporting economy’s banking sector. A directed link goes from the economy supplying a loan to the economy receiving it, and the weight records the amount attached to that relationship. With this representation we can ask how many partners an economy has and how much lending is concentrated among them.</p>
+      <p>The paper describes regular BIS reporters as the core countries. Figure 2 labels 31 economies, including banking centres such as Jersey and the Isle of Man. The active network grows over the period. A country near the edge of an early diagram can acquire many links in a later quarter. That change matters when interpreting concentration relative to an equal-participation benchmark.</p>
+      <p>BIS locational statistics assign positions by the residence of the banking office, so a country label need not match the nationality of the parent bank. The source series describe outstanding positions. We use the paper’s term “transaction volume” for the network weights. The figures do not count new loan originations during each quarter. <a href="https://data.bis.org/topics/LBS" target="_blank" rel="noopener">BIS definition of locational banking statistics</a>.</p>
+      <p class="method-note"><strong>Coverage.</strong> Section 3 describes quarterly networks from 1978 to 2018, and the final network snapshots are for 2018 Q3. The introduction describes the BIS data horizon as extending to 2019. The observations are country-level banking relationships. They do not reveal the identity or balance sheet of an individual lender. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Data and construction, p. 2</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="connectivity" data-nav="Connectivity and lending volume">
+  <h2>Connectivity and lending volume</h2>
+  <details class="topic" id="three-networks"><summary>What changed between the network maps of 1978, 1998 and 2018?</summary>
+    <div class="topic-body">
+      <p>For each date, start on the right of Figure 1. A larger circle means that an economy has more connections. In 1978 a small group of conspicuous nodes sits among many lightly connected ones. By 2018 a larger group has appreciable degree, with many more visible links among them. The pictures document how the distribution of connections changed over time.</p>
+      <figure><a href="./figures/figure-1.webp"><img src="./figures/figure-1.webp" width="1346" height="2432" loading="lazy" alt="Three rows for the third quarters of 1978, 1998 and 2018. Each pairs a clustered bilateral-volume matrix with a country network sized by degree."></a>
+        <figcaption><strong>Figure 1. Three cross-sections of cross-border banking.</strong> The trees on the left organize the weighted matrices. The circles on the right encode degree. Each heatmap has its own volume scale and country ordering. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Full plate, p. 3</a>.</figcaption>
+      </figure>
+      <p>The heatmaps recover information that the circle sizes cannot show. Dark cells cluster around certain rows and columns even in the later network. Read the labels and color key for each date before comparing cells across panels. A dark cell in 2018 refers to a different volume scale from a dark cell in 1978.</p>
+    </div>
+  </details>
+  <details class="topic" id="degree-and-volume"><summary>Did having more counterparties spread transaction volume evenly?</summary>
+    <div class="topic-body">
+      <p>Figure 2 follows each economy through the intervening quarters. In the degree panel, darker bands spread to many more rows in the latter part of the sample. In the volume panel, a few persistent dark rows stand out. Viewed together, the panels explain how connectivity can become more homogeneous while transaction sizes remain concentrated.</p>
+      <figure><a href="./figures/figure-2.webp"><img src="./figures/figure-2.webp" width="1952" height="987" loading="lazy" alt="Two heatmaps across quarters. Degrees increase across many country rows, while transaction volume remains concentrated in a few dark rows."></a>
+        <figcaption><strong>Figure 2. Number of connections and transaction volume by country.</strong> Read horizontally to follow one country over time. The red dashed line begins the final ten years used to sort rows. Each panel has its own ranking. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Original chart, p. 4</a>.</figcaption>
+      </figure>
+      <p>For example, Germany is second in the degree panel’s ordering, while the United States is second in the volume panel’s ordering. To compare the same country across panels, look up its code on both axes. The rank depends on the quantity being averaged over the last decade.</p>
+    </div>
+  </details>
+</section>
+<section id="dominant-mode" data-nav="The dominant lending pattern">
+  <h2>The dominant lending pattern</h2>
+  <details class="topic" id="shuffled-benchmark"><summary>How can we distinguish growth in loan sizes from changes in who lends to whom?</summary>
+    <div class="topic-body">
+      <p>The largest eigenvalue, λ<sub>max</sub>, is a summary of the strength of the matrix’s leading pattern. It responds to scale as well as placement. As a simple illustration, doubling every entry of a matrix doubles its largest eigenvalue, even though every lender keeps exactly the same partners. An increase in the observed eigenvalue alone therefore leaves its source ambiguous.</p>
+      <p>To construct a benchmark, the paper repeatedly chooses pairs of links at random and exchanges their values. In a given quarter, shuffling retains the network’s size and the collection of transaction weights. It disrupts which bilateral relationships carry those weights. Calculating λ<sub>max</sub> again tells us what the same set of values produces under the shuffled arrangement.</p>
+      <p class="method-note"><strong>What the benchmark holds fixed.</strong> Reassigning weights can change an individual country’s total. The comparison preserves the overall weight profile. It does not hold every country’s lending and borrowing totals fixed. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Shuffling procedure, p. 5</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="pre-and-post-2008"><summary>What happened to the leading eigenvalue around the financial crisis?</summary>
+    <div class="topic-body">
+      <p>The teal series in Figure 3 is the observed network. Its rise accelerates in the early 2000s and reaches its high around the 2008 crisis. The orange comparison also rises as the transaction weights grow, especially over 2002–2004. It remains well below the observed line as the latter climbs. Thus both the scale of lending and the bilateral arrangement of its largest links matter for the pre-crisis pattern.</p>
+      <figure><a href="./figures/figure-3.webp"><img src="./figures/figure-3.webp" width="983" height="809" loading="lazy" alt="Quarterly largest eigenvalue of the observed lending matrix in teal and its shuffled counterpart in orange. Both rise before 2008, and the observed series lies higher."></a>
+        <figcaption><strong>Figure 3. Observed and shuffled lending matrices.</strong> Compare the two lines within the same quarter to assess the influence of link placement. Follow either line across quarters to see changes in the scale of its leading pattern. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Original chart, p. 4</a>.</figcaption>
+      </figure>
+      <p>After the peak, the observed line falls, partly recovers and fluctuates below its earlier high. The shuffled series also loses its sustained growth. The paper interprets the different paths before and after 2008 as a lasting footprint of the crisis. The chart is a historical comparison, with no counterfactual estimate of the path the network would have taken in the absence of the crisis.</p>
+    </div>
+  </details>
+</section>
+<section id="participation" data-nav="Who participates in each mode?">
+  <h2>Who participates in each mode?</h2>
+  <details class="topic" id="inverse-participation"><summary>How can one number distinguish broad participation from a handful of hubs?</summary>
+    <div class="topic-body">
+      <p>The leading eigenvector assigns a component to each economy. A handful of large components means that relatively few countries account for much of that pattern. The same question can be asked of every other eigenvector. The paper measures concentration with the inverse participation ratio (IPR), the sum of the fourth powers of the components of a normalized eigenvector.</p>
+      <p class="equation" aria-label="The inverse participation ratio of mode k is the sum of the fourth powers of its normalized components.">IPR(k) = ∑<sub>i</sub> (u<sub>ki</sub>)<sup>4</sup></p>
+      <p>If one country accounts for the entire normalized vector, the IPR is 1. If all <i>N</i> countries have equal components of magnitude 1/√<i>N</i>, the IPR is 1/<i>N</i>. Values closer to the lower endpoint imply broader participation. Its reciprocal gives an effective count. For example, four equal components of one-half have an IPR of ¼. This arithmetical example illustrates the measure. The empirical series uses the estimated components for each quarter. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Equation 1 and its benchmarks</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="all-modes"><summary>Did the early-2000s broadening extend to the leading mode?</summary>
+    <div class="topic-body">
+      <p>Figure 4 runs two different summaries through time. Teal stars show the mean IPR across all eigenvectors. Green crosses show the IPR for the leading eigenvector alone. Early in the sample, the mean sits substantially above the green line. That separation indicates that some smaller modes were more concentrated than the dominant one.</p>
+      <figure><a href="./figures/figure-4.webp"><img src="./figures/figure-4.webp" width="980" height="809" loading="lazy" alt="Mean inverse participation ratio across all eigenvectors and the ratio for the leading eigenvector. The mean falls sharply in the early 2000s and the curves draw closer."></a>
+        <figcaption><strong>Figure 4. Concentration across modes.</strong> The sharp fall is in the all-mode average. The green series for the leading mode changes more gradually and stays above the equal-participation minimum described in the text. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Original chart, p. 4</a>.</figcaption>
+      </figure>
+      <p>As the two curves approach one another in the early 2000s, the authors infer wider participation in the smaller modes. Meanwhile the leading mode continues to place substantial weight on a limited set of economies. That distinction reconciles two observations that initially sound inconsistent. Many countries gained connections, yet only a subset dominated the largest weighted pattern.</p>
+    </div>
+  </details>
+</section>
+<section id="country-rankings" data-nav="Country rankings">
+  <h2>Country rankings</h2>
+  <details class="topic" id="five-snapshots"><summary>When do volume and network position assign the lead to different countries?</summary>
+    <div class="topic-body">
+      <p>Each point in Figure 5 represents one economy in one quarter. Its horizontal coordinate is its percentage of total volume. Its vertical coordinate is its reported percentage participation in the leading eigenvector. Moving farther right means a larger share of transactions. Moving higher means a larger role in the dominant network pattern. The distinction is easiest to see in 1988, when the two rankings have different leaders.</p>
+      <figure><a href="./figures/figure-5.webp"><img src="./figures/figure-5.webp" width="1976" height="1260" loading="lazy" alt="Five scatterplots of country volume share versus leading-eigenvector participation in 1978, 1988, 1998, 2008 and 2018 Q3. In 1988 Japan leads on participation while the UK leads on volume."></a>
+        <figcaption><strong>Figure 5. Five snapshots of the two country rankings.</strong> The printed labels identify economies with over 5% of total volume. Compare the country farthest to the right with the highest one in each panel. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Original chart, p. 5</a>.</figcaption>
+      </figure>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Country comparisons at the five reported snapshots"><table>
+        <caption>Reading the five third-quarter snapshots</caption>
+        <thead><tr><th scope="col">Quarter</th><th scope="col">What the comparison shows</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1978 Q3</th><td>The United Kingdom leads both rankings. Its 31.73% participation exceeds its 21.5% share of volume by 10.23 percentage points.</td></tr>
+          <tr><th scope="row">1988 Q3</th><td>The United Kingdom leads by volume. Japan sits above it on participation, the only one of the five snapshots in which Japan leads.</td></tr>
+          <tr><th scope="row">1998 Q3</th><td>The United Kingdom again lies farthest right and highest. The United States sits above Japan on the participation axis.</td></tr>
+          <tr><th scope="row">2008 Q3</th><td>The British and U.S. points are both clearly separated from most other economies, with the United Kingdom higher and farther right.</td></tr>
+          <tr><th scope="row">2018 Q3</th><td>The United Kingdom retains the larger volume share. Its point and the U.S. point are much closer together on participation than they were in 2008.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method-note"><strong>Reading the 2018 ranking.</strong> The abstract identifies the United States as first by eigenvector participation. In the published 2018 panel the British point appears slightly higher than the U.S. point, and the results text describes the two countries drawing closer. The clear conclusion is their proximity and their prominence relative to the remaining economies. <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Abstract</a> · <a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">Results discussion</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="interpretation" data-nav="Interpretation and limits">
+  <h2>Interpretation and limits</h2>
+  <p>To monitor this network, a researcher would learn something different from each measure. Degree captures the reach of a banking sector’s relationships. Transaction volume captures their size. The leading eigenvalue and eigenvector reveal how those weights are organized across a system of interconnected lenders and borrowers. The U.K.–Japan comparison shows what a ranking based only on volume would overlook.</p>
+  <p>The evidence concerns aggregate quarterly country networks. No bank defaults, losses or responses to an externally imposed shock are measured. A high eigenvector participation therefore describes structural prominence in the observed lending network. Estimating what would happen if that country’s banks cut lending would require additional balance-sheet information and a model or research design for the propagation of the shock.</p>
+</section>
+<section id="citation" data-nav="Citation and related work">
+  <h2>Citation and related work</h2>
+  <p class="citation">Namaki, A., Raei, R., Ardalankia, J., Hedayatifar, L., Hosseiny, A., Haven, E., and Jafari, G. R. (2021). <cite>Analysis of the Global Banking Network by Random Matrix Theory.</cite> Frontiers in Physics, 8, 586561.</p>
+  <p class="source-links"><a href="https://doi.org/10.3389/fphy.2020.586561" target="_blank" rel="noopener">DOI 10.3389/fphy.2020.586561</a> · <a href="https://data.bis.org/topics/LBS" target="_blank" rel="noopener">BIS locational banking statistics</a></p>
+  <p class="figure-license">Original figures by Namaki and coauthors (2021), reproduced from <i>Frontiers in Physics</i>. The cover is a detail from Figure 5. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+  <p><strong>My contribution.</strong> I wrote the analysis code, produced the visualizations and drafted the manuscript.</p>
+  <div class="related"><h3>Choosing measures for a network question</h3><p>The chapter on social network analysis considers how the choice of ties, direction and measures affects what can be learned from an observed network.</p><a href="/main/research/social-network-analysis/">Read the methods chapter guide</a></div>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="report-width report-footer"><a href="/main/#namaki2021banking">Back to Research</a><span>Report updated <time datetime="2026-11-29">29 November 2026</time></span><a href="#top">Back to top</a></footer>
+</body>
+</html>

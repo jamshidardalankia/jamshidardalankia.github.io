@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a portfolio hold a hundred stocks and still be vulnerable to a single shock?">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Structural Crowding Allocation | Jamshid Ardalankia</title>
+  <link rel="icon" type="image/svg+xml" href="/main/favicon.svg">
+  <link rel="stylesheet" href="../overview.css?v=4076308913dd">
+  <script src="../report.js?v=1e1c11ec2a3d" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="report-mast">
+    <div class="report-width mast-inner">
+      <a class="report-author-site" href="/main/">Jamshid Ardalankia</a>
+      <nav aria-label="Site navigation"><a href="/main/#structural-crowding">Research</a><a href="/main/research-applications/">Research Applications</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="publication-cover">
+  <div class="report-width cover-grid">
+    <div>
+      <p class="publication-line">Working paper <span>·</span> Version 85 <span>·</span> 2026</p>
+      <h1>Structural Crowding Allocation</h1>
+      <p class="paper-subtitle">Price and Trading Value Correlation-Profile Diversification under Systemic Stress</p>
+      <p class="report-question">Can a portfolio hold a hundred stocks and still be vulnerable to a single shock?</p>
+      <p class="authors"><a href="/main/about/">Jamshid Ardalankia</a><span>Department of Economics, Virginia Tech</span></p>
+    </div>
+    <figure class="cover-plate">
+      <a href="#shared-profiles"><img src="./figures/sca-figure-1.webp" width="1900" height="1100" fetchpriority="high" alt="Two pairs of stocks have the same direct correlation. Only the upper pair shares many other connections."></a>
+      <figcaption><a href="#shared-profiles">Two pairs, one direct correlation. Why their neighbors matter.</a></figcaption>
+    </figure>
+  </div>
+</header>
+<nav class="access-band" aria-label="Paper and accompanying materials"><div class="report-width">
+  <a href="/research-applications/sca/">Explore Results Dashboard</a>
+</div></nav>
+    <div class="report-width reading-layout">
+      <aside class="contents"><nav aria-label="In this report">
+        <h2>In this report</h2>
+        <a href="#executive-summary">Executive summary</a>
+<a href="#key-findings">Key findings</a>
+<a href="#methods">Methods and data</a>
+<a href="#portfolio-design">Portfolio design</a>
+<a href="#evidence">Exposure and crisis evidence</a>
+<a href="#implementation">Allocation trade-offs</a>
+<a href="#interpretation">Interpretation and limits</a>
+<a href="#citation">Citation and related work</a>
+        <button type="button" class="expand-tool" hidden aria-controls="report-text">Expand all sections</button>
+      </nav></aside>
+      <article class="report-text" id="report-text" aria-label="Research report">
+        <section id="executive-summary" data-nav="Executive summary">
+  <h2>Executive summary</h2>
+  <p class="lead">A manager buying a stock usually asks how it moves with the positions already held. There is a second question. Are several of those positions tied to the same set of companies? Two stocks can have a modest direct correlation and still leave the manager exposed to much the same part of the market.</p>
+  <p>Structural Crowding Allocation (SCA) measures how much a portfolio repeats these patterns of dependence. Each stock has a profile of connections to the other eligible stocks. The portfolio weights determine which profiles reinforce each other. The paper first asks how much of this exposure a manager can remove while staying close to estimated minimum volatility. It then studies two other mandates, one that prices crowding alongside covariance risk and one that budgets contributions to the combined measure.</p>
+  <p>I compare the rules on the same historical investment opportunities. Each faces 100 liquid S&amp;P 500 stocks at each of 95 formation dates. I then observe 5,985 out-of-sample daily returns from 2002 to 2025. The evidence differs by mandate and by episode. Profile exposure responds directly to the constraint. The clearest crisis loss reductions appear against network-based competitors during the global financial crisis (GFC) of 2007–2009. During the COVID rebound, contribution budgeting offers a different benefit, participation in the recovery with broadly distributed weights.</p>
+</section>
+<section id="key-findings" data-nav="Key findings">
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><a href="#exposure">A small estimated-risk allowance bought substantial profile diversification.</a> At a 2% volatility allowance and half-weighted profile interactions, average exposure fell 34.68% for Single-layer, 38.63% for Multilayer, and 33.03% for Hybrid relative to matching minimum variance.</li>
+    <li><a href="#gfc-composite">In the financial crisis, the price-profile rule lost less than the centrality portfolios.</a> Composite Single-layer had a 44.77% drawdown, compared with 60.14% for lowest centrality and 62.30% for the correlation-dependent rule. Ledoit–Wolf minimum variance had a shallower 34.44% drawdown.</li>
+    <li><a href="#architecture">Trading value changed measured risk even under the same mandate.</a> Over the full sample, Multilayer and Hybrid reduced realized volatility, downside deviation and daily expected shortfall relative to price-only Constrained SCA in the paper’s matched tests.</li>
+    <li><a href="#risk-budgeting">The choice of allocation rule changed how broadly capital was held.</a> With the same Multilayer information, effective holdings averaged 13.8 for Composite SCA and 87.0 under risk budgeting. Annual one-way turnover fell from 99.2% to 37.5%.</li>
+    <li><a href="#covid-phases">Crash protection and recovery participation came from different rules.</a> The full-interaction constrained Multilayer portfolio lost 35.06% in the COVID crash and gained 56.71% in the recovery. Risk-Parity Multilayer gained 87.17% in the recovery, compared with 82.91% for covariance equal-risk contribution.</li>
+    <li><a href="#return-floor">The full-sample conclusion depends on the investment mandate.</a> With a common historical return floor, constrained Multilayer delivered 8.39% gross annualized compound growth against 7.63% for the matching minimum-variance portfolio. The advantage persisted at the reported trading charges.</li>
+  </ul>
+</section>
+<section id="methods" data-nav="Methods and data">
+  <h2>Methods and data</h2>
+  <details class="topic" id="design"><summary>Who enters the portfolio, and when are weights chosen?</summary>
+    <div class="topic-body">
+      <p>At each formation date I start from contemporaneous S&amp;P 500 membership in CRSP. Eligible companies must be tradable, have a complete 504-trading-day return history, and have trading value observed on at least 85% of those days. I keep one security per company and select the 100 highest by trailing median trading value. Every strategy faces that same opportunity set.</p>
+      <p>Daily log returns through formation enter estimation. Long-only weights are set before the next 63 trading days, then drift with simple holding-period returns. The first out-of-sample return is 8 January 2002 and the last is 20 October 2025. The GFC, COVID and calm dates label evaluation windows after the weights have been chosen.</p>
+      <p class="method-note"><strong>Reading the tests.</strong> Volatility and compound growth are annualized. Expected shortfall is the mean daily loss in the worst 5% of outcomes. Each period’s drawdown starts from a new wealth peak. The GFC-minus-calm tests use 9,999 paired stationary-bootstrap draws with a mean block length of 63 days. Holm corrections apply within the stated families. Table 2 and empirical design.</p>
+    </div>
+  </details>
+</section>
+<section id="portfolio-design" data-nav="Portfolio design">
+  <h2>Portfolio design</h2>
+  <details class="topic" id="shared-profiles" open><summary>Why can two pairs with the same correlation imply different exposures?</summary>
+    <div class="topic-body">
+      <p>In the schematic, the direct link between <i>i</i> and <i>j</i> equals the link between <i>a</i> and <i>b</i>. Look beyond those links. The upper pair shares 44 neighbors, while the lower pair connects to distinct sets. Adding capital to both members of the upper pair repeatedly increases exposure to those same neighbors. An investor who already holds the neighbors has a particular reason to care.</p>
+      <figure><a href="./figures/sca-figure-1.webp"><img src="./figures/sca-figure-1.webp" width="1900" height="1100" loading="lazy" alt="Network diagram of two identical direct links, one pair sharing 44 neighbors and the other having distinct neighbors."></a>
+      <figcaption><strong>Figure 1. Direct correlation and shared market connections.</strong> The two direct links have the same stipulated correlation. The diagram illustrates a mechanism. The empirical measure uses continuous stock profiles. Paper, p. 2.</figcaption></figure>
+      <p>For a stock with profile vector <i>φᵢ</i>, its weight <i>wᵢ</i> contributes to the aggregate profile of the portfolio. The squared length of that aggregate gives the crowding measure.</p>
+      <p class="equation" aria-label="Portfolio structural exposure equals w transpose S w, the squared length of the weighted sum of the asset profiles.">C(w) = w<sup>T</sup>Sw = ‖∑<sub>i</sub> w<sub>i</sub>φ<sub>i</sub>‖²</p>
+      <p>If every stock belonged exclusively to one group, this construction would give the sum of squared group weights. Continuous profiles allow a stock to overlap several groups. Its marginal structural cost depends on what else receives weight. A ranking of individual stocks by centrality cannot describe that joint allocation by itself.</p>
+    </div>
+  </details>
+  <details class="topic" id="three-rules"><summary>How do three allocation rules use the same information?</summary>
+    <div class="topic-body">
+      <p>The information choice comes first. Single-layer (SL) uses rows of the positive return-correlation matrix. Multilayer (ML) uses correlations in changes in dollar trading value, weighting each stock’s activity profile by its alignment with that stock’s price profile. Hybrid (HY) averages the two separately normalized structural matrices in the main specification. The fitted profiles are centered across assets, shrunk and normalized before optimization.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Allocation rules and investment mandates"><table>
+        <caption>What the portfolio manager chooses</caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Decision</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Constrained SCA</th><td>Minimize structural exposure within an explicit estimated-volatility allowance above the matching minimum. At κ = 2%, the permitted volatility is 1.02 times that minimum.</td></tr>
+          <tr><th scope="row">Composite SCA</th><td>Minimize a weighted average of normalized covariance risk and profile crowding. At α = 0.50 both terms enter the objective with equal coefficients.</td></tr>
+          <tr><th scope="row">Risk-Parity SCA</th><td>Choose weights to give assets equal contributions to the combined criterion. Covariance equal-risk contribution (ERC) supplies the matched budgeting benchmark.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method-note"><strong>Parameters.</strong> η controls the weight on off-diagonal structural interactions. At η = 0 only the diagonal remains. At η = 1 all fitted interactions enter. The estimate of covariance, the allowed volatility increase κ, and the mixing weight α serve different purposes. Construction and objectives, §§3.1–3.6.</p>
+    </div>
+  </details>
+</section>
+<section id="evidence" data-nav="Exposure and crisis evidence">
+  <h2>Exposure and crisis evidence</h2>
+  <details class="topic" id="exposure"><summary>How much crowding can be removed near minimum variance?</summary>
+    <div class="topic-body">
+      <p>The experiment gives the manager a 2% proportional allowance on estimated volatility at every formation. At η = 0.50 the ML portfolio removes an average 38.63% of full-profile exposure relative to matching Ledoit–Wolf (LW) minimum variance. Its mean effective holdings are 13.56, versus 10.65 for the LW reference. This is a change in what capital is exposed to as well as a change in weights.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Matched controls for the profile measure"><table class="numeric">
+        <caption>Multilayer allocations at the same estimated-volatility allowance</caption>
+        <thead><tr><th scope="col">Objective</th><th scope="col">Reduction in full-profile exposure</th><th scope="col">Effective holdings</th></tr></thead>
+        <tbody><tr><th scope="row">Diagonal control, η = 0</th><td>22.25%</td><td>18.34</td></tr><tr><th scope="row">Half interactions, η = 0.50</th><td>38.63%</td><td>13.56</td></tr><tr><th scope="row">Full interactions, η = 1</th><td>39.48%</td><td>12.13</td></tr></tbody>
+      </table></div>
+      <p>The diagonal control actually holds more effective names. Yet it leaves more of the common profile exposure in place. Minimizing weight concentration alone under the same cap removes only 7.67%. These comparisons help identify what the structural objective changes. The matched realized-return differences are much less conclusive.</p>
+      <p class="method-note"><strong>Denominator.</strong> All three ML portfolios are evaluated on the same full profile matrix against the matching LW reference at each date. The table averages those percentage reductions across 95 dates. Effective holdings is the inverse of the sum of squared weights. §5.1 · Appendix Tables S4–S6 and S126.</p>
+    </div>
+  </details>
+  <details class="topic" id="gfc-calm"><summary>Was the network advantage larger in the GFC than in calm conditions?</summary>
+    <div class="topic-body">
+      <p>The two panels follow the same constrained ML specification from the 2017–2019 calm comparison to July 2007–June 2009. All portfolios became riskier in the crisis. The relevant comparison is the distance between SCA and its competitor within each period. Against the lowest-centrality portfolio, SCA’s volatility advantage widened from 1.88 to 7.94 percentage points. Against Hierarchical Risk Parity (HRP), it widened from 1.21 to 6.89 points.</p>
+      <figure><a href="./figures/sca-figure-2.webp"><img src="./figures/sca-figure-2.webp" width="1968" height="844" loading="lazy" alt="Two panels joining calm and crisis estimates of volatility and maximum drawdown for constrained Multilayer SCA, HRP and centrality rules."></a>
+      <figcaption><strong>Figure 2. Does the separation grow under stress?</strong> Follow the difference between lines at each endpoint. Each line connects two period summaries. Paper, figure 2 and table 5.</figcaption></figure>
+      <p class="method-note"><strong>Matched setting.</strong> κ = 2%, η = 1, daily trading-value horizon. Both changes in relative volatility have Holm-adjusted p = 0.0003. For the change in drawdown, the adjusted p-value is 0.0288 against lowest centrality and 0.0855 against HRP. The metric and benchmark determine the strength of the evidence.</p>
+    </div>
+  </details>
+  <details class="topic" id="gfc-composite"><summary>What did the price-profile portfolio protect during the GFC?</summary>
+    <div class="topic-body">
+      <p>Composite SL combines covariance and price-profile crowding at α = 0.50. In the GFC its annualized compound growth was −10.83%, compared with −24.14% for PZ Lowest-Centrality. The 13.30-point gap reflects a smaller loss. The second principal Peralta–Zareei (PZ) comparator, the correlation-dependent rule, had a still larger loss. Against each rule, the differences in compound growth, volatility, downside deviation, daily ES95 and maximum drawdown passed the paper’s declared, architecture-adjusted 5% tests.</p>
+      <figure><a href="./figures/sca-figure-3.webp"><img src="./figures/sca-figure-3.webp" width="1968" height="2152" loading="lazy" alt="Three rows of GFC wealth and drawdown paths compare Composite, Constrained and Risk-Parity allocations with their own benchmarks."></a>
+      <figcaption><strong>Figure 3. Wealth and drawdown through the crisis.</strong> The rows change the allocation mandate. Each row identifies its own fixed specifications. The right column measures loss from the running peak within the 504-day window. Paper, figure 3 · Table 6.</figcaption></figure>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Global financial crisis and full-sample performance"><table class="numeric">
+        <caption>The crisis comparison in its full-sample context (%)</caption>
+        <thead><tr><th scope="col">Portfolio</th><th scope="col">GFC volatility</th><th scope="col">GFC drawdown</th><th scope="col">Full volatility</th><th scope="col">Full CAGR</th></tr></thead>
+        <tbody><tr><th scope="row">Composite SL</th><td>27.59</td><td>44.77</td><td>16.59</td><td>7.72</td></tr>
+<tr><th scope="row">Constrained ML (η = 0.50)</th><td>23.99</td><td>34.34</td><td>14.55</td><td>7.92</td></tr>
+<tr><th scope="row">LW MinVar</th><td>23.49</td><td>34.44</td><td>14.42</td><td>7.09</td></tr>
+<tr><th scope="row">HRP</th><td>30.87</td><td>49.22</td><td>17.04</td><td>9.04</td></tr>
+<tr><th scope="row">PZ Lowest-Centrality</th><td>31.92</td><td>60.14</td><td>18.14</td><td>10.37</td></tr>
+<tr><th scope="row">PZ ρ-dependent</th><td>34.19</td><td>62.30</td><td>19.66</td><td>10.93</td></tr></tbody>
+      </table></div>
+      <p class="method-note"><strong>Scope.</strong> Gross daily returns. CAGR is annualized compound growth. The table uses the dashboard’s half-interaction Constrained ML row. Figure 2 uses full interactions. PZ Lowest-Centrality and PZ ρ-dependent both had higher full-sample growth than Composite SL. <a href="/research-applications/sca/#explorer">Compare these portfolios in the dashboard</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="covid-phases"><summary>Who absorbed the COVID crash, and who participated in the recovery?</summary>
+    <div class="topic-body">
+      <p>The selling phase (20 February–23 March 2020) and the rebound (24 March 2020–31 March 2021) answer different investment questions. At κ = 2% and η = 1, constrained ML fell 35.06% against a 36.00% fall for LW minimum variance. The same constrained portfolio then gained 56.71% against 48.82% for LW. Equal weighting gained 92.32% in the rebound, after a 33.58% crash loss.</p>
+      <figure><a href="./figures/sca-figure-4.webp"><img src="./figures/sca-figure-4.webp" width="1968" height="1108" loading="lazy" alt="Constrained Multilayer SCA and matching Ledoit–Wolf minimum variance through the COVID crash and recovery, with separate wealth baselines."></a>
+      <figcaption><strong>Figure 4. The crash and rebound on separate baselines.</strong> Each phase starts with one dollar. The phase returns describe different holding intervals and must be compounded to link wealth. Paper, figure 4 and table 7.</figcaption></figure>
+      <p>Contribution budgeting tells a different story. Risk-Parity ML lost 33.17% in the crash, slightly more than covariance ERC’s 32.88% loss. In the recovery, ML gained 87.17% and Hybrid gained 84.21% against 82.91% for ERC. Recovery participation accounts for the ML advantage here.</p>
+      <p class="method-note"><strong>Window.</strong> The paper’s combined COVID-and-recovery window starts on 3 February and includes 12 trading sessions before the named crash. Its return therefore uses a different starting observation from the crash panel.</p>
+    </div>
+  </details>
+  <details class="topic" id="covid-paths"><summary>What does the complete COVID path show across mandates?</summary>
+    <div class="topic-body">
+      <p>A phase endpoint hides the time a portfolio spent below its earlier peak. The next figure follows the same selected specifications as the GFC wealth comparison, across all 293 daily observations in the combined COVID window. Read across a row for wealth and the corresponding drawdown, then down the rows to compare the three mandates.</p>
+      <figure><a href="./figures/sca-figure-5.webp"><img src="./figures/sca-figure-5.webp" width="1968" height="2152" loading="lazy" alt="Wealth and drawdown for the three SCA mandates and comparators during COVID and recovery. The declared crash interval is shaded."></a>
+      <figcaption><strong>Figure 5. The path through the selloff and recovery.</strong> The shaded interval marks the crash. The constrained panel includes a fixed 5% allowance as one sensitivity specification. The 2% phase comparison above retains its separate definition. Paper, figure 5.</figcaption></figure>
+      <p class="method-note"><strong>Return measure.</strong> In the combined window, the paper also reports higher gross arithmetic mean returns for constrained ML and HY at κ = 2%, η = 0.50 than for Sample, LW and nonlinear-shrinkage minimum variance after Holm adjustment. That test is on daily mean returns. The rebound comparisons above are descriptive cumulative returns. §5.4.</p>
+    </div>
+  </details>
+</section>
+<section id="implementation" data-nav="Allocation trade-offs">
+  <h2>Allocation trade-offs</h2>
+  <details class="topic" id="allowance"><summary>What happens when the manager spends more of the volatility budget?</summary>
+    <div class="topic-body">
+      <p>Increasing the allowance expands the feasible set at formation. With half-weighted interactions, moving ML from a 2% to a 5% allowance raises mean profile-exposure relief from 38.63% to 53.65%. Its GFC drawdown deepens from 34.34% to 35.65%. In the combined COVID window the drawdown falls from 35.14% to 34.65%, while annualized compound growth rises from 4.91% to 9.21%.</p>
+      <figure><a href="./figures/sca-figure-6.webp"><img src="./figures/sca-figure-6.webp" width="1968" height="1228" loading="lazy" alt="Allowance sensitivity grid for Single-layer, Multilayer and Hybrid under three evaluation periods."></a>
+      <figcaption><strong>Figure 6. One allowance grid across three periods.</strong> Follow a given architecture as κ increases, keeping η = 0.50. The preferred setting depends on which period and outcome the manager values. Paper, figure 6 and §5.5.</figcaption></figure>
+      <p class="method-note"><strong>Interpretation.</strong> The cap is imposed on estimated volatility at formation. A larger permitted cap does not promise a smaller subsequent drawdown. The wider grid explores a history already examined.</p>
+    </div>
+  </details>
+  <details class="topic" id="architecture"><summary>What information does trading value add beyond price profiles?</summary>
+    <div class="topic-body">
+      <p>The paper changes only the structural information while holding the universe, covariance estimate, 2% volatility allowance and investment constraints fixed. For η = 1, annualized realized volatility is 14.886% for SL, 14.586% for ML and 14.752% for HY. ML’s reduction relative to SL has Holm-adjusted p = 0.0003. Corresponding downside-deviation and daily-ES95 comparisons also pass the 5% test for both activity-informed architectures.</p>
+      <p>Magnitude matters alongside statistical precision. The ML–SL volatility difference is 0.300 percentage points. Their full-sample CAGR estimates are 7.74% and 7.09%, and their Sharpe estimates are 0.585 and 0.535. Neither difference passes the adjusted 5% threshold. In the GFC the price-only Composite specification also had stronger loss control than its activity-informed variants, while those variants generally traded less in that episode.</p>
+      <p class="method-note"><strong>Source construction.</strong> The primary ML source uses one-day log changes in trading value. Hybrid mixes its normalized structural matrix equally with the price-only matrix. Trading value also enters universe selection for every rule. Table 8 · Table 9.</p>
+    </div>
+  </details>
+  <details class="topic" id="risk-budgeting"><summary>What does budgeting contributions change in practice?</summary>
+    <div class="topic-body">
+      <p>Keep the combined ML matrix and switch from minimizing its total quadratic exposure to equalizing contributions. The portfolio spreads capital across many more effective holdings and changes its target weights less. The covariance-only ERC row shows how much of that pattern already comes with the budgeting rule.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Effective holdings, turnover, volatility and drawdown"><table class="numeric">
+        <caption>Full-sample implementation, 2002–2025</caption>
+        <thead><tr><th scope="col">Portfolio</th><th scope="col">Effective holdings</th><th scope="col">One-way turnover / year</th><th scope="col">Volatility</th><th scope="col">Drawdown</th></tr></thead>
+        <tbody><tr><th scope="row">Composite ML</th><td>13.8</td><td>99.2%</td><td>16.31%</td><td>48.91%</td></tr><tr><th scope="row">Risk-Parity ML</th><td>87.0</td><td>37.5%</td><td>19.83%</td><td>58.03%</td></tr><tr><th scope="row">Covariance ERC</th><td>85.5</td><td>31.9%</td><td>18.86%</td><td>54.96%</td></tr></tbody>
+      </table></div>
+      <p>For a manager concerned with breadth and the trading required to maintain it, the comparison with Composite ML is economically large. For a manager choosing between two risk-budgeted portfolios, covariance ERC delivered lower full-sample volatility, drawdown and turnover. The COVID recovery favored the activity-informed rule. Paper, table 10.</p>
+    </div>
+  </details>
+  <details class="topic" id="return-floor"><summary>Does a common return requirement change the comparison after trading costs?</summary>
+    <div class="topic-body">
+      <p>Suppose the manager also needs a historical expected return at least as high as that of the equal-weight portfolio. The paper imposes the same floor on SCA and on LW minimum variance, then recomputes the minimum-variance reference inside that feasible set. This gives both strategies the same mandate before the 2% allowance is applied.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Growth at different trading charges"><table class="numeric">
+        <caption>Full-sample CAGR under the shared return floor (%)</caption>
+        <thead><tr><th scope="col">Portfolio</th><th scope="col">Gross</th><th scope="col">25 bps charge</th><th scope="col">100 bps charge</th></tr></thead>
+        <tbody><tr><th scope="row">Constrained ML, η = 1</th><td>8.39</td><td>7.85</td><td>6.24</td></tr><tr><th scope="row">LW MinVar, same floor</th><td>7.63</td><td>7.07</td><td>5.42</td></tr></tbody>
+      </table></div>
+      <p class="method-note"><strong>Cost convention.</strong> Each charge applies to the raw sum of absolute weight changes at actual rebalances. The one-way turnover statistic elsewhere on this page is half that raw quantity. The return-floor experiment is descriptive. Paper, table 4.</p>
+    </div>
+  </details>
+</section>
+<section id="interpretation" data-nav="Interpretation and limits">
+  <h2>Interpretation and limits</h2>
+  <p>The clearest result is the one the manager explicitly asks for. A small allowance around estimated minimum volatility can buy a sizable change in profile exposure. Its payoff in realized returns depends on the rival strategy, the chosen rule and the period. Against network selections, loss control is especially visible in the GFC. Against a well-conditioned minimum-variance portfolio the differences are smaller. For example, the full-sample gross Sharpe gap between the featured half-interaction ML portfolio and matching LW is 0.049, with Holm-adjusted p = 0.4824.</p>
+  <p>The sample covers liquid historical U.S. large caps, including two very different stress episodes. It evaluates realized allocations under those histories. Generalization to different investment universes, trading frictions and future crises requires additional evidence. The <a href="/research-applications/sca/">dashboard</a> lets readers change the period, rule, comparator and metric while keeping the underlying archive fixed.</p>
+</section>
+<section id="citation" data-nav="Citation and related work">
+  <h2>Citation and related work</h2>
+  <p class="citation">Ardalankia, Jamshid (2026). <cite>Structural Crowding Allocation: Price and Trading Value Correlation-Profile Diversification under Systemic Stress.</cite> Working paper, Virginia Tech. Manuscript and online appendix, version 85.</p>
+  <p class="source-links"><a href="/research-applications/sca/">Results dashboard</a></p>
+  <div class="related"><h3>How trading activity reveals stock groups</h3><p>The earlier published paper tests whether a trading-value network reveals groups that price-based clustering misses. It provides the source–target setting that SCA adapts for portfolio weights.</p><a href="/main/research/multilayer-spillovers/">Read the PLOS ONE research report</a></div>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="report-width report-footer"><a href="/main/#structural-crowding">Back to Research</a><span>Report updated <time datetime="2026-11-29">29 November 2026</time></span><a href="#top">Back to top</a></footer>
+</body>
+</html>

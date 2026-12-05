@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="When two stock indexes show little overall co-movement, do particular sizes of daily returns still occur together in recognizable patterns?">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Mapping coupled time-series onto a complex network | Jamshid Ardalankia</title>
+  <link rel="icon" type="image/svg+xml" href="/main/favicon.svg">
+  <link rel="stylesheet" href="../overview.css?v=4076308913dd">
+  <script src="../report.js?v=1e1c11ec2a3d" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="report-mast">
+    <div class="report-width mast-inner">
+      <a class="report-author-site" href="/main/">Jamshid Ardalankia</a>
+      <nav aria-label="Site navigation"><a href="/main/#ardalankia2021mapping">Research</a><a href="/main/research-applications/">Research Applications</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="publication-cover">
+  <div class="report-width cover-grid">
+    <div>
+      <p class="publication-line">EPL (Europhysics Letters) <span>·</span> Published online 11 January 2021</p>
+      <h1>Mapping coupled time-series onto a complex network</h1>
+      <p class="report-question">When two stock indexes show little overall co-movement, do particular sizes of daily returns still occur together in recognizable patterns?</p>
+      <p class="authors"><a href="/main/about/">Jamshid Ardalankia</a>, Jafar Askari, Somaye Sheykhali, Emmanuel Haven, and G. Reza Jafari</p>
+    </div>
+    <figure class="cover-plate"><a href="#market-pairs"><img src="./figures/cover.webp" width="494" height="247" fetchpriority="high" alt="Published joint-return plots for Dow–Shanghai and Dow–S&amp;P 500. The first cloud is compact and the second stretches along a rising diagonal."></a><figcaption><a href="#market-pairs">The same Dow return on the horizontal axis, paired with two different markets.</a></figcaption></figure>
+  </div>
+</header>
+<nav class="access-band" aria-label="Paper and accompanying materials"><div class="report-width">
+  <a class="paper-access" href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">Published paper <span>EPL</span></a>
+  <a href="#citation">Cite this paper</a>
+</div></nav>
+    <div class="report-width reading-layout">
+      <aside class="contents"><nav aria-label="In this report">
+        <h2>In this report</h2>
+        <a href="#executive-summary">Executive summary</a>
+<a href="#key-findings">Key findings</a>
+<a href="#network-construction">From returns to links</a>
+<a href="#reference-systems">Calibration and benchmarks</a>
+<a href="#market-evidence">Two market comparisons</a>
+<a href="#surrogate-evidence">Phase-randomized returns</a>
+<a href="#interpretation">Interpretation and limits</a>
+<a href="#citation">Citation and related work</a>
+        <button type="button" class="expand-tool" hidden aria-controls="report-text">Expand all sections</button>
+      </nav></aside>
+      <article class="report-text" id="report-text" aria-label="Research report">
+        <section id="executive-summary" data-nav="Executive summary">
+  <h2>Executive summary</h2>
+  <p class="lead">A quiet day in one market can coincide with a quiet day in another, a large gain, or a large loss. A correlation coefficient summarizes all those observations in one number. What can we learn if we keep track of which combinations of return sizes actually occurred?</p>
+  <p>We turn a pair of return series into a network. Each node represents a range of return sizes. A link joins two ranges whenever the first market lands in one and the second market lands in the other on the same date. Repeated observations add weight to that link. This gives us two views of the same observations. A joint-return plot shows where the observations gather. The network shows how the occupied return ranges connect to one another.</p>
+  <p>We compare the Dow Jones Industrial Average (DJIA) with the S&amp;P 500 and with the Shanghai Composite (SSEC) over 2,000 daily observations ending 31 July 2019. The two U.S. indexes trace a pronounced diagonal. Shanghai and the Dow produce a much rounder cloud, closer to our white-noise reference. Several network statistics nevertheless distinguish the Dow–Shanghai pair from that benchmark. We use synthetic series and phase-randomized market returns to investigate what gives rise to those distinctions.</p>
+</section>
+<section id="key-findings" data-nav="Key findings">
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><a href="#calibration">The shape measure follows a known change in persistence.</a> Across simulated fractional Gaussian noise series, stronger persistence generally stretches the plot of successive observations toward its rising diagonal. The results for neighboring settings overlap.</li>
+    <li><a href="#market-pairs">The identity of the second market changes the picture.</a> The Dow–S&amp;P 500 plot is much more elongated than the Dow–Shanghai plot. That ordering is visible in the return data before choosing a layout for the network.</li>
+    <li><a href="#network-measures">A white-noise-like shape can coexist with distinctive network structure.</a> Measures of degree, paths and modularity distinguish aspects of cross-market organization. Other measures, including the global clustering coefficient, show little separation in this comparison.</li>
+    <li><a href="#surrogate">Randomizing the Fourier phases makes the market profiles more alike.</a> Comparing the original and surrogate networks helps separate features compatible with the linear time-series structure from features sensitive to the distribution of returns and their nonlinear organization.</li>
+  </ul>
+</section>
+<section id="network-construction" data-nav="From returns to links">
+  <h2>From returns to links</h2>
+  <details class="topic" id="return-bins" open><summary>How does a single return observation become a directed link?</summary>
+    <div class="topic-body">
+      <p>Compute each market’s daily log return from two consecutive price observations. Divide the return amplitude of each series into the same number of bins. At a date when market 1 falls into bin A and market 2 falls into bin B, add one occurrence to the entry for A→B. If both fall in A, the entry records a self-loop. Accumulating entries across dates produces a weighted adjacency matrix. Dividing the counts by the number of observations expresses them as joint frequencies.</p>
+      <figure><a href="./figures/figure-1.webp"><img src="./figures/figure-1.webp" width="518" height="470" loading="lazy" alt="Worked binning diagram for successive observations of one series above and simultaneous observations of two series below. The network labels are amplitude bins 0 through 5."></a><figcaption><strong>Figure 1. Two ways to build a link.</strong> At the top, consecutive observations in bin 5 create a self-loop. At the bottom, the first plotted pair puts series 1 in bin 5 and series 2 in bin 1, so the network includes 5→1. <a href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">Article, p. 3</a>.</figcaption></figure>
+      <p>The direction has a different meaning in the two settings. For one series paired with its one-step lag, the arrow points from the earlier observation to its successor. For two markets observed on the same date, it records the order in which we chose to enter the series. Reversing that order transposes the matrix. The arrow alone says nothing about which market moved first.</p>
+      <p class="method-note"><strong>Bin width.</strong> Narrow intervals distinguish more return sizes but leave many cells sparsely observed. Wide intervals merge economically different moves. The six bins in the worked diagram illustrate the rule. <a href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">Mapping algorithm and binning trade-off</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="reference-systems" data-nav="Calibration and benchmarks">
+  <h2>Calibration and benchmarks</h2>
+  <details class="topic" id="calibration"><summary>What does the network recover when persistence is known in advance?</summary>
+    <div class="topic-body">
+      <p>We generate 288 fractional Gaussian noise series of 2,000 observations each, with Hurst exponents ranging from 0.1 to 0.9. Each series is paired with its own one-step lag. At H = 0.1, an observation is more apt to be followed by one in the opposite direction. At H = 0.5 successive observations are uncorrelated Gaussian white noise. At H = 0.9 values on the same side of the mean tend to follow one another.</p>
+      <p>The deformation ratio <i>R</i> compares the standard deviations along the two diagonals of the joint distribution. The paper takes their difference and divides by the larger of the two. Similar spreads give a value near zero. The more the rising diagonal dominates in the persistent simulations, the further the ratio moves upward.</p>
+      <figure><a href="./figures/figure-2.webp"><img src="./figures/figure-2.webp" width="1383" height="1822" loading="lazy" alt="Autocorrelation matrices, lagged joint observations and networks for Hurst exponents 0.1, 0.5 and 0.9, above boxplots of deformation for all nine exponent settings."></a><figcaption><strong>Figure 2. A known progression from reversal to persistence.</strong> Compare the clouds across the middle row and then the distributions of <i>R</i> below them. Their centers generally rise across the Hurst settings, while adjacent boxplots overlap. <a href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">Article, p. 3, Eq. 1</a>.</figcaption></figure>
+      <p class="method-note"><strong>Benchmark.</strong> The simulation pairs one process with its own lag. The market exercise pairs two different indexes on the same date. The simulation calibrates the shape statistic. A resemblance to one of these networks does not estimate a market pair’s Hurst exponent.</p>
+    </div>
+  </details>
+</section>
+<section id="market-evidence" data-nav="Two market comparisons">
+  <h2>Two market comparisons</h2>
+  <details class="topic" id="market-pairs"><summary>What changes when the Dow is paired with Shanghai instead of the S&amp;P 500?</summary>
+    <div class="topic-body">
+      <p>The first comparison pairs the two U.S. indexes over the same daily sample. Large positive Dow returns tend to appear alongside positive S&amp;P 500 returns of similar size, with corresponding observations on the negative side. The green joint plot in Figure 3 follows a narrow diagonal through both gains and losses. In the red Dow–Shanghai plot, the most frequent observations cluster near the center, with much less elongation. Its deformation ratio is closer to that of the white-noise benchmark.</p>
+      <figure><a href="./figures/figure-3.webp"><img src="./figures/figure-3.webp" width="1183" height="783" loading="lazy" alt="Daily returns for three indexes, two joint-return matrices and their mapped networks, with radar plots comparing the observed and phase-randomized series."></a><figcaption><strong>Figure 3. From the daily series to a comparison across twenty measurements.</strong> The first three columns trace returns, joint observations and the resulting graphs. Radar plot (a) shows original market pairs against simulated references. Plot (b) shows the corresponding phase-randomized market pairs. Each axis is a different measurement. <a href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">Complete figure and sample description, p. 4</a>.</figcaption></figure>
+      <p>The graph layouts also differ. Which bins are connected, how often and through which intermediate nodes gives those drawings their meaning. The angle or distance between two dots in a particular drawing has no financial unit. For that reason we compare the measurements on the right as well as the visual layouts.</p>
+    </div>
+  </details>
+  <details class="topic" id="network-measures"><summary>Which network measurements pick up differences that the overall shape misses?</summary>
+    <div class="topic-body">
+      <p>Two joint distributions can have similar elongation yet occupy different sets of cells. One may connect a central bin to many tail bins, while the other concentrates observations among a smaller set of bins. Degree counts the distinct incident links, path length examines how many links connect nodes and clustering asks how a node’s neighbors connect among themselves. Those measurements can move independently of the cloud’s diagonal spread.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Network measurements in the index-pair comparison"><table>
+        <caption>What the published network comparisons distinguish</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Reading the empirical comparison</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Degrees and degree dispersion</th><td>Mean and mean-squared in-, out- and total degrees help separate the market pairs and the white-noise reference. Bins near the middle of the return distribution generally have more links than bins in its tails.</td></tr>
+          <tr><th scope="row">Mean shortest-path length</th><td>Both directed and undirected lengths distinguish the more strongly coupled U.S. pair from the weaker pair and the Gaussian references.</td></tr>
+          <tr><th scope="row">Clustering</th><td>Local clustering changes across the comparisons, while the reported global clustering coefficients are approximately alike.</td></tr>
+          <tr><th scope="row">Assortativity</th><td>Several measures of whether similar-degree bins connect distinguish the networks. The variance of scalar assortativity is one measure that stays approximately alike.</td></tr>
+          <tr><th scope="row">Modularity</th><td>Out-degree modularity helps distinguish the market networks from synthetic noise. Total-degree modularity also distinguishes the two market pairs.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="method-note"><strong>Strength of evidence.</strong> These are comparisons across the profiles in Figure 3 and the paper’s discussion. Each radar axis addresses a different feature. The article does not provide a separate significance test and uncertainty interval for every spoke. <a href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">Measurement-by-measurement discussion, p. 5</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="communities"><summary>What is a community when the nodes are return sizes?</summary>
+    <div class="topic-body">
+      <p>Here a community consists of amplitude intervals with relatively dense internal connections. It can form when certain return ranges frequently occur in particular combinations. A few bins may connect these groups to each other. Consequently, two networks with similar average levels of co-movement can differ in the pattern of links that connect their groups.</p>
+      <figure class="compact-plate"><a href="./figures/figure-4.webp"><img src="./figures/figure-4.webp" width="233" height="268" loading="lazy" alt="Two schematic communities labelled A and B, joined by red dashed lines from a in A to b1 and b2 in B."></a><figcaption><strong>Figure 4. A bridge between groups of amplitude bins.</strong> The dashed links join node <i>a</i> in group A to <i>b</i><sub>1</sub> and <i>b</i><sub>2</sub> in group B. The drawing explains modularity. Its nodes do not identify particular indexes, stocks or trading days. <a href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">Article, p. 6</a>.</figcaption></figure>
+      <p>In a one-series lag network an edge has a chronological interpretation. In the same-day market comparison, a cross-group edge is a pairing of return ranges on the same date. Reading the latter as a market switching between regimes would require additional time ordering.</p>
+    </div>
+  </details>
+</section>
+<section id="surrogate-evidence" data-nav="Phase-randomized returns">
+  <h2>Phase-randomized returns</h2>
+  <details class="topic" id="surrogate"><summary>Which differences persist when the Fourier phases are randomized?</summary>
+    <div class="topic-body">
+      <p>The empirical return series combine time dependence with a non-Gaussian distribution of amplitudes. To examine the contribution of these features, we transform each market’s log returns into Fourier components, keep their magnitudes, randomize their phases and invert the transform. We repeat the construction more than 30 times per market. For each surrogate pair we rebuild the network, calculate its statistics and average the resulting measurements across the ensemble.</p>
+      <p>Read the two radar plots in Figure 3 together. Several dimensions on which the original market pairs separated become closer after randomization. This is consistent with heavy tails and nonlinear organization contributing to the separation of the original curves. The surrogate profiles still differ on some dimensions.</p>
+      <p class="method-note"><strong>What is preserved.</strong> Keeping each series’ Fourier magnitudes preserves its power spectrum and associated linear autocorrelation. Randomization changes the arrangement of individual return observations and generally makes the marginal distribution more Gaussian. The appendix describes processing each market separately. It does not establish that the two markets’ original cross-spectrum was preserved. The experiment therefore does not assign a unique percentage of coupling to tails or to cross-market correlation. <a href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">Fourier construction, Eqs. A.1–A.2</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="interpretation" data-nav="Interpretation and limits">
+  <h2>Interpretation and limits</h2>
+  <p>For these index pairs, the distinction between weak coupling and no detectable structure depends on which feature is measured. Dow–Shanghai sits relatively close to white noise on the deformation measure. Other features of its return-bin network distinguish it from that reference. Conversely, some statistics look much the same even for pairs whose joint plots differ sharply. Those agreements help locate the information that a particular statistic supplies.</p>
+  <p>The market evidence covers two pairs with a common U.S. index and one daily sample. Binning, marginal return distributions and the alignment of trading dates affect the object being measured. There is no intraday timing in the cross-market links, and no trading strategy or out-of-sample forecast is evaluated. The empirical contribution is a way to describe which combinations of return amplitudes occur together and compare their organization against specified reference processes.</p>
+</section>
+<section id="citation" data-nav="Citation and related work">
+  <h2>Citation and related work</h2>
+  <p class="citation">Ardalankia, J., Askari, J., Sheykhali, S., Haven, E., and Jafari, G. R. <cite>Mapping coupled time-series onto a complex network.</cite> EPL, 132(5), 58002. December 2020 issue. Published online 11 January 2021.</p>
+  <p class="source-links"><a href="https://doi.org/10.1209/0295-5075/132/58002" target="_blank" rel="noopener">DOI 10.1209/0295-5075/132/58002</a></p>
+  <p class="figure-license">Figures 1–4 from Ardalankia and coauthors, © 2021 EPLA. The cover juxtaposes the two joint-return panels from Figure 3.</p>
+  <p><strong>My contribution.</strong> I helped design the study and its method, curated and analyzed the data, wrote the software, created the visualizations, and helped draft and revise the paper.</p>
+  <div class="related"><h3>How does coupling change with the time scale?</h3><p>Our related price–volume study asks whether dependence varies with the magnitude of fluctuations and the horizon used to measure them. It is cited as reference 33 in this letter.</p><a href="/main/research/price-volume-cross-correlation/">Read the price–volume cross-correlation research report</a></div>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="report-width report-footer"><a href="/main/#ardalankia2021mapping">Back to Research</a><span>Report updated <time datetime="2026-11-29">29 November 2026</time></span><a href="#top">Back to top</a></footer>
+</body>
+</html>

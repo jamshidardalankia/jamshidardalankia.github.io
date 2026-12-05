@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Do stocks that look diversified by returns still cluster together through trading activity?">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Hidden community interlayer spillover detection | Jamshid Ardalankia</title>
+  <link rel="icon" type="image/svg+xml" href="/main/favicon.svg">
+  <link rel="stylesheet" href="../overview.css?v=4076308913dd">
+  <script src="../report.js?v=1e1c11ec2a3d" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header class="report-mast">
+    <div class="report-width mast-inner">
+      <a class="report-author-site" href="/main/">Jamshid Ardalankia</a>
+      <nav aria-label="Site navigation"><a href="/main/#ardalankia2025hidden">Research</a><a href="/main/research-applications/">Research Applications</a></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="publication-cover">
+  <div class="report-width cover-grid">
+    <div>
+      <p class="publication-line">PLOS ONE <span>·</span> 3 September 2025</p>
+      <h1>Hidden community interlayer spillover detection in financial multilayer networks</h1>
+      <p class="paper-subtitle">Generalization of hierarchical clustering to multilayer networks</p>
+      <p class="report-question">Do stocks that look diversified by returns still cluster together through trading activity?</p>
+      <p class="authors"><a href="/main/about/">Jamshid Ardalankia</a>, Ali Habibnia, Marcel Ausloos, and G. Reza Jafari</p>
+    </div>
+    <figure class="cover-plate">
+      <a class="heatmap-pair" href="#empirical-groups" aria-label="Compare the two published orderings of the same price correlations in figure 4">
+        <span><span class="heatmap-swatch price-order"></span><span class="swatch-label">Return profiles</span></span>
+        <span><span class="heatmap-swatch activity-order"></span><span class="swatch-label">With trading activity</span></span>
+      </a>
+      <figcaption><a href="#empirical-groups">The same price correlations, two ways to group the stocks.</a></figcaption>
+    </figure>
+  </div>
+</header>
+<nav class="access-band" aria-label="Paper and accompanying materials"><div class="report-width">
+  <a class="paper-access" href="https://doi.org/10.1371/journal.pone.0330372" target="_blank" rel="noopener">Read the published paper <span>PLOS ONE</span></a>
+  <a href="#citation">Cite this paper</a>
+</div></nav>
+    <div class="report-width reading-layout">
+      <aside class="contents"><nav aria-label="In this report">
+        <h2>In this report</h2>
+        <a href="#executive-summary">Executive summary</a>
+<a href="#key-findings">Key findings</a>
+<a href="#research-design">Research design</a>
+<a href="#mechanism">How spillovers are measured</a>
+<a href="#market-evidence">Evidence from 204 firms</a>
+<a href="#portfolio-evidence">Portfolio diversification</a>
+<a href="#interpretation">Interpretation and limits</a>
+<a href="#citation">Citation and related work</a>
+        <button type="button" class="expand-tool" hidden aria-controls="report-text">Expand all sections</button>
+      </nav></aside>
+      <article class="report-text" id="report-text" aria-label="Research report">
+        <section id="executive-summary" data-nav="Executive summary">
+  <h2>Executive summary</h2>
+  <p class="lead">A bank stock and an insurer can occupy different corners of a map built from returns. But what if trading in each intensifies alongside trading in many of the same firms? A price-only map has no access to those trading relationships. We ask how to bring them into the picture while keeping clear what each source of data measures.</p>
+  <p>We build two networks for the same companies. One records which stock returns move together. The other records which stocks experience changes in dollar trading activity together. We use the trading network to derive a second way of grouping companies on the return network. A company carries more of its trading relationships into this grouping when its own pattern of neighbors resembles the one it has in returns.</p>
+  <p>For 204 U.S.-traded firms, the two orderings reveal different clusters in the same matrix of return correlations. In a second exercise, 1,000 ten-stock portfolios that appear close on a price-only measure can differ on the trading-informed measure. Together the exercises show why two portfolios can warrant different assessments of structural concentration even when their price-based scores look alike.</p>
+</section>
+<section id="key-findings" data-nav="Key findings">
+  <h2>Key findings</h2>
+  <ul class="findings">
+    <li><a href="#worked-example">A relationship can be invisible in the target network yet visible through a second layer.</a> In the paper’s eight-node example, one pair shares no target-layer neighbors. Once the source layer enters, its induced similarity is 0.50. Three comparison cases explain exactly when that effect disappears.</li>
+    <li><a href="#empirical-groups">Observed return correlations admit different community maps.</a> Among 204 firms, changing how stocks are ordered changes the blocks in the price heatmap. Each stock pair keeps its original return correlation throughout that comparison.</li>
+    <li><a href="#portfolio-comparison">A price-only diversification score leaves a range of trading-informed scores.</a> In the ten-stock experiment, portfolios in a narrow band of price-profile similarity spread vertically in the published scatterplot. That spread distinguishes portfolios the first score groups together.</li>
+    <li><a href="#two-scores">The two portfolio scores describe different exposures.</a> The paper also plots their combined magnitude. Keeping the two coordinates lets a reader see whether a portfolio’s similarity comes chiefly from returns or also from the organization of trading activity.</li>
+  </ul>
+</section>
+<section id="research-design" data-nav="Research design">
+  <h2>Research design</h2>
+  <details class="topic" id="networks" open><summary>What does it mean to observe the same company in two networks?</summary>
+    <div class="topic-body">
+      <p>Start with a row for a single company. On the price layer, each entry records how its return moves with another firm’s return. On the trading layer, the entries describe how changes in its dollar trading value move with changes for those same firms. The columns have the same company identities in both layers, so we can compare the two rows entry by entry.</p>
+      <figure><a href="./figures/plos-figure-1.webp"><img src="./figures/plos-figure-1.webp" width="2067" height="672" loading="lazy" alt="Three network diagrams showing one target layer, separate source and target layers, and the two ingredients of a cross-layer comparison."></a>
+        <figcaption><strong>Figure 1. Following one pair across layers.</strong> Panel A introduces two nodes on one network. Panel B adds their counterparts and connections on a second network. Panel C traces the comparisons that yield an induced score. <a href="https://doi.org/10.1371/journal.pone.0330372.g001" target="_blank" rel="noopener">Published figure</a>.</figcaption>
+      </figure>
+      <p>Two companies can have similar rows when they connect to the same third parties. Counting a direct link between the companies would answer a different question. The row comparison is what makes it possible to ask whether the organization of a second layer reveals a community missed by the first.</p>
+    </div>
+  </details>
+  <details class="topic" id="stock-universe"><summary>Which firms, variables and dates enter the financial application?</summary>
+    <div class="topic-body">
+      <p>The sample covers 204 companies traded in the United States from November 2019 through January 2024. It draws on industries represented in the KBW, S&amp;P 500 Financials, Nasdaq financials and KFT fintech indexes. Banks, insurers, capital-markets firms and real estate companies appear alongside software, IT services and selected other industries. The price and volume series come from Yahoo Finance.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Price and trading-value network inputs"><table>
+        <caption>Two daily observations for each firm</caption>
+        <thead><tr><th scope="col">Network</th><th scope="col">Input for each stock</th><th scope="col">Meaning of an edge</th></tr></thead>
+        <tbody><tr><th scope="row">Target · price</th><td>Daily log change in price</td><td>Correlation between the two firms’ return series</td></tr><tr><th scope="row">Source · trading value</th><td>Daily log change in price × shares traded</td><td>Correlation between the two firms’ changes in dollar trading activity</td></tr></tbody>
+      </table></div>
+      <p>We standardize each series by its own mean and standard deviation and calculate the two correlation matrices. Their diagonals are set to zero to remove self-links. A rise in trading value measures more dollars changing hands. It does not identify the direction of a trade, an investor’s net purchases or a transfer of cash from one company to another.</p>
+      <p class="method-note"><strong>Study population.</strong> The results describe these firms and dates. The correlation matrices here summarize the sample. The rolling, point-in-time portfolio exercise belongs to the later SCA study. <a href="https://doi.org/10.1371/journal.pone.0330372" target="_blank" rel="noopener">Data and equations 8–10</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="mechanism" data-nav="How spillovers are measured">
+  <h2>How spillovers are measured</h2>
+  <details class="topic" id="alignment"><summary>How does a trading relationship enter the price map?</summary>
+    <div class="topic-body">
+      <p>Take stock <i>i</i>. First compare its price row with its own trading-value row. The cosine of the angle between these vectors measures how closely the two patterns line up. Then compare the trading-value rows of stocks <i>i</i> and <i>j</i>. This second cosine measures whether they share a pattern of trading relationships.</p>
+      <p class="equation" aria-label="Induced similarity equals the cross-layer alignment of stock i times the source-layer similarity between stocks i and j.">S<sub>ij′</sub> = S<sub>ii′</sub> × S<sub>i′j′</sub></p>
+      <p>The multiplication is consequential. Strong similarity between the two trading rows has little influence on the induced score if stock <i>i</i> has poor alignment across its own layers. Conversely, even perfect alignment cannot transmit trading similarity that is absent. The first factor belongs to <i>i</i>. Using <i>j</i> as the starting stock can give a different value.</p>
+      <figure><a href="./figures/plos-figure-2.webp"><img src="./figures/plos-figure-2.webp" width="1137" height="775" loading="lazy" alt="Two network layers with matching company identities. Dashed outlines show communities and lines trace how within-layer and cross-layer comparisons enter."></a>
+        <figcaption><strong>Figure 2. Where the two factors come from.</strong> Follow the triangle across layers to read its alignment. Then follow the triangle and square within the source layer to read their source similarity. <a href="https://doi.org/10.1371/journal.pone.0330372.g002" target="_blank" rel="noopener">Published figure</a>.</figcaption>
+      </figure>
+      <p class="method-note"><strong>Reading the notation.</strong> A prime marks a node on the source layer. An unprimed index marks its target-layer counterpart. The paper first defines the within-layer cosine and then derives the induced score. <a href="https://doi.org/10.1371/journal.pone.0330372" target="_blank" rel="noopener">Similarity construction</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="worked-example"><summary>Which connections actually produce a hidden relationship?</summary>
+    <div class="topic-body">
+      <p>The paper varies the neighbors of two focal nodes across four eight-node examples. Because every edge is either present or absent, we can see which shared neighbors enter each cosine. In case B the target rows have no common neighbor. The source rows overlap, and the focal node also retains some connections across layers. Each factor is about 0.707. Their product is 0.500.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Four cases from the constructed network"><table class="numeric">
+        <caption>Similarity in the four constructed cases</caption>
+        <thead><tr><th scope="col">Case</th><th scope="col">Target only</th><th scope="col">Source only</th><th scope="col">Own alignment</th><th scope="col">Induced</th></tr></thead>
+        <tbody><tr><th scope="row">A</th><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><th scope="row">B</th><td>0</td><td>0.707</td><td>0.707</td><td>0.500</td></tr><tr><th scope="row">C</th><td>0.707</td><td>0</td><td>0.707</td><td>0</td></tr><tr><th scope="row">D</th><td>0</td><td>0</td><td>0</td><td>0</td></tr></tbody>
+      </table></div>
+      <figure><a href="./figures/plos-figure-3.webp"><img src="./figures/plos-figure-3.webp" width="1705" height="1829" loading="lazy" alt="Four arrangements of eight nodes on two layers, each with its target-only and source-induced similarity calculations. Case B produces a source-induced score of one-half."></a>
+        <figcaption><strong>Figure 3. Four ways to connect the same pair.</strong> Read the target and source diagrams in each panel, then compare the values at right. The table above rounds the cosines. <a href="https://doi.org/10.1371/journal.pone.0330372.g003" target="_blank" rel="noopener">Published figure</a>.</figcaption>
+      </figure>
+      <p>Cases A and C explain why the two measures are worth keeping. In A, perfect alignment still gives zero induced similarity because the two source nodes share no neighbors. In C, a target-only relationship exists in its own right, while the source-induced score is zero. D supplies a case in which the focal node’s own rows do not align at all.</p>
+      <p class="method-note"><strong>Scope.</strong> These are constructed examples of the formula. The financial application uses observed, weighted correlations. <a href="https://doi.org/10.1371/journal.pone.0330372" target="_blank" rel="noopener">Appendix A works through case B</a>.</p>
+    </div>
+  </details>
+</section>
+<section id="market-evidence" data-nav="Evidence from 204 firms">
+  <h2>Evidence from 204 firms</h2>
+  <details class="topic" id="grouping"><summary>How do similarity scores turn into a map of stock communities?</summary>
+    <div class="topic-body">
+      <p>Hierarchical clustering arranges companies according to their similarity. The tree above a heatmap records nested groups. Reading along the axes puts stocks judged similar close together. A block near the diagonal then shows what the original correlations look like among companies placed together in that part of the tree.</p>
+      <p>There are three substantive orderings to keep track of. We can group companies using only their price profiles. We can do the same inside trading value. Or we can order the price matrix using the similarities induced from trading value. The last ordering keeps the price observations while changing the evidence used to decide which firms are neighbors on the map.</p>
+      <p class="method-note"><strong>Comparability.</strong> Company identities must match across layers before a row can be compared with its counterpart. The same ordering is applied to the rows and columns of the displayed correlation matrix. <a href="https://doi.org/10.1371/journal.pone.0330372" target="_blank" rel="noopener">Definitions and mapping</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="empirical-groups"><summary>What changes when the same return heatmap is ordered two ways?</summary>
+    <div class="topic-body">
+      <p>Start with panels (a) and (c), the original price and trading-value correlation matrices. The blue panel (b) orders stocks using return profiles. The red panel (d) does the corresponding exercise for trading value. The most informative comparison is between (b) and the purple panel (e). Both display price correlations. Only the information used to arrange stocks has changed.</p>
+      <figure><a href="./figures/plos-figure-4.webp"><img src="./figures/plos-figure-4.webp" width="2325" height="2136" loading="lazy" alt="Five published heatmaps. Blue panel b groups the price matrix by price profiles and purple panel e reorders those same correlations by trading-induced similarity."></a>
+        <figcaption><strong>Figure 4. Price and trading-value communities in the same set of firms.</strong> Compare the boundaries and sizes of diagonal blocks in panels (b) and (e). The colors distinguish the panels. The return correlation for any particular pair of stocks is identical in both. <a href="https://doi.org/10.1371/journal.pone.0330372.g004" target="_blank" rel="noopener">Published figure</a>.</figcaption>
+      </figure>
+      <p>Blocks visible under the price-only ordering split or take on different neighbors under the trading-informed ordering. A firm grouped with one set of companies by returns can sit alongside another set once trading profiles enter. The figure gives observable content to a “hidden” community by making both arrangements available for inspection.</p>
+      <p class="method-note"><strong>What the comparison identifies.</strong> The ordering shows structure in the joint data. By itself it cannot determine whether a change in trading caused prices to move, or which firm transmitted a shock to another.</p>
+    </div>
+  </details>
+</section>
+<section id="portfolio-evidence" data-nav="Portfolio diversification">
+  <h2>Portfolio diversification</h2>
+  <details class="topic" id="portfolio-comparison"><summary>Can two portfolios with similar price scores have different trading exposures?</summary>
+    <div class="topic-body">
+      <p>We form 1,000 synthetic portfolios from the observed firms, with ten equally weighted stocks in each. For each portfolio we average the within-price structural similarities across its stock pairs and also average their trading-induced similarities. Each portfolio then has one point on the chart. Moving right means greater similarity in return profiles. Moving up means greater similarity under the trading-informed measure.</p>
+      <figure><a href="./figures/plos-figure-5.webp"><img src="./figures/plos-figure-5.webp" width="2324" height="1026" loading="lazy" alt="Scatterplot of one thousand ten-stock portfolios. A magnified vertical band shows a range of trading-induced scores among portfolios with similar price-only scores."></a>
+        <figcaption><strong>Figure 5. Two measurements for every portfolio.</strong> The diagonal marks equal scores. The red box in the enlarged panel focuses on a narrow horizontal-coordinate range. Its vertical spread is the variation a price-only comparison misses. <a href="https://doi.org/10.1371/journal.pone.0330372.g005" target="_blank" rel="noopener">Published figure</a>.</figcaption>
+      </figure>
+      <p>Read the inset vertically. Choosing two points with nearly the same horizontal coordinate gives two portfolios with similar price-based scores. The higher point has the greater average trading-induced similarity. This is a way to distinguish alternative baskets before assigning an economic interpretation to the difference.</p>
+      <p class="method-note"><strong>Unit of observation.</strong> Each dot represents a constructed portfolio of real stocks. The axes are average structural similarities. They do not measure a return, realized volatility or drawdown. <a href="https://doi.org/10.1371/journal.pone.0330372" target="_blank" rel="noopener">Portfolio construction and equations 11–13</a>.</p>
+    </div>
+  </details>
+  <details class="topic" id="two-scores"><summary>What information is lost when the two scores are combined?</summary>
+    <div class="topic-body">
+      <p>The color scale in Figure 5 summarizes the two coordinates by their Euclidean length. If the horizontal price score is <i>x</i> and the vertical induced score is <i>y</i>, the combined value is √(x² + y²). Points at the same distance from the origin have the same value, even if the contributions of returns and trading activity differ.</p>
+      <p>This distinction matters when comparing two prospective baskets. Equal colors establish equal combined magnitude under the paper’s convention. The points’ coordinates tell us which source of similarity each basket carries. The diagonal answers a third question, whether a single portfolio has the same score on the two individual measures.</p>
+    </div>
+  </details>
+</section>
+<section id="interpretation" data-nav="Interpretation and limits">
+  <h2>Interpretation and limits</h2>
+  <p>Trading data can change which stocks look structurally similar when we inspect a return network. The evidence is clearest when the target data are held fixed, as in the two price heatmaps, or when the price-only score is held nearly constant, as in the portfolio inset. Both comparisons tell us exactly what the extra layer contributes.</p>
+  <p>The paper establishes a measure of organization across layers. The exercises do not test whether a lower induced score predicts lower future losses, whether a particular community causes contagion, or which portfolio weights an investor should hold. The later Structural Crowding Allocation paper takes up the allocation question explicitly, with investment rules and out-of-sample returns.</p>
+</section>
+<section id="citation" data-nav="Citation and related work">
+  <h2>Citation and related work</h2>
+  <p class="citation">Ardalankia, J., Habibnia, A., Ausloos, M., and Jafari, G. R. (2025). <cite>Hidden community interlayer spillover detection in financial multilayer networks: Generalization of hierarchical clustering to multilayer networks.</cite> PLOS ONE, 20(9), e0330372.</p>
+  <p class="source-links"><a href="https://doi.org/10.1371/journal.pone.0330372" target="_blank" rel="noopener">DOI 10.1371/journal.pone.0330372</a></p>
+  <p><strong>My contribution.</strong> I curated the data, performed the formal analysis, wrote the software, produced the visualizations and wrote the original draft. I shared the conceptual development and methodology with coauthors. <a href="https://doi.org/10.1371/journal.pone.0330372" target="_blank" rel="noopener">Published contribution statement</a>.</p>
+  <p class="figure-license">Figures 1–5 are by Ardalankia and coauthors (2025). The cover shows cropped details of Figure 4. The complete plates appear with their respective analyses. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+  <div class="related"><h3>From identifying communities to choosing portfolio weights</h3><p>How much shared exposure can a portfolio shed while staying near minimum volatility? Structural Crowding Allocation turns profile overlap into an explicit portfolio objective and tests it in U.S. equities.</p><a href="/main/research/sca/">Read the Structural Crowding Allocation report</a></div>
+</section>
+      </article>
+    </div>
+  </main>
+  <footer class="report-width report-footer"><a href="/main/#ardalankia2025hidden">Back to Research</a><span>Report updated <time datetime="2026-11-29">29 November 2026</time></span><a href="#top">Back to top</a></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 601" role="img" aria-labelledby="title desc">
+<title id="title">Expand a sketch into a map of a research argument</title>
+<desc id="desc">Start with the research question. Examine the proposed mechanism and its assumptions alongside the data, measurement and method. Both inform the finding. State which claim the finding supports, consider alternative explanations and limits, and connect the qualified claim to a financial problem. The arrows describe the structure of an argument, not proof of causality.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#00008b" stroke-width="1.5" stroke-linejoin="round"/></marker></defs>
+<style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #1c1c1e; }
+.label { font-size: 18px; font-weight: 500; }
+.note { font-size: 16px; fill: #5f5f66; }
+.small-label { font-size: 16px; }
+.accent { font-size: 17px; fill: #00008b; font-weight: 500; }
+.formula { font-size: 24px; fill: #00008b; }
+.panel { fill: #fff; stroke: #d7d7df; stroke-width: 1.3; }
+.focus { fill: #f5f5fb; stroke: #b7b7d5; stroke-width: 1.3; }
+.quiet { fill: #fafafa; stroke: #e5e5e8; stroke-width: 1.2; }
+.concept { fill: white; stroke: #00008b; stroke-width: 1.6; }
+.arrow { fill: none; stroke: #00008b; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.return { fill: none; stroke: #00008b; stroke-width: 1.5; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.light { fill: none; stroke: #90909e; stroke-width: 1.3; }
+.data { fill: #dadaed; }
+</style>
+<rect x="205" y="16" width="310" height="62" rx="6" class="focus"/><text x="360" y="53" class="label" text-anchor="middle">Research question</text><path d="M360 78 V100 H179 V120" class="arrow" marker-end="url(#arrow)"/><path d="M360 100 H541 V120" class="arrow" marker-end="url(#arrow)"/><rect x="14" y="132" width="330" height="128" rx="6" class="panel"/><rect x="376" y="132" width="330" height="128" rx="6" class="panel"/><text x="34" y="166" class="label" text-anchor="start">Proposed mechanism</text><text x="34" y="198" class="note" text-anchor="start">What relationship is proposed?</text><text x="34" y="220" class="note" text-anchor="start">Which assumptions are needed?</text><text x="396" y="166" class="label" text-anchor="start">Data and method</text><text x="396" y="198" class="note" text-anchor="start">What is measured?</text><text x="396" y="220" class="note" text-anchor="start">How is the question examined?</text><path d="M179 260 V289 H360 V309" class="arrow" marker-end="url(#arrow)"/><path d="M541 260 V289 H360" class="arrow"/><rect x="152" y="321" width="416" height="96" rx="6" class="focus"/><text x="360" y="355" class="label" text-anchor="middle">Finding → supported claim</text><text x="360" y="385" class="note" text-anchor="middle">Which evidence supports this conclusion?</text><path d="M360 417 V440 H179 V462" class="arrow" marker-end="url(#arrow)"/><path d="M360 440 H541 V462" class="arrow" marker-end="url(#arrow)"/><rect x="14" y="474" width="330" height="111" rx="6" class="quiet"/><rect x="376" y="474" width="330" height="111" rx="6" class="quiet"/><text x="34" y="507" class="label" text-anchor="start">Limits and alternatives</text><text x="34" y="538" class="note" text-anchor="start">What else could explain it?</text><text x="34" y="560" class="note" text-anchor="start">What changes with the assumptions?</text><text x="396" y="507" class="label" text-anchor="start">Financial application</text><text x="396" y="538" class="note" text-anchor="start">Which decision does it inform?</text><text x="396" y="560" class="note" text-anchor="start">When does the result apply?</text>
+</svg>

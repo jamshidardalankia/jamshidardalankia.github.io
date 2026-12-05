@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 1105" role="img" aria-labelledby="title desc">
+  <title id="title">A learning cycle with visible evidence of progress</title>
+  <desc id="desc">Students begin with a sketch, explain its relationships and assumptions, connect it to a model and evidence, then revise and apply it. Feedback sends them back to improve the explanation. An independent new-case question checks understanding without the original figure or AI answer. The small drawings are schematic, not empirical data.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L6 4 L1 7" fill="none" stroke="#00008b" stroke-width="1.5" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <style>
+text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #1c1c1e; }
+.label { font-size: 18px; font-weight: 500; }
+.note { font-size: 16px; fill: #5f5f66; }
+.small-label { font-size: 16px; }
+.accent { font-size: 17px; fill: #00008b; font-weight: 500; }
+.formula { font-size: 24px; fill: #00008b; }
+.panel { fill: #fff; stroke: #d7d7df; stroke-width: 1.3; }
+.focus { fill: #f5f5fb; stroke: #b7b7d5; stroke-width: 1.3; }
+.quiet { fill: #fafafa; stroke: #e5e5e8; stroke-width: 1.2; }
+.concept { fill: white; stroke: #00008b; stroke-width: 1.6; }
+.arrow { fill: none; stroke: #00008b; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.return { fill: none; stroke: #00008b; stroke-width: 1.5; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.light { fill: none; stroke: #90909e; stroke-width: 1.3; }
+.data { fill: #dadaed; }
+</style>
+  <rect x="16" y="16" width="328" height="196" rx="6" class="panel" />
+  <text x="34" y="47" class="label" text-anchor="start">Initial sketch</text>
+  <rect x="16" y="244" width="328" height="196" rx="6" class="panel" />
+  <text x="34" y="275" class="label" text-anchor="start">Explain the links</text>
+  <rect x="16" y="472" width="328" height="196" rx="6" class="panel" />
+  <text x="34" y="503" class="label" text-anchor="start">Connect model and evidence</text>
+  <rect x="16" y="700" width="328" height="196" rx="6" class="panel" />
+  <text x="34" y="731" class="label" text-anchor="start">Revise and apply</text>
+  <path d="M134 91 H224" class="return" marker-end="url(#arrow)" />
+  <path d="M182 131 L134 105" class="light" />
+  <path d="M192 131 L230 105" class="light" />
+  <circle cx="118" cy="91" r="17" class="concept" />
+  <text x="118" y="96" class="small-label" text-anchor="middle">A</text>
+  <circle cx="242" cy="91" r="17" class="concept" />
+  <text x="242" y="96" class="small-label" text-anchor="middle">B</text>
+  <circle cx="186" cy="145" r="17" class="concept" />
+  <text x="186" y="150" class="small-label" text-anchor="middle">C</text>
+  <text x="181" y="81" class="accent" text-anchor="middle">?</text>
+  <path d="M134 319 H224" class="arrow" marker-end="url(#arrow)" />
+  <path d="M182 359 L134 333" class="light" />
+  <path d="M192 359 L230 333" class="light" />
+  <circle cx="118" cy="319" r="17" class="concept" />
+  <text x="118" y="324" class="small-label" text-anchor="middle">A</text>
+  <circle cx="242" cy="319" r="17" class="concept" />
+  <text x="242" y="324" class="small-label" text-anchor="middle">B</text>
+  <circle cx="186" cy="373" r="17" class="concept" />
+  <text x="186" y="378" class="small-label" text-anchor="middle">C</text>
+  <text x="181" y="308" class="note" text-anchor="middle">link</text>
+  <text x="34" y="195" class="note" text-anchor="start">Identify the question and quantities.</text>
+  <text x="34" y="423" class="note" text-anchor="start">Name links and assumptions.</text>
+  <g id="model-equation" data-latex="y=f(x)" transform="translate(60.5 534)">
+    <defs>
+  </defs>
+    <g id="model-equation-figure_1">
+      <g id="model-equation-text_1">
+        <g style="fill: #00008b" transform="translate(0 18) scale(0.26 -0.26)">
+          <defs>
+            <path id="model-equation-STIXGeneral-Italic-79" d="M 1555 1190  L 1690 486  Q 2118 1190 2294 1558  Q 2470 1926 2470 2131  Q 2470 2234 2304 2336  Q 2138 2445 2138 2586  Q 2138 2688 2211 2755  Q 2285 2822 2394 2822  Q 2534 2822 2630 2720  Q 2726 2618 2726 2470  Q 2726 1914 1888 518  Q 1389 -307 918 -812  Q 448 -1318 173 -1318  Q 26 -1318 -64 -1241  Q -154 -1165 -154 -1043  Q -154 -934 -80 -860  Q -6 -787 96 -787  Q 218 -787 314 -876  Q 410 -966 486 -966  Q 602 -966 794 -755  Q 877 -672 1040 -457  Q 1203 -243 1248 -173  Q 1312 -45 1312 51  Q 1312 243 1113 1046  Q 915 1850 787 2176  Q 698 2413 592 2499  Q 486 2586 294 2586  Q 192 2586 96 2560  L 96 2669  Q 237 2694 301 2707  Q 563 2758 986 2822  L 1011 2822  Q 1082 2822 1277 2227  Q 1472 1632 1555 1190  z " transform="scale(0.015625)" />
+            <path id="model-equation-STIXGeneral-Regular-3d" d="M 4077 2048  L 307 2048  L 307 2470  L 4077 2470  L 4077 2048  z M 4077 768  L 307 768  L 307 1190  L 4077 1190  L 4077 768  z " transform="scale(0.015625)" />
+            <path id="model-equation-STIXGeneral-Italic-66" d="M 262 2739  L 858 2739  Q 1107 3546 1318 3846  Q 1664 4339 2163 4339  Q 2400 4339 2557 4227  Q 2714 4115 2714 3942  Q 2714 3834 2634 3750  Q 2554 3667 2445 3667  Q 2355 3667 2281 3737  Q 2208 3808 2208 3917  Q 2208 3981 2240 4038  Q 2272 4096 2272 4115  Q 2272 4198 2131 4198  Q 1862 4198 1676 3849  Q 1491 3501 1350 2739  L 2035 2739  L 1997 2534  L 1306 2534  L 845 486  Q 435 -1325 -435 -1325  Q -653 -1325 -797 -1213  Q -941 -1101 -941 -934  Q -941 -826 -870 -746  Q -800 -666 -698 -666  Q -589 -666 -521 -733  Q -454 -800 -454 -902  Q -454 -947 -483 -1001  Q -512 -1056 -512 -1088  Q -512 -1190 -384 -1190  Q 13 -1190 237 -154  L 800 2534  L 218 2534  L 262 2739  z " transform="scale(0.015625)" />
+            <path id="model-equation-STIXGeneral-Regular-28" d="M 1946 -1030  L 1869 -1133  Q 1126 -710 716 32  Q 307 774 307 1613  Q 307 3386 1888 4326  L 1946 4224  Q 1293 3667 1075 3126  Q 858 2586 858 1632  Q 858 685 1082 96  Q 1306 -493 1946 -1030  z " transform="scale(0.015625)" />
+            <path id="model-equation-STIXGeneral-Italic-78" d="M 1555 2272  L 1632 1907  Q 1971 2426 2179 2624  Q 2387 2822 2598 2822  Q 2714 2822 2787 2755  Q 2861 2688 2861 2585  Q 2861 2483 2800 2419  Q 2739 2355 2643 2355  Q 2586 2355 2490 2409  Q 2394 2464 2310 2464  Q 2125 2464 1683 1690  Q 1683 1606 1734 1402  L 1939 544  Q 2003 282 2131 282  Q 2234 282 2432 538  Q 2451 563 2476 598  Q 2502 634 2521 662  Q 2541 691 2566 717  L 2662 659  Q 2387 230 2227 80  Q 2067 -70 1882 -70  Q 1728 -70 1645 26  Q 1562 122 1504 365  L 1318 1126  L 755 365  Q 557 96 432 13  Q 307 -70 147 -70  Q 0 -70 -86 0  Q -173 70 -173 198  Q -173 294 -112 361  Q -51 429 45 429  Q 122 429 250 358  Q 346 301 416 301  Q 525 301 742 614  L 1267 1357  L 1088 2150  Q 1024 2432 969 2509  Q 915 2586 794 2586  Q 717 2586 544 2541  L 429 2509  L 410 2611  L 480 2637  Q 992 2822 1229 2822  Q 1350 2822 1420 2707  Q 1491 2592 1555 2272  z " transform="scale(0.015625)" />
+            <path id="model-equation-STIXGeneral-Regular-29" d="M 186 4224  L 262 4326  Q 992 3891 1408 3148  Q 1824 2406 1824 1581  Q 1824 -166 243 -1133  L 186 -1030  Q 845 -486 1059 54  Q 1274 595 1274 1562  Q 1274 2534 1059 3120  Q 845 3706 186 4224  z " transform="scale(0.015625)" />
+          </defs>
+          <use xlink:href="#model-equation-STIXGeneral-Italic-79" transform="translate(0 0.203125)" />
+          <use xlink:href="#model-equation-STIXGeneral-Regular-3d" transform="translate(58.83999 0.203125)" />
+          <use xlink:href="#model-equation-STIXGeneral-Italic-66" transform="translate(141.779971 0.203125)" />
+          <use xlink:href="#model-equation-STIXGeneral-Regular-28" transform="translate(169.579959 0.203125)" />
+          <use xlink:href="#model-equation-STIXGeneral-Italic-78" transform="translate(202.879947 0.203125)" />
+          <use xlink:href="#model-equation-STIXGeneral-Regular-29" transform="translate(247.279941 0.203125)" />
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M171 548 H206" class="arrow" marker-end="url(#arrow)" />
+  <path d="M223 525 V590 H290" class="light" />
+  <rect x="232" y="564" width="12" height="24" class="data" />
+  <rect x="252" y="544" width="12" height="44" class="data" />
+  <rect x="272" y="529" width="12" height="59" class="data" />
+  <text x="256" y="611" class="note" text-anchor="middle">evidence</text>
+  <text x="34" y="651" class="note" text-anchor="start">Link the claim to its support.</text>
+  <rect x="60" y="761" width="102" height="69" rx="6" class="quiet" />
+  <rect x="200" y="761" width="102" height="69" rx="6" class="focus" />
+  <text x="111" y="790" class="note" text-anchor="middle">First</text>
+  <text x="111" y="812" class="note" text-anchor="middle">explanation</text>
+  <text x="251" y="790" class="accent" text-anchor="middle">Revised</text>
+  <text x="251" y="812" class="note" text-anchor="middle">explanation</text>
+  <path d="M170 796 H192" class="arrow" marker-end="url(#arrow)" />
+  <text x="34" y="879" class="note" text-anchor="start">Correct an error; test a new case.</text>
+  <path d="M180 220 V236" class="arrow" marker-end="url(#arrow)" />
+  <path d="M180 448 V464" class="arrow" marker-end="url(#arrow)" />
+  <path d="M180 676 V692" class="arrow" marker-end="url(#arrow)" />
+  <path d="M344 798 H354 V334 H348" class="return" marker-end="url(#arrow)" />
+  <text x="180" y="928" class="note" text-anchor="middle">Feedback guides the revision.</text>
+  <path d="M180 942 V961" class="arrow" marker-end="url(#arrow)" />
+  <rect x="16" y="973" width="328" height="116" rx="6" class="quiet" />
+  <text x="34" y="1004" class="accent" text-anchor="start">Independent check</text>
+  <text x="34" y="1032" class="note" text-anchor="start">Explain a new case without the</text>
+  <text x="34" y="1054" class="note" text-anchor="start">original figure or AI answer.</text>
+</svg>
