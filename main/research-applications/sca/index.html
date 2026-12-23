@@ -46,7 +46,9 @@
     .site-header { display: flex; justify-content: space-between; align-items: baseline; gap: .65rem 2rem; flex-wrap: wrap; padding-block: 1.65rem 1.2rem; border-bottom: 1px solid var(--line); }
     .identity { color: var(--ink); font-size: 1.1875rem; font-weight: 600; letter-spacing: -.02em; }
     .header-credentials, .header-institution { margin: .25rem 0 0; color: var(--muted); font-size: .875rem; line-height: 1.5; }
-    .site-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+    .site-header nav { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: .25rem 1.4rem; }
+    .site-header .page-links { display: flex; flex-wrap: wrap; gap: inherit; }
+    .site-header .duet-link { margin-inline-end: auto; gap: .42em; }
     .site-header nav a { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: .875rem; color: var(--muted); }
     .hero { padding-block: 2.8rem 2.25rem; }
     .eyebrow { color: var(--accent); font-weight: 600; font-size: .875rem; margin-bottom: .8rem; }
@@ -215,9 +217,12 @@
       <p class="header-institution">Virginia Tech</p>
     </div>
     <nav aria-label="Site navigation">
-      <a href="/main/">Research</a>
-      <a href="/main/research-applications/">Research Applications</a>
-      <a href="mailto:ardalankia@vt.edu">Contact</a>
+      <a class="duet-link" href="https://duet-research-desk.jamshid-ardalankia.chatgpt.site" target="_blank" rel="noopener noreferrer" aria-label="Duet Research (private, opens in a new tab)"><svg width="20" height="18" viewBox="-1 -1 40 37" focusable="false" aria-hidden="true"><path d="M3 29V14C3-1 22-1 22 14v7" fill="none" stroke="#6652d3" stroke-linecap="round" stroke-width="6.2"/><path d="M35 6v15c0 15-19 15-19 0v-7" fill="none" stroke="#28a69f" stroke-linecap="round" stroke-width="6.2"/><path d="M16 14c0-4 2-8 5.4-9.2" fill="none" stroke="#28a69f" stroke-linecap="round" stroke-width="6.2"/></svg><span>Duet Research <small>(private)</small></span></a>
+      <span class="page-links">
+        <a href="/main/">Research</a>
+        <a href="/main/research-applications/">Research Applications</a>
+        <a href="mailto:ardalankia@vt.edu">Contact</a>
+      </span>
     </nav>
   </header>
   <main id="main" class="shell" tabindex="-1">

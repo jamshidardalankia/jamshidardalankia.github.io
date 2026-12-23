@@ -30,6 +30,9 @@ a:hover { text-decoration: underline; }
 .sidebar .email { display: inline-block; margin-top: .3rem; }
 .site-nav, .profile-links { display: flex; flex-direction: column; }
 .site-nav { margin-top: 1.65rem; }
+.site-nav .duet-link { display: inline-flex; align-items: center; gap: .42em; max-width: 100%; }
+.duet-link img { flex: none; }
+.actions .duet-mark { vertical-align: -.23em; margin-inline-end: .42em; }
 .site-nav a, .profile-links :is(a, .profile-placeholder) { display: block; width: fit-content; padding: .3rem 0; color: var(--ink); font-size: .9375rem; line-height: 1.5; }
 .profile-links { margin-top: 1.2rem; }
 .profile-links :is(a, .profile-placeholder) { color: var(--muted); font-size: .875rem; }

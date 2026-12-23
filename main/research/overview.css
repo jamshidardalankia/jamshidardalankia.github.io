@@ -22,9 +22,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="0"]:foc
 .skip-link:focus { transform: none; }
 .report-width { width: min(100% - clamp(2rem, 8vw, 7rem), 72rem); margin-inline: auto; }
 .report-mast { border-bottom: 1px solid var(--line); }
-.mast-inner { display: flex; min-height: 4.25rem; align-items: center; justify-content: space-between; gap: 1rem; }
+.mast-inner { display: flex; min-height: 4.25rem; align-items: center; flex-wrap: wrap; gap: .4rem 2rem; padding-block: .65rem; }
 .report-author-site { color: var(--navy); font: 600 clamp(1.14rem, 2vw, 1.43rem)/1.2 var(--serif); text-decoration: none; }
-.mast-inner nav { display: flex; gap: clamp(.8rem, 2.5vw, 2rem); align-items: baseline; }
+.mast-inner nav { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: .3rem clamp(.8rem, 2.5vw, 2rem); align-items: center; }
+.mast-inner .page-links { display: flex; flex-wrap: wrap; gap: inherit; }
+.mast-inner .duet-link { display: inline-flex; margin-inline-end: auto; align-items: center; gap: .42em; min-height: 2rem; }
 .mast-inner nav a { color: var(--navy); font-size: .92rem; font-weight: 550; text-decoration: none; }
 .mast-inner a:hover, .contents a:hover, .report-footer a:hover { text-decoration: underline; }
 .publication-cover { color: var(--navy); background: var(--paper); border-bottom: 1px solid #c4d1dc; }
@@ -118,7 +120,7 @@ tbody th { font-weight: 550; color: var(--navy); }
 }
 @media (max-width: 40rem) {
   .report-width { width: calc(100% - 2.2rem); }
-  .mast-inner { min-height: 3.8rem; flex-wrap: wrap; padding-block: .58rem; gap: .3rem .9rem; }
+  .mast-inner { min-height: 3.8rem; padding-block: .58rem; gap: .3rem .9rem; }
   .mast-inner nav a { font-size: .83rem; }
   .cover-grid { grid-template-columns: 1fr; padding-block: 1.85rem; gap: 1.15rem; }
   .cover-plate { width: min(100%, 24rem); }
