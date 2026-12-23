@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aKtGIq1gECXa28OHuBw9093Bj2mKQ1n5KRsvGXEoyT8=' 'sha256-rJxL1Bw9taIuyN+8JWr6ieEswBpbeAWDRrxIk+SfVRM=' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zu45Za2ornL4BeF2CEXWgWFzOmZSXj5LC4GRii+5mdU=' 'sha256-c9bwO83vsVi4n5zgmKZSNNLWRlvv9wv7DzbCl9K9Ah4=' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' blob: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -29,6 +29,28 @@ a:focus-visible,.open:focus-within,input[type=checkbox]:focus-visible,summary:fo
 footer{border-top:1px solid #2d2f37;min-height:79px;font-size:.85rem;color:#a7aab9}.note{gap:8px}
 @media(max-width:900px){main{grid-template-columns:1fr;gap:22px;max-width:486px;padding:22px 0 30px}header{min-height:74px}.hero{text-align:center}.eyebrow{display:none}.art{width:68%;margin:6px auto 0;max-height:90px}h1{font-size:clamp(40px,10.8vw,58px);margin-top:0}.panel{padding:25px 24px 20px;border-radius:18px}footer{font-size:.77rem;flex-wrap:wrap;gap:8px 15px;padding:15px 0}.brand{font-size:1.34rem}.brand svg{width:32px}.status{font-size:.83rem}}
 @media(max-height:690px) and (min-width:901px){header,footer{min-height:66px}main{padding:20px 0}}
+/* access controls */
+
+#login28 input,#manage28 input{background:#12131a;border:1px solid #555765;color:white;width:100%;border-radius:9px;font:inherit;min-height:47px;padding:9px 12px}
+#login28 label,#manage28 label{display:block;font-weight:550;margin:12px 0 6px}
+#login28 button,#manage28 button,#pause28 button{color:#fff;font:inherit;min-height:43px;cursor:pointer;border:1px solid #515360;background:#30313c;padding:9px 13px;border-radius:9px}
+#login28 button{width:100%;font-weight:550;margin-top:10px}
+#login28 .primary28,#manage28 .primary28{background:#6650c9;border-color:#8973f0}
+#login28 .link28{color:#c6bcff;background:none;border:none;margin:4px 0 0}
+#login28 button:hover,#manage28 button:hover,#pause28 button:hover{background:#47495b}
+#login28 :focus-visible,#manage28 :focus-visible,#pause28 :focus-visible{outline:3px solid #80dbd2;outline-offset:2px}
+#login28 button:disabled,#manage28 button:disabled{opacity:.6;cursor:wait}
+#login28 small{display:block;color:#b5b7c6;font-size:.9rem;margin-top:13px}
+#login28 [role=status],#manage28 [role=status]{color:#ffd198;overflow-wrap:anywhere;margin-top:9px}
+#manage28,#pause28{color:#fafaff;background:#1b1d24;padding:26px;border:1px solid #474952;border-radius:15px;width:min(90vw,700px);max-height:90svh;font:16px/1.5 system-ui;overflow:auto}
+#manage28::backdrop,#pause28::backdrop{background:#101116eb}#pause28::backdrop{background:#101116}
+#manage28 .row28,#manage28 .entry28,#pause28 .row28{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0}
+#manage28 .entry28{border-top:1px solid #3d404d;padding:9px 0;overflow-wrap:anywhere}
+#manage28 .entry28 p{font-size:1rem;color:#fff}
+#manage28 .meta28,#manage28 small{color:#c5c7d3;font-size:.92rem}
+#manage28 input{flex:1 1 200px}#manage28 h2,#pause28 h2{color:#fff;margin:0}
+#manage28 button+#manage28 button{margin-inline-start:4px}
+
 </style>
 </head>
 <body>
@@ -102,93 +124,288 @@ footer{border-top:1px solid #2d2f37;min-height:79px;font-size:.85rem;color:#a7aa
 
 </svg>
 </section>
-<section class="panel" aria-labelledby="enter">
-<h2 id="enter">Open your workspace</h2>
-<p class="guide">On your first visit, <a style="text-decoration:underline;text-underline-offset:3px" href="https://github.com/login" target="_blank" rel="noreferrer noopener">sign in to GitHub</a> to download the private app. Open the ZIP here without extracting it.</p>
-<a class="btn" href="https://github.com/jamshidardalankia/duet-research/raw/refs/heads/main/standalone/Duet.zip" rel="noreferrer noopener"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Duet.zip</a>
-<label class="btn open"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M3 18V5a1 1 0 0 1 1-1h6l2 3h7a1 1 0 0 1 1 1v3M3 19l3-8h16l-3 8Z"/></svg>Open Duet.zip<input type="file" id="pick" aria-label="Open Duet.zip" accept=".zip,application/zip"></label>
-<label class="keep"><input type="checkbox" id="remember" aria-describedby="tip">Remember on this private device</label>
-<span class="hint" id="tip">Anyone using this browser profile can then open Duet.</span>
-<p id="notice" role="status" aria-live="polite"></p>
-<noscript>Enable JavaScript to open Duet.</noscript>
-<details><summary>Need help opening Duet?</summary><p>If GitHub shows a 404, <a href="https://github.com/login" rel="noreferrer noopener" target="_blank">sign in</a> with an account that has repository access. Then try the download again.</p><p>Use the original application ZIP. To work offline, extract it and open <strong>Duet.html</strong>. Browser and offline copies keep separate data. Export a backup before switching.</p><p>Your file is checked locally. Keep the ZIP private. Anyone with a copy can run the app.</p></details>
-</section></main>
-<footer><a href="https://jamshidardalankia.github.io/main/">Jamshid Ardalankia ↗</a><div class="note">Files open locally in your browser</div></footer>
-<script>(() => {
+<section class="panel" id="login28" aria-labelledby="title28"><h2 id="title28">Open your workspace</h2><p class="guide">Sign in with your approved email address.</p><noscript>Enable JavaScript to sign in.</noscript></section></main>
+<footer><a href="https://jamshidardalankia.github.io/main/">Jamshid Ardalankia ↗</a><div class="note">Private access by email</div></footer>
+<script>(()=>{
 'use strict';
-const release = {"file": "c307af5b63d26111ef57c59ead63441350e376c3dcc91e71a4ffd67bcbddc521", "html": "9b6e4ac694e22668a1dcbd513d18284455195689c5cafcc4074ebd0e3037872f", "length": 2467392};
-const size = 1419231;
-const $ = id => document.getElementById(id);
-const tell = s => { $('notice').textContent = s; };
-const decode = a => new TextDecoder('utf-8',{fatal:true}).decode(a);
-const hash = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), v=>v.toString(16).padStart(2,'0')).join('');
-const bad = 'Choose the original Duet.zip from the download link above. Project backups open inside Duet.';
-async function verify(bytes) {
-  if (!(bytes instanceof ArrayBuffer) || bytes.byteLength!==size || await hash(bytes)!==release.file) throw Error(bad);
-  const header = new DataView(bytes), word = i => header.getUint16(i,true), number = i => header.getUint32(i,true);
-  const start = 30 + word(26) + word(28);
-  if (number(0)!==0x04034b50 || word(8)!==8 || number(22)!==release.length ||
-      decode(bytes.slice(30,30+word(26)))!=='Duet.html' || start+number(18)>size) throw Error(bad);
-  let unzip;
-  try { unzip = new DecompressionStream('deflate-raw'); }
-  catch { throw Error('Use a current version of Chrome or Edge. You can also extract Duet.zip and open Duet.html directly.'); }
-  const body = new Blob([bytes.slice(start,start+number(18))]).stream().pipeThrough(unzip);
-  const raw = await new Response(body).arrayBuffer();
-  if (raw.byteLength!==release.length || await hash(raw)!==release.html) throw Error(bad);
-  return decode(raw);
-}
-function storage(bytes) {
-  return new Promise((resolve,reject) => {
-    const req=indexedDB.open('duet.install.25',1);
-    req.onupgradeneeded=()=>req.result.createObjectStore('releases');
-    req.onerror=req.onblocked=()=>reject(Error('Storage unavailable'));
-    req.onsuccess=()=>{
-      const db=req.result;
-      try {
-        const tx=db.transaction('releases',bytes?'readwrite':'readonly');
-        const store=tx.objectStore('releases');
-        if(bytes)store.clear();
-        const op=bytes?store.put(bytes,release.file):store.get(release.file);
-        tx.oncomplete=()=>{db.close();resolve(op.result)};
-        tx.onabort=tx.onerror=()=>{db.close();reject(Error('Storage unavailable'))};
-      } catch(err){db.close();reject(err)}
-    };
-  });
-}
-let busy=false,action=0;
-async function activate(file,auto=false){
-  if(busy || !file) return;
-  busy=true; action++;
-  $('pick').disabled=true;
-  tell('Verifying the private application on this device…');
-  try {
-    if(!auto&&file.size!==size)throw Error(bad);
-    const bytes=auto?file:await file.arrayBuffer();
-    const html=await verify(bytes);
-    if(!auto && $('remember').checked){
-      try {await storage(bytes)}
-      catch {throw Error('This browser could not save a copy. Uncheck “Remember” and open Duet.zip again.')}
+const cfg={"project": "duet-research", "webKey": "AIzaSyCYxD9D3ukWVy3DJQc9m6ay3ezshYA-qjw", "id": "30368f011643c7812b28e9f3", "pin": "c9bwO83vsVi4n5zgmKZSNNLWRlvv9wv7DzbCl9K9Ah4=", "files": ["30368f011643c7812b28e9f3-0.txt", "30368f011643c7812b28e9f3-1.txt", "30368f011643c7812b28e9f3-2.txt", "30368f011643c7812b28e9f3-3.txt", "30368f011643c7812b28e9f3-4.txt"], "sha": "30368f011643c7812b28e9f386261199292e40c09bc1bb6204cd79aee1a0122f", "iv": "ECS4ndnGa0h18eUY"};
+// Production uses Firebase Authentication and Firestore directly. Never persist tokens to disk.
+function connectDuet(cfg,send=fetch) {
+  const idp='https://identitytoolkit.googleapis.com/v1/accounts:',secure='https://securetoken.googleapis.com/v1/token';
+  const path='projects/'+cfg.project+'/databases/(default)/documents',base='https://firestore.googleapis.com/v1/'+path;
+  const key='?key='+encodeURIComponent(cfg.webKey);
+  let session=null, generation=0,refreshing=null;
+  const failure=(code,status=0)=>Object.assign(new Error(code),{status});
+  function email(x){
+    const v=String(x||'').trim().toLowerCase();
+    if(v.length>254||!/^[^@\s/\\?#]+@[^@\s/\\?#]+\.[^@\s/\\?#]+$/.test(v))throw failure('INVALID_EMAIL');
+    return v
+  }
+  async function request(url,body,token){
+    const headers={Accept:'application/json'};
+    if(token)headers.Authorization='Bearer '+token;
+    const form=body instanceof URLSearchParams;
+    if(body)headers['Content-Type']=form?'application/x-www-form-urlencoded':'application/json';
+    const r=await send(url,{method:body?'POST':'GET',headers,body:body?(form?body.toString():JSON.stringify(body)):undefined,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+    const result=await r.json();
+    if(!r.ok)throw failure(String(result.error?.message||'REQUEST_FAILED').split(' : ')[0],result.error?.status==='FAILED_PRECONDITION'?412:r.status);
+    return result
+  }
+  const auth=(cmd,body)=>request(idp+cmd+key,body);
+  const signOut=()=>{generation++;session=null;refreshing=null};
+  async function signIn(mail,password,create=false){
+    signOut();const count=generation;
+    const account=await auth(create?'signUp':'signInWithPassword',{email:email(mail),password,returnSecureToken:true});
+    const user=(await auth('lookup',{idToken:account.idToken})).users[0];
+    if(count!==generation||email(user.email)!==email(mail)||!user.localId||account.localId!==user.localId)throw failure('AUTH_CHANGED');
+    if(!user.emailVerified){
+      if(create)await auth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:account.idToken});
+      return {verified:false,resend:()=>auth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:account.idToken})}
     }
-    // Only the byte-exact, pinned release above can become the document.
-    document.open();
-    document.write(html);
-    document.close();
-  }catch(err){
-    if(!$('pick'))return;
-    busy=false;
-    $('pick').disabled=false;
-    $('pick').value='';
-    tell(auto?'The saved copy could not be opened. Select Duet.zip again.':err.message||bad);
+    const claims=JSON.parse(atob(account.idToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+    session={mail:email(user.email),uid:user.localId,token:account.idToken,refresh:account.refreshToken,expires:Date.now()+Number(account.expiresIn)*1000,authTime:claims.auth_time};
+    return {verified:true,mail:session.mail,uid:session.uid}
+  }
+  async function current(){
+    const s=session;
+    if(!s)throw failure('SIGNED_OUT',401);
+    if(s.expires<Date.now()+120000){
+      if(!refreshing)refreshing=request(secure+key,new URLSearchParams({grant_type:'refresh_token',refresh_token:s.refresh})).then(r=>{
+        if(session!==s||r.user_id!==s.uid)throw failure('AUTH_CHANGED',401);
+        s.refresh=r.refresh_token;s.token=r.id_token;s.expires=Date.now()+Number(r.expires_in)*1000
+      }).finally(()=>{if(session===s)refreshing=null});
+      await refreshing
+    }
+    if(s!==session)throw failure('SIGNED_OUT',401);
+    return s
+  }
+  async function db(part,body){
+    const s=await current();
+    const data=await request(base+part,body,s.token);
+    if(session!==s)throw failure('SIGNED_OUT',401);
+    return data
+  }
+  const get=async part=>{try{return await db('/'+part)}catch(e){if(e.status===404)return null;throw e}};
+  async function status(){
+    const {mail}=await current();
+    try{
+      const d=await get('duetConfig/owner');
+      if(d?.fields?.email?.stringValue===mail)return 'manager'
+    }catch(e){if(e.status!==403)throw e}
+    const row=await get('duetMembers/'+encodeURIComponent(mail));
+    return row?row.fields.state.stringValue:'unknown'
+  }
+  async function change(mail,state,version){
+    const normalized=email(mail),s=await current();
+    if(!['allowed','denied','suspended','revoked','pending'].includes(state))throw failure('INVALID_STATE');
+    if(state==='pending'&&(s.mail!==normalized||version))throw failure('INVALID_REQUEST');
+    await db(':commit',{writes:[{update:{name:path+'/duetMembers/'+normalized,fields:{state:{stringValue:state}}},
+      updateTransforms:[{fieldPath:'updated',setToServerValue:'REQUEST_TIME'}],
+      currentDocument:version?{updateTime:version}:{exists:false}}]})
+  }
+  async function history(){
+    const {uid,mail,authTime}=await current();
+    const update={name:path+'/duetHistory/'+uid+'_'+authTime,fields:{uid:{stringValue:uid},email:{stringValue:mail}}};
+    try{await db(':commit',{writes:[{update,updateTransforms:[{fieldPath:'at',setToServerValue:'REQUEST_TIME'}],currentDocument:{exists:false}}]})}
+    catch(e){if(e.status!==409)throw e}
+  }
+  async function list(collection,cursor=''){
+    if(!['duetMembers','duetHistory'].includes(collection))throw failure('UNKNOWN_COLLECTION');
+    const log=collection==='duetHistory';
+    const args=new URLSearchParams({pageSize:'50',orderBy:log?'at desc':'updated desc'});
+    if(cursor)args.set('pageToken',cursor);
+    const data=await db('/'+collection+'?'+args.toString().replaceAll('+','%20'));
+    return {next:data.nextPageToken||'',rows:(data.documents||[]).map(d=>({
+      mail:log?d.fields.email.stringValue:d.name.split('/').pop(),
+      when:d.fields[log?'at':'updated'].timestampValue,state:log?'opened':d.fields.state.stringValue,version:d.updateTime}))}
+  }
+  const getRelease=async id=>{
+    if(!/^[a-f0-9]{24}$/.test(id))throw failure('INVALID_RELEASE');
+    const row=await get('duetReleases/'+id);
+    if(!row?.fields?.key?.stringValue)throw failure('RELEASE_UNAVAILABLE');
+    return row.fields.key.stringValue
+  };
+  return Object.freeze({signIn,signOut,status,change,history,list,getRelease,
+    requestAccess:async()=>change((await current()).mail,'pending'),
+    reset:async mail=>auth('sendOobCode',{requestType:'PASSWORD_RESET',email:email(mail)})});
+}
+const account=connectDuet(cfg);
+const login=document.getElementById('login28');
+const by=id=>document.getElementById(id);
+let activeUser=null,admin=false,started=false,checkTimer,checking=false,lock=null;
+const make=(tag,text,cl='')=>{const n=document.createElement(tag);n.className=cl;n.textContent=text;return n};
+function button(label,action,cl=''){
+  const n=make('button',label,cl);n.type='button';
+  n.onclick=async()=>{n.disabled=true;try{await action()}catch(e){message(reason(e))}finally{n.disabled=false}};
+  return n
+}
+function message(s){const n=by('note28');if(n)n.textContent=s}
+function reason(e){
+  if(e.status===409||e.status===412)return 'This record has changed. Refresh the list before continuing.';
+  if(e.status===429||/TOO_MANY/.test(e.message))return 'Too many attempts. Please try again later.';
+  if(/INVALID_EMAIL/.test(e.message))return 'Enter a valid email address.';
+  if(/NETWORK|NETWORK_REQUEST_FAILED/i.test(e.message)||e.name==='TypeError'||e.name==='TimeoutError')return 'Could not reach the server. Check your connection and try again.';
+  if(/RELEASE_UNAVAILABLE/.test(e.message))return 'The owner has not published this release yet.';
+  if(/WEAK_PASSWORD|PASSWORD_DOES_NOT/.test(e.message))return 'Please choose a stronger password with at least 12 characters.';
+  if(/INVALID_LOGIN_CREDENTIALS|EMAIL_NOT_FOUND|INVALID_PASSWORD|EMAIL_EXISTS/.test(e.message))return 'Check your email and password. If you already have an account, sign in or reset your password.';
+  if(e.status===403||e.status===401)return 'Access could not be confirmed. Sign in again or check with the owner.';
+  return 'Unable to complete this step. Please try again or contact the owner.'
+}
+function panel(title,help){
+  const note=make('p','');note.setAttribute('role','status');note.id='note28';
+  const head=make('h2',title);head.id='title28';
+  login.replaceChildren(head,make('p',help,'guide'),note);return note
+}
+function form(mode='in',address=''){
+  account.signOut();activeUser=null;admin=false;
+  const join=mode==='new',reset=mode==='reset';
+  const caption=join?'Create account':reset?'Send reset email':'Sign in';
+  const note=panel(join?'Create your Duet account':reset?'Reset your password':'Open your workspace',join?'Use the address you want approved. Verify your email before signing in.':reset?'Enter your Duet email to request a password reset.':'Sign in with your verified email address.');
+  const f=document.createElement('form');
+  function field(id,label,type,autocomplete){
+    const l=make('label',label);l.htmlFor=id;
+    const i=document.createElement('input');i.id=id;i.type=type;i.autocomplete=autocomplete;i.required=true;
+    i.maxLength=type==='email'?254:256;f.append(l,i);return i
+  }
+  const mail=field('mail28','Email address','email','username');mail.value=address;
+  const pass=reset?null:field('pass28',join?'Password (12 or more characters)':'Password','password',join?'new-password':'current-password');
+  if(join)pass.minLength=12;
+  const go=make('button',caption,'primary28');go.type='submit';
+  f.append(go);note.after(f);
+  const controls=join||reset?[button('Back to sign in',()=>form('in',mail.value),'link28')]:[
+    button('Create account / Request access',()=>form('new',mail.value)),
+    button('Forgot password?',()=>form('reset',mail.value),'link28')];
+  login.append(...controls,make('small','Firebase verifies your email. Projects stay in this browser. Only use a browser profile you control.'));
+  f.onsubmit=async e=>{
+    e.preventDefault();if(go.disabled)return;
+    const name=mail.value.trim();const disable=v=>[go,mail,...controls,...(pass?[pass]:[])].forEach(n=>n.disabled=v);
+    disable(true);message('Please wait…');
+    try{
+      if(reset){
+        try{await account.reset(name)}catch(err){if(err.message!=='EMAIL_NOT_FOUND')throw err}
+        panel('Check your inbox','If an account exists, Firebase will send a password reset link.');
+        login.append(button('Back to sign in',()=>form('in',name)));return
+      }
+      const user=await account.signIn(name,pass.value,join);
+      pass.value='';
+      if(!user.verified){
+        panel('Verify your email',join?'Open the verification link we sent you, then sign in.':'Verify the email for the account you created, then sign in.');
+        login.append(button('Sign in',()=>form('in',name),'primary28'),button('Resend verification email',async()=>{await user.resend();message('Verification email sent.')}));return
+      }
+      activeUser=user;await openOrWait()
+    }catch(err){if(pass)pass.value='';message(reason(err));disable(false)}
   }
 }
-$('pick').addEventListener('change',e=>activate(e.target.files[0]));
-document.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy'});
-document.addEventListener('drop',e=>{e.preventDefault();activate(e.dataTransfer.files[0])});
-storage().then(x=>{if(x&&!action)activate(x,true)}).catch(()=>{});
-if('serviceWorker' in navigator && location.protocol==='https:' && location.pathname.startsWith('/duet/')){
-  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+async function openOrWait(){
+  const state=await account.status();
+  if(state==='allowed'||state==='manager'){
+    admin=state==='manager';message('Opening workspace…');
+    try{await unlock();return}catch(e){
+      if(started){pause();return}
+      panel('Workspace unavailable',reason(e));login.append(button('Try again',openOrWait),button('Sign out',()=>form()));return
+    }
+  }
+  const info={unknown:'Your email is verified. Submit a request for the owner to review.',pending:'Your request is waiting for the owner to review it.',denied:'The owner declined this request.',suspended:'The owner has paused access to this workspace.',revoked:'The owner removed your access.'};
+  panel('Workspace access',info[state]||'You do not have access.');
+  if(state==='unknown')login.append(button('Request access',async()=>{await account.requestAccess();await openOrWait()},'primary28'));
+  login.append(button('Check status',openOrWait),button('Sign out',()=>form(),'link28'));
 }
-})();
-</script>
-</body>
-</html>
+const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hash=async bytes=>new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+const hex=arr=>Array.from(arr,b=>b.toString(16).padStart(2,'0')).join('');
+async function loadApp(){
+  const k=decode(await account.getRelease(cfg.id));
+  const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);k.fill(0);
+  const chunks=await Promise.all(cfg.files.map(async file=>{
+    const r=await fetch('./'+file,{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+    if(!r.ok)throw Error('RELEASE_UNAVAILABLE');return decode((await r.text()).trim())
+  }));
+  const bytes=new Uint8Array(await new Blob(chunks).arrayBuffer());
+  if(hex(await hash(bytes))!==cfg.sha)throw Error('RELEASE_UNAVAILABLE');
+  const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(cfg.iv)},key,bytes);
+  const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const page=await new Response(stream).text();
+  const code=page.split('<'+'script>')[1].split('<'+'/script>')[0];
+  if(btoa(String.fromCharCode(...await hash(new TextEncoder().encode(code))))!==cfg.pin)throw Error('RELEASE_UNAVAILABLE');
+  return page
+}
+async function unlock(){
+  if(started)return;
+  const page=await loadApp();
+  if(await account.status()!==(admin?'manager':'allowed'))throw Error('ACCESS_CHANGED');
+  const space=hex(await hash(new TextEncoder().encode(cfg.project+'/'+activeUser.uid))).slice(0,32);
+  const doc=new DOMParser().parseFromString(page,'text/html');
+  const code=doc.querySelector('script');if(!code||!doc.getElementById('app'))throw Error('RELEASE_UNAVAILABLE');
+  const script=document.createElement('script');script.textContent=code.textContent;code.remove();
+  await account.history();
+  document.documentElement.dataset.space=space;
+  document.documentElement.dataset.manager=admin?'1':'0';
+  document.head.querySelectorAll('style').forEach(n=>n.remove());
+  document.head.append(...doc.head.querySelectorAll('style'));
+  document.head.append(make('style',windowStyles));
+  document.title=doc.title;
+  window.addEventListener('duet-exit',exit28);
+  if(admin)window.addEventListener('duet-admin',manage);
+  document.body.replaceChildren(...doc.body.childNodes);started=true;
+  document.body.append(script);
+  checkTimer=setInterval(verify,120000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)verify()});
+  window.addEventListener('online',verify);window.addEventListener('pageshow',e=>{if(e.persisted)verify()});
+}
+function exit28(){account.signOut();activeUser=null;clearInterval(checkTimer);document.body.replaceChildren();location.replace(location.pathname)}
+function pause(){
+  if(lock)return;
+  lock=make('dialog','');lock.id='pause28';lock.addEventListener('cancel',e=>e.preventDefault());
+  const row=make('div','','row28');row.append(button('Check again',verify),button('Sign out',exit28));
+  lock.append(make('h2','Access check paused'),make('p','Reconnect to verify your account and return to your work.'),row);
+  document.body.append(lock);lock.showModal()
+}
+async function verify(){
+  if(checking||!started)return;checking=true;
+  try{const state=await account.status();if(state!==(admin?'manager':'allowed')){exit28();return}lock?.remove();lock=null}
+  catch(e){if([401,403].includes(e.status)||/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_DISABLED/.test(e.message))exit28();else pause()}finally{checking=false}
+}
+const windowStyles=document.querySelector('style').textContent.split('/* access controls */').pop();
+function manage(){
+  if(!admin||by('manage28'))return;
+  const d=make('dialog','');d.id='manage28';d.setAttribute('aria-label','Manage access');
+  const row=make('div','','row28');row.append(make('h2','Manage access'),button('Close',()=>d.close()));
+  const note=make('p','');note.id='note28';note.setAttribute('role','status');
+  const group=make('div','','row28'),mail=document.createElement('input');mail.type='email';mail.placeholder='Guest email';mail.setAttribute('aria-label','Guest email');
+  const invite=button('Allow email',async()=>{
+    if(!mail.value||!mail.reportValidity())return;
+    await account.change(mail.value,'allowed');mail.value='';await show('duetMembers');note.textContent='Email approved. No invitation email was sent.'
+  },'primary28');
+  group.append(mail,invite);
+  const tabs=make('div','','row28'),content=make('div','');
+  let seq=0;
+  async function show(source,cursor=''){
+    const q=++seq;note.textContent='Loading…';if(!cursor)content.replaceChildren();
+    const r=await account.list(source,cursor);if(q!==seq)return;
+    note.textContent='';content.querySelector('.more28')?.remove();
+    if(!cursor)content.append(make('h3',source==='duetHistory'?'Recorded workspace opens':'Requests and members'));
+    if(!r.rows.length&&!cursor)content.append(make('p','No entries yet.'));
+    for(const record of r.rows){
+      const line=make('div','','entry28'),col=make('div','');
+      col.append(make('p',record.mail),make('small',record.state+' · '+new Date(record.when).toLocaleString(),'meta28'));line.append(col);
+      const actions=record.state==='pending'?[['Approve','allowed'],['Decline','denied']]:record.state==='allowed'?[['Suspend','suspended'],['Remove access','revoked']]:record.state==='opened'?[]:[['Restore access','allowed']];
+      for(const [name,state] of actions){
+        line.append(button(name,async()=>{
+          if(!confirm(name+' for '+record.mail+'?'))return;
+          await account.change(record.mail,state,record.version);await show('duetMembers')
+        }))
+      }
+      content.append(line)
+    }
+    if(r.next)content.append(button('Load more',()=>show(source,r.next),'more28'))
+  }
+  tabs.append(button('Members & requests',()=>show('duetMembers')),button('Access history',()=>show('duetHistory')));
+  d.append(row,make('small','Approving an email grants access to Duet. Each guest has their own local workspace.'),group,tabs,note,content);
+  d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();show('duetMembers').catch(e=>message(reason(e)))
+}
+if(window.top!==window.self){panel('Open Duet directly','This page cannot be embedded.')}
+else if(!window.crypto?.subtle||typeof DecompressionStream==='undefined'){panel('Browser update needed','Open Duet using a current browser over HTTPS.')}
+else{form();window.addEventListener('pagehide',e=>{if(e.persisted&&started){account.signOut();document.body.replaceChildren()}})}
+
+})();</script>
+</body></html>
