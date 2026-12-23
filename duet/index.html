@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MBOvv5Ge5hJkykoVhcnbEOyrkuDIrwQDJzlZ+dq4Pzw=' 'sha256-c9bwO83vsVi4n5zgmKZSNNLWRlvv9wv7DzbCl9K9Ah4=' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' blob: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7tiG3s9b+AEci0Krr9yGuvAe6BFy3LnN5Zpm0zZfYgc=' 'sha256-c9bwO83vsVi4n5zgmKZSNNLWRlvv9wv7DzbCl9K9Ah4=' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' blob: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -40,6 +40,15 @@ footer{border-top:1px solid #2d2f37;min-height:79px;font-size:.85rem;color:#a7aa
 #login28 button:hover,#manage28 button:hover,#pause28 button:hover{background:#47495b}
 #login28 :focus-visible,#manage28 :focus-visible,#pause28 :focus-visible{outline:3px solid #80dbd2;outline-offset:2px}
 #login28 button:disabled,#manage28 button:disabled{opacity:.6;cursor:wait}
+#login28 .secret28{position:relative}
+#login28 .secret28 input{padding-inline-end:52px}
+#login28 .secret28 input::-ms-reveal{display:none}
+#login28 .eye28{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:8px;color:#c3c5d3;background:transparent}
+#login28 .eye28.revealed28{color:#d4caff}
+#login28 .eye28:hover{color:white;background:#ffffff12}
+#login28 .eye28:focus-visible{outline-offset:-3px}
+#login28 .eye28 .slash28{display:none}
+#login28 .eye28.revealed28 .slash28{display:block}
 #login28 .guide,#login28 [role=status]{overflow-wrap:anywhere}
 #login28 [role=status]:empty{display:none}
 #login28 .link28{margin:0;padding:8px 4px;font-size:.96rem;min-height:44px}
@@ -288,14 +297,39 @@ function verificationPanel(name,user,sent){
   if(user.deliveryError)note.textContent='Account created. '+verificationError(user.deliveryError);
   login.append(back,again)
 }
+function setPasswordView(control,visible){
+  const input=control.previousElementSibling;
+  const start=input.selectionStart,end=input.selectionEnd,direction=input.selectionDirection;
+  input.type=visible?'text':'password';
+  if(start!==null)input.setSelectionRange(start,end,direction||'none');
+  const label=(visible?'Hide ':'Show ')+(input.id==='repeat28'?'confirmation password':'password');
+  control.title=label;
+  control.setAttribute('aria-label',label);
+  control.classList.toggle('revealed28',visible)
+}
+function passwordField(input){
+  const wrap=make('div','','secret28'),eye=make('button','','eye28');
+  input.spellcheck=false;
+  input.setAttribute('autocapitalize','off');input.setAttribute('autocorrect','off');
+  eye.type='button';eye.setAttribute('aria-controls',input.id);
+  eye.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash28" d="M3 3l18 18"/></svg>';
+  wrap.append(input,eye);setPasswordView(eye,false);
+  eye.onmousedown=e=>e.preventDefault();
+  eye.onclick=()=>setPasswordView(eye,input.type==='password');
+  return wrap
+}
+function maskPasswords(){
+  login.querySelectorAll('.eye28.revealed28').forEach(eye=>setPasswordView(eye,false))
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)maskPasswords()});
+window.addEventListener('pagehide',maskPasswords);
 function form(mode='in',address='',notice=''){
   account.signOut();activeUser=null;admin=false;
-  const join=mode==='new',reset=mode==='reset',resend=mode==='resend';
+  const join=mode==='new',reset=mode==='reset';
   const [title,help,caption]={
     in:['Open your workspace','Sign in with your Duet account.','Sign in'],
     new:['Create your Duet account','We’ll email you a verification link.','Create account'],
-    reset:['Reset your password','Enter your Duet email to request a password reset.','Send reset email'],
-    resend:['Resend verification email','Enter your email and existing Duet password to get a new link.','Send verification email']
+    reset:['Reset your password','Enter your Duet email to request a password reset.','Send reset email']
   }[mode];
   const note=panel(title,help);
   note.textContent=notice;
@@ -303,7 +337,7 @@ function form(mode='in',address='',notice=''){
   function field(id,label,type,autocomplete){
     const l=make('label',label);l.htmlFor=id;
     const i=document.createElement('input');i.id=id;i.type=type;i.autocomplete=autocomplete;i.required=true;
-    i.maxLength=type==='email'?254:256;f.append(l,i);return i
+    i.maxLength=type==='email'?254:256;f.append(l,type==='password'?passwordField(i):i);return i
   }
   const mail=field('mail28','Email address','email','username');mail.value=address;
   const pass=reset?null:field('pass28',join?'Password (12 or more characters)':'Password','password',join?'new-password':'current-password');
@@ -319,23 +353,19 @@ function form(mode='in',address='',notice=''){
   const controls=[];
   const add=(label,action,style='link28')=>controls.push(button(label,action,style));
   if(mode==='in')add('Create account / Request access',()=>form('new',mail.value),'');
-  if(!reset&&!resend)add('Resend verification email',()=>{
-    if(!join&&mail.value&&pass.value)return submit(true);
-    form('resend',mail.value);if(mail.value)by('pass28').focus()
-  });
-  if(mode==='in'||resend)add('Forgot password?',()=>form('reset',mail.value));
+  if(mode==='in')add('Forgot password?',()=>form('reset',mail.value));
   if(mode!=='in')add('Back to sign in',()=>form('in',mail.value));
   login.append(...controls);
-  f.onsubmit=e=>{e.preventDefault();return submit(resend)};
-  async function submit(requestLink){
+  f.onsubmit=async e=>{
+    e.preventDefault();
     if(go.disabled||!f.reportValidity())return;
     if(join&&pass.value!==repeat.value){
       repeat.setAttribute('aria-invalid','true');note.textContent='Passwords do not match. Enter the same password in both fields.';
       repeat.focus();repeat.select();return
     }
     const name=mail.value.trim();
-    const disable=v=>[go,mail,...controls,pass,repeat].forEach(n=>{if(n)n.disabled=v});
-    disable(true);message('Please wait…');
+    const disable=v=>[...f.elements,...controls].forEach(n=>{n.disabled=v});
+    maskPasswords();disable(true);message('Please wait…');
     const clearPasswords=()=>{if(pass)pass.value='';if(repeat)repeat.value=''};
     try{
       if(reset){
@@ -346,24 +376,19 @@ function form(mode='in',address='',notice=''){
       const task=account.signIn(name,pass.value,join);
       clearPasswords();
       const user=await task;
-      if(!user.verified){
-        if(requestLink)try{await user.resend()}catch(err){
-          verificationPanel(name,user,false);message(verificationError(err));return
-        }
-        verificationPanel(name,user,(join||requestLink)&&!user.deliveryError);return
-      }
-      if(requestLink){
-        form('in',name,'Your email is already verified. Sign in to continue.');return
+      // Offer a retry only after authentication confirms an unverified account.
+      if(user.verified===false){
+        verificationPanel(name,user,join&&!user.deliveryError);return
       }
       activeUser=user;await openOrWait()
     }catch(err){
       clearPasswords();
       if(join&&err.message==='EMAIL_EXISTS'){
-        form('in',name,'Already registered? Sign in or use Resend verification email with your existing password.');return
+        form('in',name,'Already registered? Sign in with your existing Duet password.');return
       }
       message(reason(err));disable(false)
     }
-  }
+  };
 }
 async function openOrWait(){
   const state=await account.status();
@@ -474,7 +499,7 @@ function manage(){
 }
 if(window.top!==window.self){panel('Open Duet directly','This page cannot be embedded.')}
 else if(!window.crypto?.subtle||typeof DecompressionStream==='undefined'){panel('Browser update needed','Open Duet using a current browser over HTTPS.')}
-else{form(window.location.hash==='#resend'?'resend':'in');window.addEventListener('pagehide',e=>{if(e.persisted&&started){account.signOut();document.body.replaceChildren()}})}
+else{form();window.addEventListener('pagehide',e=>{if(e.persisted&&started){account.signOut();document.body.replaceChildren()}})}
 
 })();</script>
 </body></html>
