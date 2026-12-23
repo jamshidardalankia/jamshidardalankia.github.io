@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zu45Za2ornL4BeF2CEXWgWFzOmZSXj5LC4GRii+5mdU=' 'sha256-c9bwO83vsVi4n5zgmKZSNNLWRlvv9wv7DzbCl9K9Ah4=' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' blob: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MBOvv5Ge5hJkykoVhcnbEOyrkuDIrwQDJzlZ+dq4Pzw=' 'sha256-c9bwO83vsVi4n5zgmKZSNNLWRlvv9wv7DzbCl9K9Ah4=' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' blob: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; worker-src blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -40,7 +40,12 @@ footer{border-top:1px solid #2d2f37;min-height:79px;font-size:.85rem;color:#a7aa
 #login28 button:hover,#manage28 button:hover,#pause28 button:hover{background:#47495b}
 #login28 :focus-visible,#manage28 :focus-visible,#pause28 :focus-visible{outline:3px solid #80dbd2;outline-offset:2px}
 #login28 button:disabled,#manage28 button:disabled{opacity:.6;cursor:wait}
-#login28 small{display:block;color:#b5b7c6;font-size:.9rem;margin-top:13px}
+#login28 .guide,#login28 [role=status]{overflow-wrap:anywhere}
+#login28 [role=status]:empty{display:none}
+#login28 .link28{margin:0;padding:8px 4px;font-size:.96rem;min-height:44px}
+#login28 input[aria-invalid=true]{border-color:#ffb49e}
+#login28 .link28:hover{text-decoration:underline}
+#login28 .link28:focus-visible{text-decoration:underline}
 #login28 [role=status],#manage28 [role=status]{color:#ffd198;overflow-wrap:anywhere;margin-top:9px}
 #manage28,#pause28{color:#fafaff;background:#1b1d24;padding:26px;border:1px solid #474952;border-radius:15px;width:min(90vw,700px);max-height:90svh;font:16px/1.5 system-ui;overflow:auto}
 #manage28::backdrop,#pause28::backdrop{background:#101116eb}#pause28::backdrop{background:#101116}
@@ -159,8 +164,15 @@ function connectDuet(cfg,send=fetch) {
     const user=(await auth('lookup',{idToken:account.idToken})).users[0];
     if(count!==generation||email(user.email)!==email(mail)||!user.localId||account.localId!==user.localId)throw failure('AUTH_CHANGED');
     if(!user.emailVerified){
-      if(create)await auth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:account.idToken});
-      return {verified:false,resend:()=>auth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:account.idToken})}
+      // Account creation can succeed even when the first verification email fails.
+      const token=account.idToken;
+      const resend=async()=>{
+        if(count!==generation)throw failure('AUTH_CHANGED');
+        await auth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:token})
+      };
+      const pending={verified:false,resend};
+      if(create)try{await resend()}catch(err){pending.deliveryError=err}
+      return pending
     }
     const claims=JSON.parse(atob(account.idToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
     session={mail:email(user.email),uid:user.localId,token:account.idToken,refresh:account.refreshToken,expires:Date.now()+Number(account.expiresIn)*1000,authTime:claims.auth_time};
@@ -229,6 +241,7 @@ function connectDuet(cfg,send=fetch) {
     requestAccess:async()=>change((await current()).mail,'pending'),
     reset:async mail=>auth('sendOobCode',{requestType:'PASSWORD_RESET',email:email(mail)})});
 }
+
 const account=connectDuet(cfg);
 const login=document.getElementById('login28');
 const by=id=>document.getElementById(id);
@@ -256,11 +269,36 @@ function panel(title,help){
   const head=make('h2',title);head.id='title28';
   login.replaceChildren(head,make('p',help,'guide'),note);return note
 }
-function form(mode='in',address=''){
+function verificationError(e){
+  if(e.status===429||/TOO_MANY|QUOTA_EXCEEDED/.test(e.message))return 'Too many requests. Check your inbox and spam folder, then try again later.';
+  if(/INVALID_ID_TOKEN|TOKEN_EXPIRED|AUTH_CHANGED|USER_DISABLED/.test(e.message))return 'Sign in again to request a new link.';
+  return 'We could not confirm delivery. Check your inbox and spam folder, or request a new link.'
+}
+function verificationPanel(name,user,sent){
+  const sentText='Check your inbox and spam folder. Open the latest link, then sign in.';
+  const note=panel('Verify your email',sent?'Verification email sent to '+name+'.':'Your account needs email verification.');
+  const back=button('Sign in',()=>form('in',name),'primary28');
+  const again=button('Resend verification email',async()=>{
+    back.disabled=true;note.textContent='Sending…';
+    try{await user.resend();note.textContent='New link sent. '+sentText}
+    catch(err){note.textContent=verificationError(err)}
+    finally{back.disabled=false}
+  },'link28');
+  if(sent)note.textContent=sentText;
+  if(user.deliveryError)note.textContent='Account created. '+verificationError(user.deliveryError);
+  login.append(back,again)
+}
+function form(mode='in',address='',notice=''){
   account.signOut();activeUser=null;admin=false;
-  const join=mode==='new',reset=mode==='reset';
-  const caption=join?'Create account':reset?'Send reset email':'Sign in';
-  const note=panel(join?'Create your Duet account':reset?'Reset your password':'Open your workspace',join?'Use the address you want approved. Verify your email before signing in.':reset?'Enter your Duet email to request a password reset.':'Sign in with your verified email address.');
+  const join=mode==='new',reset=mode==='reset',resend=mode==='resend';
+  const [title,help,caption]={
+    in:['Open your workspace','Sign in with your Duet account.','Sign in'],
+    new:['Create your Duet account','We’ll email you a verification link.','Create account'],
+    reset:['Reset your password','Enter your Duet email to request a password reset.','Send reset email'],
+    resend:['Resend verification email','Enter your email and existing Duet password to get a new link.','Send verification email']
+  }[mode];
+  const note=panel(title,help);
+  note.textContent=notice;
   const f=document.createElement('form');
   function field(id,label,type,autocomplete){
     const l=make('label',label);l.htmlFor=id;
@@ -269,31 +307,62 @@ function form(mode='in',address=''){
   }
   const mail=field('mail28','Email address','email','username');mail.value=address;
   const pass=reset?null:field('pass28',join?'Password (12 or more characters)':'Password','password',join?'new-password':'current-password');
-  if(join)pass.minLength=12;
+  const repeat=join?field('repeat28','Confirm password','password','new-password'):null;
+  if(join){
+    pass.minLength=12;
+    repeat.setAttribute('aria-describedby','note28');
+    const clear=()=>{if(repeat.hasAttribute('aria-invalid')){repeat.removeAttribute('aria-invalid');note.textContent=''}};
+    pass.addEventListener('input',clear);repeat.addEventListener('input',clear)
+  }
   const go=make('button',caption,'primary28');go.type='submit';
   f.append(go);note.after(f);
-  const controls=join||reset?[button('Back to sign in',()=>form('in',mail.value),'link28')]:[
-    button('Create account / Request access',()=>form('new',mail.value)),
-    button('Forgot password?',()=>form('reset',mail.value),'link28')];
-  login.append(...controls,make('small','Firebase verifies your email. Projects stay in this browser. Only use a browser profile you control.'));
-  f.onsubmit=async e=>{
-    e.preventDefault();if(go.disabled)return;
-    const name=mail.value.trim();const disable=v=>[go,mail,...controls,...(pass?[pass]:[])].forEach(n=>n.disabled=v);
+  const controls=[];
+  const add=(label,action,style='link28')=>controls.push(button(label,action,style));
+  if(mode==='in')add('Create account / Request access',()=>form('new',mail.value),'');
+  if(!reset&&!resend)add('Resend verification email',()=>{
+    if(!join&&mail.value&&pass.value)return submit(true);
+    form('resend',mail.value);if(mail.value)by('pass28').focus()
+  });
+  if(mode==='in'||resend)add('Forgot password?',()=>form('reset',mail.value));
+  if(mode!=='in')add('Back to sign in',()=>form('in',mail.value));
+  login.append(...controls);
+  f.onsubmit=e=>{e.preventDefault();return submit(resend)};
+  async function submit(requestLink){
+    if(go.disabled||!f.reportValidity())return;
+    if(join&&pass.value!==repeat.value){
+      repeat.setAttribute('aria-invalid','true');note.textContent='Passwords do not match. Enter the same password in both fields.';
+      repeat.focus();repeat.select();return
+    }
+    const name=mail.value.trim();
+    const disable=v=>[go,mail,...controls,pass,repeat].forEach(n=>{if(n)n.disabled=v});
     disable(true);message('Please wait…');
+    const clearPasswords=()=>{if(pass)pass.value='';if(repeat)repeat.value=''};
     try{
       if(reset){
         try{await account.reset(name)}catch(err){if(err.message!=='EMAIL_NOT_FOUND')throw err}
-        panel('Check your inbox','If an account exists, Firebase will send a password reset link.');
+        panel('Check your inbox','If an account exists, you’ll receive a password reset link.');
         login.append(button('Back to sign in',()=>form('in',name)));return
       }
-      const user=await account.signIn(name,pass.value,join);
-      pass.value='';
+      const task=account.signIn(name,pass.value,join);
+      clearPasswords();
+      const user=await task;
       if(!user.verified){
-        panel('Verify your email',join?'Open the verification link we sent you, then sign in.':'Verify the email for the account you created, then sign in.');
-        login.append(button('Sign in',()=>form('in',name),'primary28'),button('Resend verification email',async()=>{await user.resend();message('Verification email sent.')}));return
+        if(requestLink)try{await user.resend()}catch(err){
+          verificationPanel(name,user,false);message(verificationError(err));return
+        }
+        verificationPanel(name,user,(join||requestLink)&&!user.deliveryError);return
+      }
+      if(requestLink){
+        form('in',name,'Your email is already verified. Sign in to continue.');return
       }
       activeUser=user;await openOrWait()
-    }catch(err){if(pass)pass.value='';message(reason(err));disable(false)}
+    }catch(err){
+      clearPasswords();
+      if(join&&err.message==='EMAIL_EXISTS'){
+        form('in',name,'Already registered? Sign in or use Resend verification email with your existing password.');return
+      }
+      message(reason(err));disable(false)
+    }
   }
 }
 async function openOrWait(){
@@ -405,7 +474,7 @@ function manage(){
 }
 if(window.top!==window.self){panel('Open Duet directly','This page cannot be embedded.')}
 else if(!window.crypto?.subtle||typeof DecompressionStream==='undefined'){panel('Browser update needed','Open Duet using a current browser over HTTPS.')}
-else{form();window.addEventListener('pagehide',e=>{if(e.persisted&&started){account.signOut();document.body.replaceChildren()}})}
+else{form(window.location.hash==='#resend'?'resend':'in');window.addEventListener('pagehide',e=>{if(e.persisted&&started){account.signOut();document.body.replaceChildren()}})}
 
 })();</script>
 </body></html>
