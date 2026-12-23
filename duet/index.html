@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aKtGIq1gECXa28OHuBw9093Bj2mKQ1n5KRsvGXEoyT8=' 'sha256-rJxL1Bw9taIuyN+8JWr6ieEswBpbeAWDRrxIk+SfVRM=' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; worker-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#101116">
+<title>Duet Research · Private access</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xIC0xIDQwIDM3Ij4KICA8cGF0aCBkPSJNMyAyOVYxNEMzLTEgMjItMSAyMiAxNHY3IiBmaWxsPSJub25lIiBzdHJva2U9IiM2NjUyZDMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI2LjIiLz4KICA8cGF0aCBkPSJNMzUgNnYxNWMwIDE1LTE5IDE1LTE5IDB2LTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI4YTY5ZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjYuMiIvPgogIDxwYXRoIGQ9Ik0xNiAxNGMwLTQgMi04IDUuNC05LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI4YTY5ZiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjYuMiIvPgo8L3N2Zz4=">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101116;color:#f6f4fc;font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}svg{display:block;flex-shrink:0}
+header,footer,main{margin:auto;width:min(90%,1100px)}header,footer,.brand,.status,.btn,.note,label{display:flex;align-items:center;gap:.65rem}header,footer{justify-content:space-between;margin:0 auto;min-height:96px}
+.brand{font-size:1.62rem;font-weight:690;letter-spacing:-.05em}.brand svg{width:38px}.status,.eyebrow{color:#7fdace;font-weight:600;font-size:.9rem}
+main{display:grid;grid-template-columns:1fr 425px;gap:clamp(40px,7vw,104px);align-items:center;padding:50px 0 58px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.77rem}
+h1,h2,p{margin:0}h1{font:normal clamp(54px,6vw,84px)/1.05 Georgia,serif;letter-spacing:-.052em;text-wrap:balance;margin-top:18px}
+.hero{min-width:0}.art{margin:24px 0 0 -2%;width:104%;overflow:visible}
+.panel{border:1px solid #383942;padding:34px 32px 20px;border-radius:22px;background:#1a1b22;box-shadow:0 22px 64px #0002}
+h2{font-size:1.55rem;letter-spacing:-.028em;font-weight:620}.guide{margin:9px 0 23px;color:#c2c3cf;font-size:.97rem;line-height:1.66}
+.btn{position:relative;justify-content:center;font-weight:610;padding:13px;min-height:51px;border-radius:10px;background:#282933;border:1px solid #434551;cursor:pointer;transition:background .2s}
+.btn:hover{background:#343643}.open{margin-top:12px;background:#6650c9;border-color:#8973f0;color:white}.open:hover{background:#755ee0}
+input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}input[type=checkbox]{width:18px;height:18px;accent-color:#846cf0;margin:0}
+a:focus-visible,.open:focus-within,input[type=checkbox]:focus-visible,summary:focus-visible{outline:3px solid #6bdac9;outline-offset:4px}
+.keep{margin-top:21px;cursor:pointer;font-size:.925rem}.hint{display:block;margin:5px 0 0 29px;color:#aeb0c0;font-size:.816rem}
+#notice{color:#f7c285;margin:12px 0;font-size:.9rem}#notice:empty{margin:0}details{margin:22px 0 0;border-top:1px solid #333540;padding-top:17px;color:#b5b7c6;font-size:.88rem}summary{cursor:pointer;color:#d5d1ed}details p{margin:11px 0 6px}details a,footer a:hover{color:#beb0ff;text-decoration:underline;text-underline-offset:3px}
+footer{border-top:1px solid #2d2f37;min-height:79px;font-size:.85rem;color:#a7aab9}.note{gap:8px}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:22px;max-width:486px;padding:22px 0 30px}header{min-height:74px}.hero{text-align:center}.eyebrow{display:none}.art{width:68%;margin:6px auto 0;max-height:90px}h1{font-size:clamp(40px,10.8vw,58px);margin-top:0}.panel{padding:25px 24px 20px;border-radius:18px}footer{font-size:.77rem;flex-wrap:wrap;gap:8px 15px;padding:15px 0}.brand{font-size:1.34rem}.brand svg{width:32px}.status{font-size:.83rem}}
+@media(max-height:690px) and (min-width:901px){header,footer{min-height:66px}main{padding:20px 0}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 40 37">
+  <path d="M3 29V14C3-1 22-1 22 14v7" fill="none" stroke="#6652d3" stroke-linecap="round" stroke-width="6.2"/>
+  <path d="M35 6v15c0 15-19 15-19 0v-7" fill="none" stroke="#28a69f" stroke-linecap="round" stroke-width="6.2"/>
+  <path d="M16 14c0-4 2-8 5.4-9.2" fill="none" stroke="#28a69f" stroke-linecap="round" stroke-width="6.2"/>
+</svg>Duet</div>
+<div class="status"><svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M8 10v3"/></svg>Private access</div></header>
+<main>
+<section class="hero"><div class="eyebrow">Research workspace</div><h1>Duet Research</h1>
+<svg class="art" aria-hidden="true" viewBox="0 0 600 195" fill="none">
+<defs><linearGradient id="sea"><stop stop-color="#47cbc1" stop-opacity="0"/><stop offset=".21" stop-color="#47daca"/><stop offset=".8" stop-color="#2db8ac"/><stop offset="1" stop-color="#6eddd4" stop-opacity="0"/></linearGradient>
+<linearGradient id="iris"><stop stop-color="#735fe0" stop-opacity="0"/><stop offset=".2" stop-color="#8877fa"/><stop offset=".76" stop-color="#ad97ff"/><stop offset="1" stop-color="#8877fa" stop-opacity="0"/></linearGradient></defs>
+<path d="M0 110 C92 112.0 135 -41.0 296 82.0 S505 163.0 600 53.0" stroke="url(#sea)" stroke-opacity="0.37" stroke-width="1.12"/>
+<path d="M0 109.074 C92 109.4 135 -39.0 296 83.2 S505 160.6 600 55.7" stroke="url(#sea)" stroke-opacity="0.39" stroke-width="1.12"/>
+<path d="M0 108.148 C92 106.9 135 -36.9 296 84.4 S505 158.1 600 58.3" stroke="url(#sea)" stroke-opacity="0.40" stroke-width="1.12"/>
+<path d="M0 107.222 C92 104.3 135 -34.9 296 85.6 S505 155.7 600 61.0" stroke="url(#sea)" stroke-opacity="0.42" stroke-width="1.12"/>
+<path d="M0 106.296 C92 101.8 135 -32.9 296 86.7 S505 153.2 600 63.7" stroke="url(#sea)" stroke-opacity="0.44" stroke-width="1.12"/>
+<path d="M0 105.37 C92 99.2 135 -30.8 296 87.9 S505 150.8 600 66.3" stroke="url(#sea)" stroke-opacity="0.45" stroke-width="1.12"/>
+<path d="M0 104.444 C92 96.7 135 -28.8 296 89.1 S505 148.3 600 69.0" stroke="url(#sea)" stroke-opacity="0.47" stroke-width="1.12"/>
+<path d="M0 103.519 C92 94.1 135 -26.7 296 90.3 S505 145.9 600 71.7" stroke="url(#sea)" stroke-opacity="0.49" stroke-width="1.12"/>
+<path d="M0 102.593 C92 91.6 135 -24.7 296 91.5 S505 143.4 600 74.3" stroke="url(#sea)" stroke-opacity="0.50" stroke-width="1.12"/>
+<path d="M0 101.667 C92 89.0 135 -22.7 296 92.7 S505 141.0 600 77.0" stroke="url(#sea)" stroke-opacity="0.52" stroke-width="1.12"/>
+<path d="M0 100.741 C92 86.4 135 -20.6 296 93.9 S505 138.6 600 79.7" stroke="url(#sea)" stroke-opacity="0.54" stroke-width="1.12"/>
+<path d="M0 99.8148 C92 83.9 135 -18.6 296 95.0 S505 136.1 600 82.3" stroke="url(#sea)" stroke-opacity="0.55" stroke-width="1.12"/>
+<path d="M0 98.8889 C92 81.3 135 -16.6 296 96.2 S505 133.7 600 85.0" stroke="url(#sea)" stroke-opacity="0.57" stroke-width="1.12"/>
+<path d="M0 97.963 C92 78.8 135 -14.5 296 97.4 S505 131.2 600 87.7" stroke="url(#sea)" stroke-opacity="0.59" stroke-width="1.12"/>
+<path d="M0 97.037 C92 76.2 135 -12.5 296 98.6 S505 128.8 600 90.3" stroke="url(#sea)" stroke-opacity="0.60" stroke-width="1.12"/>
+<path d="M0 96.1111 C92 73.7 135 -10.4 296 99.8 S505 126.3 600 93.0" stroke="url(#sea)" stroke-opacity="0.62" stroke-width="1.12"/>
+<path d="M0 95.1852 C92 71.1 135 -8.4 296 101.0 S505 123.9 600 95.7" stroke="url(#sea)" stroke-opacity="0.64" stroke-width="1.12"/>
+<path d="M0 94.2593 C92 68.6 135 -6.4 296 102.1 S505 121.4 600 98.3" stroke="url(#sea)" stroke-opacity="0.65" stroke-width="1.12"/>
+<path d="M0 93.3333 C92 66.0 135 -4.3 296 103.3 S505 119.0 600 101.0" stroke="url(#sea)" stroke-opacity="0.67" stroke-width="1.12"/>
+<path d="M0 92.4074 C92 63.4 135 -2.3 296 104.5 S505 116.6 600 103.7" stroke="url(#sea)" stroke-opacity="0.69" stroke-width="1.12"/>
+<path d="M0 91.4815 C92 60.9 135 -0.3 296 105.7 S505 114.1 600 106.3" stroke="url(#sea)" stroke-opacity="0.70" stroke-width="1.12"/>
+<path d="M0 90.5556 C92 58.3 135 1.8 296 106.9 S505 111.7 600 109.0" stroke="url(#sea)" stroke-opacity="0.72" stroke-width="1.12"/>
+<path d="M0 89.6296 C92 55.8 135 3.8 296 108.1 S505 109.2 600 111.7" stroke="url(#sea)" stroke-opacity="0.74" stroke-width="1.12"/>
+<path d="M0 88.7037 C92 53.2 135 5.9 296 109.3 S505 106.8 600 114.3" stroke="url(#sea)" stroke-opacity="0.75" stroke-width="1.12"/>
+<path d="M0 87.7778 C92 50.7 135 7.9 296 110.4 S505 104.3 600 117.0" stroke="url(#sea)" stroke-opacity="0.77" stroke-width="1.12"/>
+<path d="M0 86.8519 C92 48.1 135 9.9 296 111.6 S505 101.9 600 119.7" stroke="url(#sea)" stroke-opacity="0.79" stroke-width="1.12"/>
+<path d="M0 85.9259 C92 45.6 135 12.0 296 112.8 S505 99.4 600 122.3" stroke="url(#sea)" stroke-opacity="0.80" stroke-width="1.12"/>
+<path d="M0 85 C92 43.0 135 14.0 296 114.0 S505 97.0 600 125.0" stroke="url(#sea)" stroke-opacity="0.82" stroke-width="1.12"/>
+<path d="M0 86 C92 84.0 135 237.0 296 114.0 S505 33.0 600 143.0" stroke="url(#iris)" stroke-opacity="0.37" stroke-width="1.12"/>
+<path d="M0 86.9259 C92 86.6 135 235.0 296 112.8 S505 35.4 600 140.3" stroke="url(#iris)" stroke-opacity="0.39" stroke-width="1.12"/>
+<path d="M0 87.8519 C92 89.1 135 232.9 296 111.6 S505 37.9 600 137.7" stroke="url(#iris)" stroke-opacity="0.40" stroke-width="1.12"/>
+<path d="M0 88.7778 C92 91.7 135 230.9 296 110.4 S505 40.3 600 135.0" stroke="url(#iris)" stroke-opacity="0.42" stroke-width="1.12"/>
+<path d="M0 89.7037 C92 94.2 135 228.9 296 109.3 S505 42.8 600 132.3" stroke="url(#iris)" stroke-opacity="0.44" stroke-width="1.12"/>
+<path d="M0 90.6296 C92 96.8 135 226.8 296 108.1 S505 45.2 600 129.7" stroke="url(#iris)" stroke-opacity="0.45" stroke-width="1.12"/>
+<path d="M0 91.5556 C92 99.3 135 224.8 296 106.9 S505 47.7 600 127.0" stroke="url(#iris)" stroke-opacity="0.47" stroke-width="1.12"/>
+<path d="M0 92.4815 C92 101.9 135 222.7 296 105.7 S505 50.1 600 124.3" stroke="url(#iris)" stroke-opacity="0.49" stroke-width="1.12"/>
+<path d="M0 93.4074 C92 104.4 135 220.7 296 104.5 S505 52.6 600 121.7" stroke="url(#iris)" stroke-opacity="0.50" stroke-width="1.12"/>
+<path d="M0 94.3333 C92 107.0 135 218.7 296 103.3 S505 55.0 600 119.0" stroke="url(#iris)" stroke-opacity="0.52" stroke-width="1.12"/>
+<path d="M0 95.2593 C92 109.6 135 216.6 296 102.1 S505 57.4 600 116.3" stroke="url(#iris)" stroke-opacity="0.54" stroke-width="1.12"/>
+<path d="M0 96.1852 C92 112.1 135 214.6 296 101.0 S505 59.9 600 113.7" stroke="url(#iris)" stroke-opacity="0.55" stroke-width="1.12"/>
+<path d="M0 97.1111 C92 114.7 135 212.6 296 99.8 S505 62.3 600 111.0" stroke="url(#iris)" stroke-opacity="0.57" stroke-width="1.12"/>
+<path d="M0 98.037 C92 117.2 135 210.5 296 98.6 S505 64.8 600 108.3" stroke="url(#iris)" stroke-opacity="0.59" stroke-width="1.12"/>
+<path d="M0 98.963 C92 119.8 135 208.5 296 97.4 S505 67.2 600 105.7" stroke="url(#iris)" stroke-opacity="0.60" stroke-width="1.12"/>
+<path d="M0 99.8889 C92 122.3 135 206.4 296 96.2 S505 69.7 600 103.0" stroke="url(#iris)" stroke-opacity="0.62" stroke-width="1.12"/>
+<path d="M0 100.815 C92 124.9 135 204.4 296 95.0 S505 72.1 600 100.3" stroke="url(#iris)" stroke-opacity="0.64" stroke-width="1.12"/>
+<path d="M0 101.741 C92 127.4 135 202.4 296 93.9 S505 74.6 600 97.7" stroke="url(#iris)" stroke-opacity="0.65" stroke-width="1.12"/>
+<path d="M0 102.667 C92 130.0 135 200.3 296 92.7 S505 77.0 600 95.0" stroke="url(#iris)" stroke-opacity="0.67" stroke-width="1.12"/>
+<path d="M0 103.593 C92 132.6 135 198.3 296 91.5 S505 79.4 600 92.3" stroke="url(#iris)" stroke-opacity="0.69" stroke-width="1.12"/>
+<path d="M0 104.519 C92 135.1 135 196.3 296 90.3 S505 81.9 600 89.7" stroke="url(#iris)" stroke-opacity="0.70" stroke-width="1.12"/>
+<path d="M0 105.444 C92 137.7 135 194.2 296 89.1 S505 84.3 600 87.0" stroke="url(#iris)" stroke-opacity="0.72" stroke-width="1.12"/>
+<path d="M0 106.37 C92 140.2 135 192.2 296 87.9 S505 86.8 600 84.3" stroke="url(#iris)" stroke-opacity="0.74" stroke-width="1.12"/>
+<path d="M0 107.296 C92 142.8 135 190.1 296 86.7 S505 89.2 600 81.7" stroke="url(#iris)" stroke-opacity="0.75" stroke-width="1.12"/>
+<path d="M0 108.222 C92 145.3 135 188.1 296 85.6 S505 91.7 600 79.0" stroke="url(#iris)" stroke-opacity="0.77" stroke-width="1.12"/>
+<path d="M0 109.148 C92 147.9 135 186.1 296 84.4 S505 94.1 600 76.3" stroke="url(#iris)" stroke-opacity="0.79" stroke-width="1.12"/>
+<path d="M0 110.074 C92 150.4 135 184.0 296 83.2 S505 96.6 600 73.7" stroke="url(#iris)" stroke-opacity="0.80" stroke-width="1.12"/>
+<path d="M0 111 C92 153.0 135 182.0 296 82.0 S505 99.0 600 71.0" stroke="url(#iris)" stroke-opacity="0.82" stroke-width="1.12"/>
+
+</svg>
+</section>
+<section class="panel" aria-labelledby="enter">
+<h2 id="enter">Open your workspace</h2>
+<p class="guide">On your first visit, sign in to GitHub to download the private app. Open the ZIP here without extracting it.</p>
+<a class="btn" href="https://github.com/jamshidardalankia/duet-research/raw/refs/heads/main/standalone/Duet.zip" rel="noreferrer noopener" target="_blank"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download Duet.zip</a>
+<label class="btn open"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"><path d="M3 18V5a1 1 0 0 1 1-1h6l2 3h7a1 1 0 0 1 1 1v3M3 19l3-8h16l-3 8Z"/></svg>Open Duet.zip<input type="file" id="pick" aria-label="Open Duet.zip" accept=".zip,application/zip"></label>
+<label class="keep"><input type="checkbox" id="remember" aria-describedby="tip">Remember on this private device</label>
+<span class="hint" id="tip">Anyone using this browser profile can then open Duet.</span>
+<p id="notice" role="status" aria-live="polite"></p>
+<noscript>Enable JavaScript to open Duet.</noscript>
+<details><summary>Need help opening Duet?</summary><p>If GitHub shows a 404, <a href="https://github.com/login" rel="noreferrer noopener" target="_blank">sign in</a> with an account that has repository access. Then try the download again.</p><p>Use the original application ZIP. To work offline, extract it and open <strong>Duet.html</strong>. Browser and offline copies keep separate data. Export a backup before switching.</p><p>Your file is checked locally. Keep the ZIP private. Anyone with a copy can run the app.</p></details>
+</section></main>
+<footer><a href="https://jamshidardalankia.github.io/main/">Jamshid Ardalankia ↗</a><div class="note">Files open locally in your browser</div></footer>
+<script>(() => {
+'use strict';
+const release = {"file": "c307af5b63d26111ef57c59ead63441350e376c3dcc91e71a4ffd67bcbddc521", "html": "9b6e4ac694e22668a1dcbd513d18284455195689c5cafcc4074ebd0e3037872f", "length": 2467392};
+const size = 1419231;
+const $ = id => document.getElementById(id);
+const tell = s => { $('notice').textContent = s; };
+const decode = a => new TextDecoder('utf-8',{fatal:true}).decode(a);
+const hash = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), v=>v.toString(16).padStart(2,'0')).join('');
+const bad = 'Choose the original Duet.zip from the download link above. Project backups open inside Duet.';
+async function verify(bytes) {
+  if (!(bytes instanceof ArrayBuffer) || bytes.byteLength!==size || await hash(bytes)!==release.file) throw Error(bad);
+  const header = new DataView(bytes), word = i => header.getUint16(i,true), number = i => header.getUint32(i,true);
+  const start = 30 + word(26) + word(28);
+  if (number(0)!==0x04034b50 || word(8)!==8 || number(22)!==release.length ||
+      decode(bytes.slice(30,30+word(26)))!=='Duet.html' || start+number(18)>size) throw Error(bad);
+  let unzip;
+  try { unzip = new DecompressionStream('deflate-raw'); }
+  catch { throw Error('Use a current version of Chrome or Edge. You can also extract Duet.zip and open Duet.html directly.'); }
+  const body = new Blob([bytes.slice(start,start+number(18))]).stream().pipeThrough(unzip);
+  const raw = await new Response(body).arrayBuffer();
+  if (raw.byteLength!==release.length || await hash(raw)!==release.html) throw Error(bad);
+  return decode(raw);
+}
+function storage(bytes) {
+  return new Promise((resolve,reject) => {
+    const req=indexedDB.open('duet.install.25',1);
+    req.onupgradeneeded=()=>req.result.createObjectStore('releases');
+    req.onerror=req.onblocked=()=>reject(Error('Storage unavailable'));
+    req.onsuccess=()=>{
+      const db=req.result;
+      try {
+        const tx=db.transaction('releases',bytes?'readwrite':'readonly');
+        const store=tx.objectStore('releases');
+        if(bytes)store.clear();
+        const op=bytes?store.put(bytes,release.file):store.get(release.file);
+        tx.oncomplete=()=>{db.close();resolve(op.result)};
+        tx.onabort=tx.onerror=()=>{db.close();reject(Error('Storage unavailable'))};
+      } catch(err){db.close();reject(err)}
+    };
+  });
+}
+let busy=false,action=0;
+async function activate(file,auto=false){
+  if(busy || !file) return;
+  busy=true; action++;
+  $('pick').disabled=true;
+  tell('Verifying the private application on this device…');
+  try {
+    if(!auto&&file.size!==size)throw Error(bad);
+    const bytes=auto?file:await file.arrayBuffer();
+    const html=await verify(bytes);
+    if(!auto && $('remember').checked){
+      try {await storage(bytes)}
+      catch {throw Error('This browser could not save a copy. Uncheck “Remember” and open Duet.zip again.')}
+    }
+    // Only the byte-exact, pinned release above can become the document.
+    document.open();
+    document.write(html);
+    document.close();
+  }catch(err){
+    if(!$('pick'))return;
+    busy=false;
+    $('pick').disabled=false;
+    $('pick').value='';
+    tell(auto?'The saved copy could not be opened. Select Duet.zip again.':err.message||bad);
+  }
+}
+$('pick').addEventListener('change',e=>activate(e.target.files[0]));
+document.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy'});
+document.addEventListener('drop',e=>{e.preventDefault();activate(e.dataTransfer.files[0])});
+storage().then(x=>{if(x&&!action)activate(x,true)}).catch(()=>{});
+if('serviceWorker' in navigator && location.protocol==='https:' && location.pathname.startsWith('/duet/')){
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>
