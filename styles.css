@@ -324,3 +324,7 @@ address { font-style: normal; margin-top: .45rem; }
   font-size: .875rem;
   line-height: 1.5;
 }
+.extended-profile-link a:not(:focus-visible) {
+  color: var(--paper);
+  text-decoration: none;
+}
