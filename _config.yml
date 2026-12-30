@@ -12,3 +12,6 @@ email: "ardalankia@vt.edu"
 
 exclude:
   - scripts/
+  - main/
+  - modern/
+  - duet/
